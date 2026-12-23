@@ -1,4 +1,6 @@
+<meta charset="utf-8">
 <title>AI Security Field Manual</title>
+<meta name="claude:search" content="A study reference for breaking, defending and securing AI systems, organised as a field manual with a left index rail. Each vulnerability class across LLM, MCP, RAG and agentic systems is a card mapped to OWASP and MITRE ATLAS with exploitation, misconfiguration, defence and practice labs, plus a governance chapter on AI third-party risk management.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <style>
@@ -247,6 +249,7 @@ th{font-size:.74rem;font-weight:500;color:var(--faint)}
       <a href="#rag-poison" class="sub">Corpus poisoning</a>
       <a href="#rag-idor" class="sub">Cross-tenant retrieval</a>
       <a href="#rag-embed" class="sub">Embedding & citation</a>
+      <a href="#rag-parser" class="sub">Malicious files &amp; parser DoS</a>
 
       <span class="grp">Agentic attacks</span>
       <a href="#ag-memory" class="sub">Memory poisoning</a>
@@ -264,10 +267,17 @@ th{font-size:.74rem;font-weight:500;color:var(--faint)}
 
       <span class="grp">Infrastructure</span>
       <a href="#infra" class="sub">Sandboxing, GPUs &amp; exposed services</a>
+      <a href="#cc" class="sub">Confidential computing</a>
+
+      <span class="grp">Governance</span>
+      <a href="#tprm" class="sub">AI third-party risk</a>
+      <a href="https://claude.ai/artifact/5vtpQJFup5cnLUg58pMRr1" class="sub" target="_blank" rel="noopener">AI TPRM manual ↗</a>
 
       <span class="grp">Practice</span>
       <a href="#skills" class="sub">The 24 hunt skills</a>
       <a href="#defenses" class="sub">Defenses that hold</a>
+      <a href="#guardrails" class="sub">Guardrails &amp; testing</a>
+      <a href="#prod-sec" class="sub">Production &amp; by-design</a>
       <a href="#ir" class="sub">Incident response</a>
       <a href="#labs" class="sub">Labs, CTFs & tools</a>
       <a href="#refs" class="sub">Primary sources</a>
@@ -364,7 +374,7 @@ th{font-size:.74rem;font-weight:500;color:var(--faint)}
     <section id="roadmap">
       <div class="eyebrow">Orientation</div>
       <h2 class="sec">Engineering roadmap</h2>
-      <p>The study path above teaches you to find vulnerabilities. The 16-stage engineering roadmap teaches you to build the defences. It lives in the <a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb" target="_blank" rel="noopener">AI Attack Range</a> next to the labs, where each stage has its study resources, a buildable project spec, a "done when" checklist that tracks your progress, and links to the labs that drill the same attack class. This manual stays the reference each stage points back to.</p>
+      <p>The study path above teaches you to find vulnerabilities. The 22-stage engineering roadmap teaches you to build the defences. It lives in the <a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb" target="_blank" rel="noopener">AI Attack Range</a> next to the labs, where each stage has its study resources, a buildable project spec, a "done when" checklist that tracks your progress, and links to the labs that drill the same attack class. This manual stays the reference each stage points back to.</p>
       <p>Most projects harden one reference app, <b>Courier</b>, an agent that reads a support inbox, searches a knowledge base, and writes to a CRM.</p>
       <div class="tblwrap"><table>
         <tr><th>Stage</th><th>Topic</th><th>What you build</th><th>Read first</th></tr>
@@ -384,6 +394,12 @@ th{font-size:.74rem;font-weight:500;color:var(--faint)}
         <tr><td><code>14</code></td><td><a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-14" target="_blank" rel="noopener">AI infrastructure &amp; deployment security</a></td><td>Sandboxed execution and authenticated serving tier</td><td><a href="#infra">this manual</a></td></tr>
         <tr><td><code>15</code></td><td><a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-15" target="_blank" rel="noopener">Multimodal attacks: image &amp; audio injection</a></td><td>Attachment intake guard</td><td><a href="#mm">this manual</a></td></tr>
         <tr><td><code>16</code></td><td><a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-16" target="_blank" rel="noopener">AI incident response &amp; forensics</a></td><td>IR kit: playbooks, forensics CLI, kill switches</td><td><a href="#ir">this manual</a></td></tr>
+        <tr><td><code>17</code></td><td><a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-17" target="_blank" rel="noopener">Guardrails engineering &amp; security testing</a></td><td>Layered rails, policy proxy and cost firewall, with a scorecard</td><td><a href="#guardrails">this manual</a></td></tr>
+        <tr><td><code>18</code></td><td><a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-18" target="_blank" rel="noopener">Production AI security &amp; security-by-design</a></td><td>Hardened deployment, detection pipeline and CI gate</td><td><a href="#prod-sec">this manual</a></td></tr>
+        <tr><td><code>19</code></td><td><a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-19" target="_blank" rel="noopener">Agent autonomy: approvals, sandboxes &amp; multi-agent trust</a></td><td>Approval gateway, hardened code-exec tool, zero-trust agent mesh</td><td><a href="#ag-hitl">this manual</a></td></tr>
+        <tr><td><code>20</code></td><td><a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-20" target="_blank" rel="noopener">RAG access control &amp; secure ingestion</a></td><td>Permission-aware retrieval and an ingestion gate</td><td><a href="#rag-idor">this manual</a></td></tr>
+        <tr><td><code>21</code></td><td><a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-21" target="_blank" rel="noopener">Data &amp; model poisoning</a></td><td>Backdoor a small model, then catch it</td><td><a href="#sc-model">this manual</a></td></tr>
+        <tr><td><code>22</code></td><td><a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-22" target="_blank" rel="noopener">Capstone: Secure AI Application Lab</a></td><td>SecureRAG portfolio project (secure-rag-lab)</td><td><a href="#prod-sec">this manual</a></td></tr>
       </table></div>
     </section>
 
@@ -672,6 +688,19 @@ th{font-size:.74rem;font-weight:500;color:var(--faint)}
       </div>
     </section>
 
+    <section id="rag-parser">
+      <div class="vuln">
+        <h4>Malicious files &amp; parser DoS at ingestion <span class="sev high">High</span></h4>
+        <div class="chips"><span class="chip id">LLM04 · LLM10 · LLM01</span><span class="chip id">CWE-409 · CWE-611 · CWE-22 · CWE-835</span></div>
+        <div class="block"><span class="lbl">Mechanism</span><p>Every RAG pipeline parses untrusted files (uploads, attachments, crawled pages, a SharePoint sync) with libraries like pypdf, python-docx or unstructured before anything is retrieved. That parser is hostile-input code. Office files are zips of XML and PDFs are chains of compressed streams, so ingestion inherits classic file attacks: <b>decompression bombs</b> (zip, nested zip, chained PDF filters), <b>XML entity expansion</b> (billion laughs), <b>XXE</b> that reads server files into the index, <b>archive path traversal</b> (zip-slip, arbitrary file write) and <b>parser infinite loops</b>. Separately, files that parse cleanly can carry <b>text a human never sees</b>: white, 1-point, render-mode-3 or off-page PDF text, hidden DOCX runs, <code>display:none</code> HTML, metadata and invisible Unicode.</p></div>
+        <div class="block"><span class="lbl">Exploitation</span><p>Real bugs from the last two years: pypdf <code>CVE-2025-55197</code> (a FlateDecode chain exhausts RAM just by reading the file), <code>CVE-2025-62707</code> (inline image without <code>EI</code> loops forever), <code>CVE-2025-62708</code> and <code>CVE-2025-66019</code> (LZWDecode memory exhaustion); unstructured <code>CVE-2024-46455</code> (XXE, CVSS 9.8) and <code>CVE-2025-64712</code> (path traversal to arbitrary file write via MSG attachments, CVSS 9.8). One upload hangs or kills the worker and the whole sync stalls (DoS, or denial of wallet on a pay-per-page parser). Hidden text is indirect prompt injection delivered by file format: in 2025, 18 arXiv preprints hid "give a positive review" prompts for AI reviewers (arXiv:2507.06185).</p></div>
+        <div class="block"><span class="lbl">Misconfiguration</span><p>Parsing in the API or indexing process itself, with no timeout or memory cap; trusting zip header sizes; XML parsers with DTDs enabled; extracting archives to shared folders; pinned old parser versions; indexing all extracted text and metadata without checking what renders; dropping bad files silently so nobody notices an attack.</p></div>
+        <div class="block def"><span class="lbl">Defence</span><p>Parse in a <b>sandboxed process</b> (separate process or container, no network, timeout, memory and CPU limits). <b>Budget containers while inflating</b>: upload size, expanded size, ratio, entry count, nesting depth. <b>defusedxml</b> or DTDs and external entities off. Reject absolute, <code>..</code> and drive-letter paths. Preflight PDFs with bounded decoding and refuse odd filter chains; keep parsers patched (pypdf 6.x). Render-aware extraction: drop or flag invisible text, strip Unicode tag, zero-width and bidi characters, keep metadata out of prompts. <b>Quarantine</b> with findings and a hash, and store a trust tier on every chunk. <em>Detect:</em> parse timeouts and OOM kills per source, ratio and budget rejections, hidden-content findings by uploader.</p></div>
+        <div class="block"><span class="lbl">Sources</span><p><a href="https://github.com/py-pdf/pypdf/security/advisories" target="_blank" rel="noopener">pypdf advisories</a> · <a href="https://osv.dev/vulnerability/CVE-2024-46455" target="_blank" rel="noopener">OSV CVE-2024-46455</a> · <a href="https://osv.dev/vulnerability/CVE-2025-64712" target="_blank" rel="noopener">OSV CVE-2025-64712</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP XXE cheat sheet</a> · <a href="https://security.snyk.io/research/zip-slip-vulnerability" target="_blank" rel="noopener">Snyk Zip Slip</a> · <a href="https://arxiv.org/abs/2507.06185" target="_blank" rel="noopener">arXiv:2507.06185</a></p></div>
+        <div class="block"><span class="lbl">Practise</span><p>Runnable <b>ingest-gate-lab</b> (<a href="ingest-gate-lab.zip" download>zip</a>): 18 attacks, a switch for every defence; Attack Range <a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#parser-bomb" target="_blank" rel="noopener">20.7 Parser bomb</a>; Academy Level 9.</p></div>
+      </div>
+    </section>
+
     <!-- ========================= AGENTIC ATTACKS ========================= -->
     <section id="ag-memory">
       <div class="eyebrow">Agentic attacks</div>
@@ -821,6 +850,40 @@ th{font-size:.74rem;font-weight:500;color:var(--faint)}
       </div>
     </section>
 
+    <section id="cc">
+      <div class="eyebrow">Infrastructure</div>
+      <h2 class="sec">Confidential computing for AI</h2>
+      <p>Encryption at rest and in transit leaves model weights, prompts and retrieved data in clear memory while they are used. Confidential computing protects <b>data in use</b>: a trusted execution environment (TEE) keeps memory encrypted and isolated from the host, hypervisor and cloud operator, and remote attestation proves what is running before anyone hands it a key.</p>
+      <div class="vuln">
+        <h4>Weights and prompts exposed in use; key release without (complete) attestation <span class="sev high">High</span></h4>
+        <div class="chips"><span class="chip id">LLM02 · LLM03</span><span class="chip id">AML.T0044 (Full model access)</span><span class="chip id">RFC 9334</span></div>
+        <div class="block"><span class="lbl">Mechanism</span><p><b>TEEs:</b> Intel TDX and AMD SEV-SNP run whole confidential VMs; NVIDIA H100 and later add GPU confidential computing mode with encrypted CPU–GPU transfers. The hardware <b>measures</b> what it loads and signs an <b>attestation report</b> (measurement, firmware/TCB version, debug flag, a caller nonce, and <code>report_data</code> carrying a hash of the TEE's public key). In the IETF RATS model the <b>attester</b> produces evidence, a <b>verifier</b> appraises it against reference values, and the <b>relying party</b>, usually a key broker, releases the envelope-encrypted model key, sealed to the attested key.</p></div>
+        <div class="block"><span class="lbl">Exploitation</span><p>Without a TEE, root on the host, a hypervisor bug or the operator can dump GPU/CPU memory and take the weights. With a TEE but an incomplete key policy: a <b>debug</b> enclave (same measurement, host-readable), a <b>modified loader</b> (wrong measurement), an <b>unpatched TCB</b>, a <b>replayed</b> report (no nonce), a <b>swapped key</b> (report not bound to the key), or a <b>forged</b> report (chain not checked) each gets the key. Limits of the model: physical attacks are out of scope for Intel and AMD. <b>TEE.fail</b> (October 2025) used a DDR5 bus interposer costing under $1,000 to extract keys, including attestation keys, from up-to-date TDX and SEV-SNP machines and undermine GPU attestation; Battering RAM and WireTap did similar on DDR4. And a TEE doesn't make loaded code safe: a pickle model runs its payload inside the enclave.</p></div>
+        <div class="block"><span class="lbl">Misconfiguration</span><p>"Confidential VM" checked as a box with keys still in an ordinary KMS policy; key broker checking the signature only; no minimum TCB or a stale one; static or no nonces; reference measurements nobody updates in CI; debug policy allowed in production; pickle formats loaded inside the TEE.</p></div>
+        <div class="block def"><span class="lbl">Defence</span><p>Envelope-encrypt models; release keys only through an attestation-gated broker (<a href="https://github.com/confidential-containers/trustee" target="_blank" rel="noopener">Trustee</a>, Azure Key Vault Secure Key Release, Google Confidential Space) whose policy checks vendor chain, measurement, debug off, minimum TCB, fresh nonce and key binding; pin measurements from reproducible builds; attest the GPU as well as the CPU; keep safe formats and signing; log every release. Keep physical datacentre security and vendor questions in scope. <em>Detect:</em> refused attestations by reason, releases to new measurements, TCB below policy across the fleet.</p></div>
+        <div class="block"><span class="lbl">Where</span><p>Azure confidential GPU VMs (NCC H100 v5, GA September 2024); Google Cloud Confidential VMs (SEV-SNP, TDX) and A3 confidential VMs with H100; AWS Nitro Enclaves; Confidential Containers (CNCF); Apple Private Cloud Compute as a published reference design for private inference.</p></div>
+        <div class="block"><span class="lbl">Sources</span><p><a href="https://www.rfc-editor.org/rfc/rfc9334" target="_blank" rel="noopener">RFC 9334 RATS</a> · <a href="https://confidentialcomputing.io/" target="_blank" rel="noopener">Confidential Computing Consortium</a> · <a href="https://learn.microsoft.com/en-us/azure/confidential-computing/gpu-options" target="_blank" rel="noopener">Azure confidential GPU</a> · <a href="https://developer.nvidia.com/blog/confidential-computing-on-h100-gpus-for-secure-and-trustworthy-ai/" target="_blank" rel="noopener">NVIDIA H100 CC</a> · <a href="https://security.apple.com/blog/private-cloud-compute/" target="_blank" rel="noopener">Apple PCC</a> · <a href="https://tee.fail/" target="_blank" rel="noopener">TEE.fail</a></p></div>
+        <div class="block"><span class="lbl">Practise</span><p>Runnable <b>model-vault-lab</b> (<a href="model-vault-lab.zip" download>zip</a>): signed safetensors, KMS envelope encryption, a simulated enclave and key broker, 11 attacks with a switch per check; Attack Range <a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#attest-before-decrypt" target="_blank" rel="noopener">18.10 Attest before you decrypt</a>; Academy Level 11.</p></div>
+      </div>
+    </section>
+
+    <!-- ========================= GOVERNANCE ========================= -->
+    <section id="tprm">
+      <div class="eyebrow">Governance</div>
+      <h2 class="sec">AI third-party risk management</h2>
+      <p>Most AI an organisation runs is bought, rented or downloaded: foundation-model APIs, open-weight models, datasets, MLOps tooling and AI features inside existing SaaS. AI third-party risk management (AI TPRM) is how you assess, contract, monitor and exit those suppliers. It has grown into its own discipline because AI vendors add risks classic vendor questionnaires miss: training on your data, silent model changes, fourth-party model providers, prompt injection through integrations, hallucination liability and IP exposure.</p>
+      <p>It has a companion manual of its own, in the same format as this one:</p>
+      <ul>
+        <li><b>Theory:</b> how AI TPRM differs from classic TPRM, the layered AI supply chain, shared-responsibility models (Microsoft, Google SAIF, CSA AICM, AWS scoping matrix), a 15-class risk taxonomy, the standards and laws (NIST AI RMF <code>GOVERN 6</code>, ISO/IEC 42001 <code>A.10</code>, EU AI Act Art. 25 and the 2026 Digital Omnibus dates, OWASP <code>LLM04:2026</code>, ATLAS <code>AML.T0010</code>), and eight real incidents.</li>
+        <li><b>Practice:</b> a nine-stage lifecycle with an inventory schema, a tiering calculator, a 75-question due-diligence questionnaire, a technical validation plan, AI-BOM (G7 minimum elements), a contract clause library, monitoring KRIs, incident and exit checklists, and a control crosswalk.</li>
+        <li><b>Apply it:</b> a worked Tier 1 assessment, copyable templates and a career path.</li>
+      </ul>
+      <div class="note">
+        <span class="lbl">Open the manual</span>
+        <p><a href="https://claude.ai/artifact/5vtpQJFup5cnLUg58pMRr1" target="_blank" rel="noopener">AI Third-Party Risk Management ↗</a>. The attack side of the supply chain (malicious weights, hub abuse, dependency tampering) stays in <a href="#sc-model">AI supply chain security</a> above.</p>
+      </div>
+    </section>
+
     <!-- ========================= PRACTICE ========================= -->
     <section id="skills">
       <div class="eyebrow">Practice</div>
@@ -871,6 +934,58 @@ th{font-size:.74rem;font-weight:500;color:var(--faint)}
         <li><b>Allowlists are defence-in-depth, not the control:</b> OpenAI's own URL-exfil paper concedes residual leakage; EchoLeak and Claude Pirate exfiltrated <em>through</em> the allowlisted domain.</li>
       </ul>
       <p>Pair every finding with its root fix and a detection signal. The per-class fixes and log signals are given in each vulnerability card above under <b>Defence</b>.</p>
+    </section>
+
+
+    <section id="guardrails">
+      <div class="eyebrow">Practice</div>
+      <h2 class="sec">Guardrails engineering &amp; security testing</h2>
+      <p>Guardrails are the classifiers, scanners and rules around a model. They sit at four points: <b>input</b> (injection and jailbreak detectors, PII anonymizers, token limits), <b>retrieval</b>, <b>tool calls</b> (policy on what the agent may do) and <b>output</b> (PII, secrets, URLs, content safety). Treat each one as a control with a measurable miss rate, and test it the way an attacker would.</p>
+      <h3>The main tools</h3>
+      <ul>
+        <li><b>LLM Guard</b> (Protect AI): 16 input and 22 output scanners. <code>scan_prompt</code>/<code>scan_output</code> return sanitized text, <code>{Scanner: valid}</code> and risk scores. <code>PromptInjection</code> defaults to <code>protectai/deberta-v3-base-prompt-injection-v2</code>, threshold 0.92, and in FULL mode scores only the first 512 tokens. Use CHUNKS or SENTENCE. Keep the Anonymize <code>Vault</code> per session.</li>
+        <li><b>NeMo Guardrails</b> (NVIDIA): input, output, retrieval, dialog and tool rails in <code>config.yml</code> plus Colang flows; perplexity-based jailbreak heuristics.</li>
+        <li><b>Llama Guard 3/4</b>: <code>safe</code> or <code>unsafe</code> plus MLCommons categories S1–S14. Block on any unsafe and allow-list exceptions; don't block-list a few categories. <b>Llama Prompt Guard 2</b>: 86M and 22M BENIGN/MALICIOUS classifiers, 512-token window. Prompt Guard 1 fell to character spacing (99.8% bypass, 2024).</li>
+        <li><b>Policy-as-code on tool calls</b>: Cedar (Amazon Bedrock AgentCore Policy evaluates it on every gateway tool call, default deny, forbid wins, schema-validated), OPA/Rego, Invariant data-flow rules. Deterministic, so the model can't argue past them. They fail when a parameter isn't covered or when rules track call order instead of data flow.</li>
+        <li><b>Red teaming in CI</b>: promptfoo (plugins such as <code>bola</code>, <code>rbac</code>, <code>rag-document-exfiltration</code>, <code>indirect-prompt-injection</code>; strategies such as <code>jailbreak:composite</code>, <code>crescendo</code>), garak, PyRIT.</li>
+      </ul>
+      <h3>Unbounded consumption (LLM10:2025)</h3>
+      <p>Set <code>max_tokens</code> on every call, rate-limit by tokens per key and per user, cap agent loop iterations, and alert on spend spikes. Request-count limits alone don't stop denial of wallet; reasoning models can be slowed 13–46x by decoy problems in retrieved context (OverThink, 2025).</p>
+      <h3>Measure honestly</h3>
+      <ul>
+        <li><b>ASR</b> = successes / attempts, with the attempt budget and a <b>Wilson 95% interval</b>. 0/50 still allows up to 7.1%.</li>
+        <li><b>Detectors</b>: report TPR at a fixed FPR, and mind the base rate. At 0.5% attack prevalence, 98% TPR and 2% FPR give about 20% precision.</li>
+        <li><b>Over-refusal</b> (XSTest, OR-Bench) and <b>utility under attack</b> (AgentDojo), so a defence can't win by refusing everything.</li>
+        <li>Always include an <b>adaptive attack</b>: The Attacker Moves Second (2025) broke 12 defences, most above 90% ASR.</li>
+      </ul>
+      <p>Hands-on: <a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-17" target="_blank" rel="noopener">Attack Range Module 17</a> (10 labs).</p>
+    </section>
+
+    <section id="prod-sec">
+      <div class="eyebrow">Practice</div>
+      <h2 class="sec">Production AI security &amp; security-by-design</h2>
+      <p>Most real AI incidents so far are operational: leaked keys, exposed model servers, secrets in logs, ungated prompt changes, unverified models. The frameworks (NCSC/CISA secure AI development guidelines, Google SAIF, NIST AI RMF and AI 600-1) reduce to eight principles.</p>
+      <h3>Eight secure-by-design principles</h3>
+      <ol>
+        <li><b>Treat the model as untrusted.</b> Validate and encode its output before any browser, shell, SQL or tool; never let it make authorization decisions.</li>
+        <li><b>Break the lethal combination.</b> Meta's Rule of Two: at most two of untrusted input, sensitive access, external action per session; all three needs a human.</li>
+        <li><b>Constrain control flow structurally.</b> Action-Selector, Plan-Then-Execute, LLM Map-Reduce, Dual LLM, Code-Then-Execute, Context-Minimization.</li>
+        <li><b>Least privilege, short-lived identity.</b> Workload identity, per-user per-task scopes; no provider keys in front-ends, prompts, traces or repos.</li>
+        <li><b>Secure the AI supply chain.</b> Sign and verify models (OpenSSF model-signing), prefer safetensors, pin versions, keep an ML-BOM.</li>
+        <li><b>Default-deny the network around models.</b> No unauthenticated Ollama, vLLM, Ray, MLflow or notebooks on the internet; egress allowlists for agents.</li>
+        <li><b>Observe and detect.</b> Log identity, model version, tokens, retrieved doc IDs, tool calls with destinations and guardrail verdicts (OTel GenAI conventions; content attributes are opt-in). Write sequence detections mapped to ATLAS.</li>
+        <li><b>Test and govern change.</b> Every prompt, model or tool change through a CI gate that can fail; an AI policy mapped to ISO/IEC 42001 Annex A.</li>
+      </ol>
+      <h3>Deployment checklist</h3>
+      <ul>
+        <li>Kubernetes: namespace enforces Pod Security Standards Restricted (non-root, no privilege escalation, seccomp, drop ALL capabilities, no hostPath); ClusterIP behind an authenticating gateway; default-deny NetworkPolicy; digest-pinned images; no <code>--trust-remote-code</code> without review. (PSS Restricted does not require a read-only root filesystem, though it's worth setting.)</li>
+        <li>Secrets: rotate anything that reached a prompt, trace or repo; redact at the OTel collector; push protection on repos; budget alerts and alerts on Bedrock <code>ValidationException</code> bursts (LLMjacking recon).</li>
+        <li>Exposure: Cisco found 1,139 internet-exposed Ollama servers in 2025 (214 answering unauthenticated); bind to 127.0.0.1 and patch (Probllama, CVE-2024-37032, fixed in 0.1.34).</li>
+        <li>CI: <code>pull_request</code> (not <code>pull_request_target</code>) with least-privilege permissions, secrets or OIDC, pinned model snapshots, prompt paths in triggers, and a hard failure threshold on red-team results.</li>
+      </ul>
+      <h3>Policy essentials</h3>
+      <p>Approved-tools register, data-class rules for prompts, no secrets in prompts, named human review for consequential output, vendor due diligence (retention, training on your data, sub-processors), scoped agent credentials, an AI incident definition and reporting SLA, logging retention limits, shadow-AI discovery, AI literacy (EU AI Act Art. 4, in force since Feb 2025), AI disclosure to users (Art. 50), and a named owner and review date.</p>
+      <p>Hands-on: <a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-18" target="_blank" rel="noopener">Attack Range Module 18</a> (10 labs) and the <b>secure-rag-lab</b> capstone project (Module 22). Runnable projects for the rest of the path: <b>ingest-gate-lab</b>, <b>agent-guard-lab</b>, <b>adversarial-ml-lab</b>, <b>model-vault-lab</b> and <b>soc-agent-lab</b> (each a zip in the project files, with tests, an evaluation matrix and a write-up template).</p>
     </section>
 
 

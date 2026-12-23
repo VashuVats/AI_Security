@@ -1,0 +1,9 @@
+defusedxml>=0.7
+fastapi>=0.110
+uvicorn>=0.29
+pytest>=8
+# optional, for the extensions in the README
+# pypdf>=6.0       # full parser after the preflight (6.x fixes CVE-2025-55197 and friends)
+# pdfplumber       # per-character colour, size and position
+# pytesseract      # render-vs-OCR diff
+# llm-guard        # classifier-based injection scan

@@ -1,0 +1,9 @@
+title: Encoded PowerShell (LLM draft v2)
+status: experimental
+description: Second draft. Uses a field name from a different log schema, so it never fires here.
+logsource: {category: process_creation, product: windows}
+detection:
+  selection:
+    process.command_line|contains: ' -enc '
+  condition: selection
+level: high

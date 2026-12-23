@@ -1,0 +1,9 @@
+scikit-learn>=1.3
+numpy>=1.24
+scipy>=1.10
+fastapi>=0.110
+uvicorn>=0.29
+pytest>=8
+# optional
+# adversarial-robustness-toolbox   # IBM ART: compare its attacks with the hand-written ones
+# matplotlib                       # plot the poison-count curve

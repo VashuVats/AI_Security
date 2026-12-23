@@ -1,0 +1,3 @@
+pytest>=8
+# No other dependencies: the agent, policy engine and simulated world are pure Python.
+# Optional: Ollama (https://ollama.com) for a real planner: LLM_PROVIDER=ollama OLLAMA_MODEL=llama3.2

@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Third-Party Risk Management</title>
+<meta name="claude:search" content="A study reference on third-party risk management for AI: how to assess, contract, monitor and exit AI vendors, model providers, open-weight models and AI-enabled SaaS. It pairs theory (the AI supply chain, risk taxonomy, NIST AI RMF, ISO/IEC 42001, EU AI Act, OWASP, MITRE ATLAS) with practice (inventory, tiering, due-diligence questionnaire, AI-BOM, contract clauses, monitoring, a worked example and copyable templates). Laid out as a technical field manual with a left index rail, light and dark themes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: fixed left index rail + scrolling content column; collapses to stacked on phone.
+   Aesthetic: engineering field manual — warm ink, paper, one signal-amber accent, mono for IDs. */
+:root{
+  --paper:#f6f4ef; --card:#fffdf9; --ink:#1c1a17; --ink-soft:#4a463f; --faint:#78726a;
+  --line:#e0dacf; --line-strong:#ccc4b6;
+  --accent:#b4451f; --accent-soft:#f3e2d8; --link:#1f5f6b;
+  --rail:#201d19; --rail-ink:#e9e3d6; --rail-faint:#a39a8a; --rail-line:#3a362f;
+  --sev-crit:#b4281f; --sev-high:#c0631a; --sev-med:#a88406; --sev-ref:#5c7a52;
+  --chip:#ece6da; --chip-ink:#4a463f;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#15130f; --card:#1e1b16; --ink:#ece6da; --ink-soft:#c3bbab; --faint:#8f8778;
+  --line:#2e2a23; --line-strong:#423d34;
+  --accent:#e2733f; --accent-soft:#38261c; --link:#5fb7c4;
+  --rail:#0f0d0a; --rail-ink:#e9e3d6; --rail-faint:#8f8778; --rail-line:#2a2721;
+  --sev-crit:#e8574a; --sev-high:#e0883a; --sev-med:#d6b531; --sev-ref:#8fb77f;
+  --chip:#2a2620; --chip-ink:#c3bbab; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#15130f; --card:#1e1b16; --ink:#ece6da; --ink-soft:#c3bbab; --faint:#8f8778;
+  --line:#2e2a23; --line-strong:#423d34;
+  --accent:#e2733f; --accent-soft:#38261c; --link:#5fb7c4;
+  --rail:#0f0d0a; --rail-ink:#e9e3d6; --rail-faint:#8f8778; --rail-line:#2a2721;
+  --sev-crit:#e8574a; --sev-high:#e0883a; --sev-med:#d6b531; --sev-ref:#8fb77f;
+  --chip:#2a2620; --chip-ink:#c3bbab; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;
+  font-size:15.5px;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--rail)}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{text-wrap:balance;line-height:1.2;font-weight:600}
+code{font-family:var(--mono);font-size:.88em;background:var(--chip);padding:.08em .35em;border-radius:3px}
+
+/* shell */
+.shell{display:grid;grid-template-columns:270px minmax(0,1fr);gap:0;max-width:1240px;margin:0 auto}
+/* index rail */
+.rail{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;height:100vh;height:100dvh;
+  background:var(--rail);color:var(--rail-ink);overflow-y:auto;
+  padding:0 0 2rem;border-right:1px solid var(--rail-line)}
+.rail-head{padding:1.3rem max(16px,env(safe-area-inset-left,0px)) 1rem 1.3rem;position:sticky;top:0;background:var(--rail);z-index:2;border-bottom:1px solid var(--rail-line)}
+.rail-head .mark{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;color:var(--accent);text-transform:uppercase}
+.rail-head .ttl{font-size:1.05rem;font-weight:600;margin:.25rem 0 0;letter-spacing:-.01em}
+.rail nav{padding:.5rem .7rem .5rem 1.3rem}
+.rail nav a{display:block;color:var(--rail-faint);padding:.26rem 0;font-size:.86rem;border:0}
+.rail nav a:hover{color:var(--rail-ink);text-decoration:none}
+.rail nav .grp{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--rail-ink);margin:1.1rem 0 .3rem;opacity:.65}
+.rail nav .sub{padding-left:.8rem;font-size:.82rem}
+
+/* content */
+.content{min-width:0;padding:0 max(28px,env(safe-area-inset-right,0px)) 5rem max(28px,env(safe-area-inset-left,28px))}
+.wrap{max-width:820px;margin:0 auto}
+section{padding-top:2.4rem;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 1rem)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 .4rem}
+h2.sec{font-size:1.7rem;margin:.1rem 0 .3rem;letter-spacing:-.02em;border-bottom:2px solid var(--line-strong);padding-bottom:.5rem}
+h3{font-size:1.18rem;margin:2rem 0 .5rem;letter-spacing:-.01em}
+p{margin:.6rem 0;color:var(--ink-soft)}
+.lead{font-size:1.05rem;color:var(--ink)}
+ul,ol{margin:.5rem 0;padding-left:1.25rem}
+li{margin:.3rem 0;color:var(--ink-soft)}
+
+/* hero */
+.hero{padding:3rem 0 1rem;border-bottom:1px solid var(--line)}
+.hero h1{font-size:2.5rem;letter-spacing:-.03em;margin:.3rem 0 .4rem}
+.hero .mark{font-family:var(--mono);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.hero p{font-size:1.1rem;max-width:62ch}
+.statline{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.statline .s{font-family:var(--mono);font-size:.74rem;background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:.3rem .7rem;color:var(--ink-soft)}
+.statline .s b{color:var(--accent);font-weight:600}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}
+.chip{font-family:var(--mono);font-size:.7rem;padding:.2rem .5rem;border-radius:4px;background:var(--chip);
+  color:var(--chip-ink);border:1px solid var(--line);white-space:nowrap}
+.chip.id{background:transparent;border-color:var(--line-strong)}
+.sev{font-family:var(--mono);font-size:.68rem;font-weight:600;padding:.15rem .5rem;border-radius:4px;
+  text-transform:uppercase;letter-spacing:.04em;color:#fff}
+.sev.crit{background:var(--sev-crit)} .sev.high{background:var(--sev-high)}
+.sev.med{background:var(--sev-med)} .sev.ref{background:var(--sev-ref)}
+
+/* vuln card */
+.vuln{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.2rem 1.3rem;margin:1rem 0;
+  border-left:4px solid var(--accent)}
+.vuln > h4{font-size:1.08rem;margin:0 0 .2rem;display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.vuln .vid{font-family:var(--mono);font-size:.78rem;color:var(--faint)}
+.vuln .block{margin-top:.75rem}
+.vuln .block > .lbl{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);display:block;margin-bottom:.15rem}
+.vuln .block p{margin:.15rem 0}
+.vuln .block.def > .lbl{color:var(--sev-ref)}
+
+/* tables */
+.tblwrap{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:520px}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);
+  background:var(--card);position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td code{white-space:nowrap}
+
+/* callout */
+.note{background:var(--accent-soft);border:1px solid var(--line-strong);border-radius:8px;padding:.9rem 1.1rem;margin:1rem 0}
+.note .lbl{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.note p{margin:.3rem 0;color:var(--ink)}
+
+/* resource grid */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.8rem;margin:1rem 0}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.9rem 1rem}
+.rcard h4{margin:0 0 .25rem;font-size:.98rem}
+.rcard p{margin:.1rem 0;font-size:.84rem}
+.rcard .meta{font-family:var(--mono);font-size:.68rem;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+
+/* theme toggle */
+.toggle{position:fixed;top:calc(env(safe-area-inset-top,0px) + .7rem);right:calc(env(safe-area-inset-right,0px) + .8rem);
+  z-index:70;background:var(--card);border:1px solid var(--line-strong);color:var(--ink-soft);
+  font-family:var(--mono);font-size:.7rem;border-radius:6px;padding:.4rem .6rem;cursor:pointer}
+.footer{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--faint)}
+.footer code{font-size:.8em}
+
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rail-line)}
+  .rail nav{columns:2;column-gap:1.2rem;padding-right:1.3rem}
+  .rail nav .grp{break-after:avoid}
+  .hero h1{font-size:2rem}
+  .content{padding-left:max(18px,env(safe-area-inset-left,18px));padding-right:max(18px,env(safe-area-inset-right,18px))}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+/* ===== Theme: matches the Attack Range (graphite neutrals, hairlines, one periwinkle accent, mono for IDs) ===== */
+:root{
+  --paper:#f7f8fa; --card:#ffffff; --ink:#13151a; --ink-soft:#555b66; --faint:#8a909b;
+  --line:#e2e5ea; --line-strong:#d3d7de; --accent:#3442c4; --accent-soft:#eceefd; --link:#3442c4;
+  --rail:#ffffff; --rail-ink:#13151a; --rail-faint:#555b66; --rail-line:#e2e5ea;
+  --sev-crit:#b3372b; --sev-high:#b8621b; --sev-med:#8a6412; --sev-ref:#1c8556;
+  --chip:#f0f2f5; --chip-ink:#555b66;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --sans:"Geist",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0a0b0d; --card:#101114; --ink:#f1f2f4; --ink-soft:#a4a9b3; --faint:#6b717c;
+  --line:#23262c; --line-strong:#30343c; --accent:#aeb5ff; --accent-soft:#191c38; --link:#aeb5ff;
+  --rail:#101114; --rail-ink:#f1f2f4; --rail-faint:#a4a9b3; --rail-line:#23262c;
+  --sev-crit:#f08c80; --sev-high:#e0974f; --sev-med:#dcb665; --sev-ref:#4fc48d;
+  --chip:#16181c; --chip-ink:#a4a9b3; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#0a0b0d; --card:#101114; --ink:#f1f2f4; --ink-soft:#a4a9b3; --faint:#6b717c;
+  --line:#23262c; --line-strong:#30343c; --accent:#aeb5ff; --accent-soft:#191c38; --link:#aeb5ff;
+  --rail:#101114; --rail-ink:#f1f2f4; --rail-faint:#a4a9b3; --rail-line:#23262c;
+  --sev-crit:#f08c80; --sev-high:#e0974f; --sev-med:#dcb665; --sev-ref:#4fc48d;
+  --chip:#16181c; --chip-ink:#a4a9b3; color-scheme:dark;
+}
+:root[data-theme="light"]{color-scheme:light}
+body{margin:0;font-size:16px;line-height:1.7}
+a{text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+h1,h2,h3,h4{letter-spacing:-.015em}
+.shell{max-width:none;grid-template-columns:288px minmax(0,1fr)}
+.rail-head{border-bottom:1px solid var(--rail-line);padding-top:1.3rem}
+.rail-head .mark,.hero .mark,.eyebrow{font-family:var(--mono);letter-spacing:.02em;text-transform:none;font-size:.74rem;font-weight:400}
+.rail-head .ttl{font-size:.98rem}
+.rail nav{padding:.3rem .6rem 1rem 1.25rem}
+.rail nav .grp{font-family:var(--sans);letter-spacing:.02em;text-transform:none;font-size:.7rem;font-weight:500;color:var(--faint);opacity:1;margin:1.3rem 0 .3rem}
+.rail nav a.sub{padding:.3rem .6rem;margin-left:-.6rem;border-radius:8px;font-size:.865rem;color:var(--rail-faint);transition:background .12s,color .12s}
+.rail nav a.sub:hover{background:var(--chip);color:var(--rail-ink)}
+.rail nav a.sub.on{background:var(--accent-soft);color:var(--rail-ink);font-weight:500}
+.wrap{max-width:760px}
+section{padding-top:3.4rem}
+h2.sec{font-size:1.6rem;letter-spacing:-.03em;border-bottom:1px solid var(--line);padding-bottom:.7rem}
+.hero{padding-top:3.4rem}
+.hero h1{font-size:clamp(1.9rem,4.2vw,2.5rem);letter-spacing:-.035em;line-height:1.08}
+.statline{gap:.4rem 1.4rem}
+.statline .s{font-family:var(--sans);font-size:.84rem;border:none;background:none;padding:0;border-radius:0}
+.statline .s b{font-family:var(--mono);font-weight:500;color:var(--ink)}
+code{background:var(--chip);border-radius:5px}
+.chip,.chip.id{font-family:var(--mono);font-size:.68rem;border:1px solid var(--line);background:transparent;border-radius:99px;padding:.12rem .55rem}
+.sev{font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:0;text-transform:none;background:none!important;padding:0;display:inline-flex;align-items:center;gap:5px}
+.sev::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.sev.crit{color:var(--sev-crit)}.sev.high{color:var(--sev-high)}.sev.med{color:var(--sev-med)}.sev.ref{color:var(--sev-ref)}
+.vuln{border:1px solid var(--line);border-radius:12px;padding:1.3rem 1.4rem}
+.vuln>h4{gap:.7rem}
+.vuln .vid{font-family:var(--mono)}
+.vuln .block>.lbl,.note .lbl,th{font-family:var(--sans);letter-spacing:0;text-transform:none}
+.vuln .block>.lbl{font-size:.8rem;font-weight:600;color:var(--ink)}
+.vuln .block.def>.lbl{color:var(--sev-ref)}
+.tblwrap{border-radius:12px}
+th{font-size:.74rem;font-weight:500;color:var(--faint)}
+.note{border:none;border-radius:12px}
+.note .lbl{font-size:.82rem;color:var(--accent)}
+.rcard{border-radius:12px}
+.rcard .meta{font-family:var(--mono);font-size:.68rem;letter-spacing:0;text-transform:none}
+.toggle{font-family:var(--sans);font-size:.78rem;border-radius:8px;padding:.4rem .75rem;border-color:var(--line-strong);background:var(--card);color:var(--ink-soft)}
+.toggle:hover{color:var(--ink)}
+@media (max-width:860px){.shell{grid-template-columns:1fr}.rail nav{columns:1}.rail nav a.sub{margin-left:0}}
+
+/* ===== AI TPRM page additions (same tokens as the Field Manual) ===== */
+sup.c{font-size:.68em;line-height:0;margin-left:1px}
+sup.c a{font-family:var(--mono);color:var(--faint)}
+sup.c a:hover{color:var(--accent)}
+.layers{margin:1.2rem 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.layer{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,120px);gap:.2rem 1rem;padding:.8rem 1rem;border-bottom:1px solid var(--line);align-items:baseline}
+.layer:last-child{border-bottom:0}
+.layer b{color:var(--ink);font-weight:600;font-size:.93rem}
+.layer span{color:var(--ink-soft);font-size:.88rem}
+.layer em{font-style:normal;font-family:var(--mono);font-size:.68rem;color:var(--faint);text-align:right}
+.layer.you{background:var(--accent-soft)}
+.flow{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.1rem 0;padding:0;list-style:none}
+.flow li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.55rem .75rem;font-size:.86rem;color:var(--ink);flex:1 1 140px;min-width:0}
+.flow li small{display:block;color:var(--faint);font-size:.76rem;line-height:1.4;margin-top:.15rem}
+.flow li i{font-style:normal;font-family:var(--mono);font-size:.68rem;color:var(--accent);display:block}
+.qtbl td:first-child{width:46%}
+.qtbl td.q{color:var(--ink)}
+.good{color:var(--sev-ref)} .bad{color:var(--sev-crit)}
+.tier{font-family:var(--mono);font-size:.72rem;font-weight:500;padding:.1rem .5rem;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.tier.t1{color:var(--sev-crit)} .tier.t2{color:var(--sev-high)} .tier.t3{color:var(--sev-med)} .tier.t4{color:var(--sev-ref)}
+details.tpl{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:1rem 0;padding:0}
+details.tpl>summary{cursor:pointer;padding:.85rem 1.1rem;font-weight:600;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+details.tpl>summary::-webkit-details-marker{display:none}
+details.tpl>summary::after{content:"Show";font-family:var(--mono);font-size:.7rem;font-weight:400;color:var(--accent)}
+details.tpl[open]>summary::after{content:"Hide"}
+details.tpl .tplbody{padding:0 1.1rem 1rem}
+pre.code{background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;overflow-x:auto;font-family:var(--mono);font-size:.78rem;line-height:1.55;color:var(--ink);white-space:pre;margin:.6rem 0}
+.copybtn{font-family:var(--sans);font-size:.78rem;border:1px solid var(--line-strong);background:var(--card);color:var(--ink-soft);border-radius:8px;padding:.35rem .7rem;cursor:pointer;min-height:34px}
+.copybtn:hover{color:var(--ink)}
+ul.check{list-style:none;padding-left:0}
+ul.check li{display:flex;gap:.6rem;align-items:flex-start;margin:.35rem 0}
+ul.check input{margin-top:.35rem;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem;margin:1rem 0}
+.calc .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:.4rem 1rem;align-items:center;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.calc .row:last-of-type{border-bottom:0}
+.calc label{font-size:.9rem;color:var(--ink)}
+.calc label small{display:block;color:var(--faint);font-size:.78rem}
+.calc select{font:inherit;font-size:16px;width:100%;padding:.45rem .6rem;border-radius:8px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);min-height:44px}
+.calc .out{margin-top:1rem;padding:.9rem 1rem;border-radius:10px;background:var(--accent-soft)}
+.calc .out b{font-size:1.05rem;color:var(--ink)}
+.calc .out p{margin:.3rem 0 0;color:var(--ink)}
+.kv{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:.25rem 1rem;font-size:.9rem;margin:.6rem 0}
+.kv dt{color:var(--faint)} .kv dd{margin:0;color:var(--ink-soft)}
+.biblio li{font-size:.88rem;margin:.45rem 0}
+.biblio li:target{background:var(--accent-soft);border-radius:6px}
+.pill-row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+@media (max-width:640px){
+  .layer{grid-template-columns:1fr}.layer em{text-align:left}
+  .calc .row{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<button class="toggle" id="themeBtn" aria-label="Toggle colour theme">◐ Theme</button>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-head">
+      <div class="mark">Field Manual · Governance</div>
+      <div class="ttl">AI Third-Party Risk</div>
+    </div>
+    <nav>
+      <a href="https://claude.ai/artifact/3VJ7H2bAwaDXbAq4wuLA71" class="sub" target="_blank" rel="noopener">← AI Security Field Manual ↗</a>
+      <a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb" class="sub" target="_blank" rel="noopener">Attack Range (labs) ↗</a>
+
+      <a href="#start" class="grp">Start here</a>
+      <a href="#how" class="sub">How to use this section</a>
+      <a href="#terms" class="sub">Key terms</a>
+
+      <span class="grp">Part I · Theory</span>
+      <a href="#what" class="sub">What AI TPRM is</a>
+      <a href="#diff" class="sub">How it differs from classic TPRM</a>
+      <a href="#chain" class="sub">The AI supply chain</a>
+      <a href="#shared" class="sub">Shared responsibility</a>
+      <a href="#risks" class="sub">AI third-party risk taxonomy</a>
+      <a href="#regs" class="sub">Standards &amp; regulation</a>
+      <a href="#cases" class="sub">Case studies</a>
+
+      <span class="grp">Part II · Practice</span>
+      <a href="#lifecycle" class="sub">The AI TPRM lifecycle</a>
+      <a href="#inventory" class="sub">1 · AI vendor inventory</a>
+      <a href="#tiering" class="sub">2 · Risk tiering</a>
+      <a href="#ddq" class="sub">3 · Due-diligence questionnaire</a>
+      <a href="#validate" class="sub">4 · Technical validation</a>
+      <a href="#aibom" class="sub">5 · AI-BOM</a>
+      <a href="#contract" class="sub">6 · Contracts &amp; DPAs</a>
+      <a href="#integrate" class="sub">7 · Integration controls</a>
+      <a href="#monitor" class="sub">8 · Continuous monitoring</a>
+      <a href="#exit" class="sub">9 · Incidents &amp; exit</a>
+      <a href="#crosswalk" class="sub">Control crosswalk</a>
+
+      <span class="grp">Apply it</span>
+      <a href="#worked" class="sub">Worked example</a>
+      <a href="#templates" class="sub">Templates &amp; checklists</a>
+      <a href="#career" class="sub">Career &amp; study path</a>
+      <a href="#sources" class="sub">Sources</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+  <div class="wrap">
+
+    <header class="hero" id="start">
+      <div class="mark">Governance · Risk · Supply chain — AI vendor assurance reference</div>
+      <h1>AI Third-Party Risk Management</h1>
+      <p class="lead">How organisations assess, contract, monitor and exit the AI they buy, rent or download: foundation-model APIs, open-weight models, datasets, MLOps tooling and the AI quietly added to SaaS they already use. Theory first, then the working method, a worked example and templates you can reuse.</p>
+      <div class="statline">
+        <span class="s"><b>15</b> AI-specific risk classes</span>
+        <span class="s"><b>9</b> lifecycle stages</span>
+        <span class="s"><b>70+</b> due-diligence questions</span>
+        <span class="s"><b>12</b> frameworks mapped</span>
+        <span class="s"><b>8</b> real incidents analysed</span>
+      </div>
+    </header>
+
+    <section id="how">
+      <div class="eyebrow">Orientation</div>
+      <h2 class="sec">How to use this section</h2>
+      <p>Third-party risk management (TPRM) is the discipline of making sure the outside organisations you depend on don't become your weakest point. AI changes what "depend on" means. When you call a model API, you are not just sending data to a processor: you are letting someone else's statistical system, trained on data you have never seen and updated on a schedule you don't control, make or shape decisions inside your business. This section treats that problem the way an assessor, auditor or GRC engineer would meet it on the job.</p>
+      <ul>
+        <li><b>Part I · Theory</b> explains what is genuinely new: the layered AI supply chain, who is responsible for what, the fifteen risk classes that traditional vendor questionnaires miss, and how NIST, ISO/IEC, the EU AI Act, OWASP and MITRE ATLAS each frame third-party AI.</li>
+        <li><b>Part II · Practice</b> walks the nine-stage lifecycle in the order you would run it: inventory, tiering, questionnaire, technical validation, AI-BOM, contract, integration controls, monitoring, incident and exit.</li>
+        <li><b>Apply it</b> runs one vendor through the whole method end to end, then gives copyable templates and a study path for the field.</li>
+      </ul>
+      <p>Citations in square brackets link to the numbered <a href="#sources">Sources</a> list at the end, which favours primary documents (standards bodies, regulators, government agencies and the original incident disclosures) over commentary.</p>
+      <div class="note">
+        <span class="lbl">Currency of facts</span>
+        <p>Regulatory dates and framework versions are current to December 2026. In particular, the EU AI Act's high-risk deadlines were moved by the Digital Omnibus (Regulation (EU) 2026/1744, in force 27 July 2026) <sup class="c"><a href="#s9">[9]</a></sup>, and OWASP renumbered Supply Chain from LLM03 (2025) to LLM04 (2026) <sup class="c"><a href="#s12">[12]</a></sup><sup class="c"><a href="#s13">[13]</a></sup>. Check the edition your organisation or auditor uses before citing an ID in a report.</p>
+      </div>
+    </section>
+
+    <section id="terms">
+      <div class="eyebrow">Orientation</div>
+      <h2 class="sec">Key terms</h2>
+      <div class="tblwrap"><table>
+        <tr><th>Term</th><th>Meaning in this section</th></tr>
+        <tr><td><b>Third party</b></td><td>Any external organisation that supplies an AI component or service you rely on: a model provider, a SaaS vendor with AI features, a data or labelling supplier, a hosting platform, a consultancy that fine-tunes for you.</td></tr>
+        <tr><td><b>Fourth / Nth party</b></td><td>Your vendor's vendors. For AI this is usually the foundation-model provider behind an "AI-powered" SaaS product, plus that product's analytics, hosting and vector-database subprocessors.</td></tr>
+        <tr><td><b>Foundation / GPAI model</b></td><td>A large model trained on broad data that many downstream systems build on. The EU AI Act calls it a <em>general-purpose AI model</em> and gives its provider documentation duties towards downstream providers <sup class="c"><a href="#s8">[8]</a></sup>.</td></tr>
+        <tr><td><b>Open-weight model</b></td><td>A model whose weights you download and run yourself (Llama, Mistral, Qwen, Gemma and so on). There is often no contract at all, only a licence, so assurance shifts from questionnaires to technical verification.</td></tr>
+        <tr><td><b>Provider / deployer</b></td><td>EU AI Act roles. The <em>provider</em> develops a system and places it on the market; the <em>deployer</em> uses it under its own authority. A deployer that rebrands, substantially modifies or repurposes a high-risk system can become its provider (Art. 25) <sup class="c"><a href="#s7">[7]</a></sup>.</td></tr>
+        <tr><td><b>AI-BOM</b></td><td>AI bill of materials: a machine-readable inventory of the models, datasets, software, infrastructure and security properties that make up an AI system. G7 cyber agencies published minimum elements in May 2026 <sup class="c"><a href="#s23">[23]</a></sup>.</td></tr>
+        <tr><td><b>Inherent vs residual risk</b></td><td>Inherent risk is the exposure before you look at the vendor's controls (driven by data, use case and integration). Residual risk is what is left after controls, contract terms and your own compensating measures.</td></tr>
+        <tr><td><b>Shadow AI</b></td><td>AI used without going through intake: staff using consumer chatbots, or an existing vendor switching on an AI feature that processes your data without telling you.</td></tr>
+      </table></div>
+    </section>
+
+    <!-- ========================= PART I · THEORY ========================= -->
+    <section id="what">
+      <div class="eyebrow">Part I · Theory</div>
+      <h2 class="sec">What AI third-party risk management is</h2>
+      <p class="lead">AI TPRM is the set of governance processes and technical checks an organisation uses to identify, assess, treat and monitor the risks that come from AI components and services it obtains from outside, across the whole relationship from intake to exit.</p>
+      <p>Every major framework now carves this out as its own obligation rather than leaving it to general procurement. The NIST AI Risk Management Framework gives it a dedicated category, <code>GOVERN 6</code>: "policies and procedures are in place to address AI risks and benefits arising from third-party software and data and other supply chain issues", with sub-categories for third-party IP risk (<code>GV-6.1</code>) and contingency plans for failures of high-risk third-party data or AI systems (<code>GV-6.2</code>) <sup class="c"><a href="#s1">[1]</a></sup>. It returns to the theme in <code>MAP 4</code> (map risks of every component, including third-party software and data) and <code>MANAGE 3</code> (monitor third-party resources, and monitor pre-trained models as part of regular maintenance) <sup class="c"><a href="#s1">[1]</a></sup>. NIST's Generative AI Profile lists "Value Chain and Component Integration" as one of its twelve generative-AI risks: third-party datasets, pre-trained models and libraries that are "not transparently or appropriately vetted", which "diminishes transparency or accountability for downstream users" <sup class="c"><a href="#s2">[2]</a></sup>.</p>
+      <p>ISO/IEC 42001, the certifiable AI management-system standard, puts the same idea in Annex A control objective <code>A.10 Third-party and customer relationships</code>: allocate responsibilities across the AI life cycle (<code>A.10.2</code>), make sure suppliers' services, products and materials fit your approach to responsible AI (<code>A.10.3</code>), and handle customer expectations (<code>A.10.4</code>) <sup class="c"><a href="#s4">[4]</a></sup>. The EU AI Act goes further and makes cooperation along the value chain a legal duty (Art. 25) <sup class="c"><a href="#s7">[7]</a></sup>.</p>
+
+      <h3>Why it became its own discipline</h3>
+      <ul>
+        <li><b>Most AI is bought, not built.</b> Shared Assessments cites research that 78% of companies are highly reliant on third-party AI, and that bought solutions are about twice as likely as in-house builds to reach full deployment <sup class="c"><a href="#s18">[18]</a></sup>. The risk lives in the supply chain because that is where the AI comes from.</li>
+        <li><b>AI arrives inside existing vendors.</b> A CRM, help desk or HR suite you assessed three years ago may have added a generative feature, routed your records to a model provider, and added that provider as a subprocessor in a privacy-policy update. Your original assessment never saw it.</li>
+        <li><b>Behaviour is a property of the vendor's choices.</b> A conventional SaaS feature behaves the same until the vendor ships code. A model's behaviour depends on training data, fine-tuning, safety tuning and system prompts that the vendor can change silently, and on inputs from the open internet that nobody controls.</li>
+        <li><b>Regulators now expect it.</b> The EU AI Act assigns duties to deployers of systems they did not build, US federal acquisition rules (OMB M-25-22) mandate AI-specific contract terms <sup class="c"><a href="#s25">[25]</a></sup>, and financial regulators fold AI providers into ICT third-party regimes such as DORA <sup class="c"><a href="#s26">[26]</a></sup>.</li>
+      </ul>
+
+      <h3>The four questions AI TPRM answers</h3>
+      <div class="tblwrap"><table>
+        <tr><th>Question</th><th>Classic TPRM answers it with</th><th>AI TPRM adds</th></tr>
+        <tr><td>Can we trust them with our data?</td><td>SOC 2, ISO 27001, DPA, pen-test letter</td><td>Retention of prompts and outputs, training on customer data, abuse-monitoring access, legal-hold exposure, model memorisation</td></tr>
+        <tr><td>Will the service work?</td><td>SLA, BCP/DR evidence, financial health</td><td>Output quality on <em>your</em> task, hallucination rate, drift after model updates, deprecation schedule, rate limits</td></tr>
+        <tr><td>Can it hurt us or others?</td><td>Rarely asked beyond security</td><td>Bias, unsafe output, IP infringement in outputs, prompt-injection-driven actions, liability for what the AI says</td></tr>
+        <tr><td>Can we leave?</td><td>Data return clause</td><td>Portability of fine-tunes, embeddings and prompts, re-validation cost on a new model, lock-in to one provider's tool-calling and safety stack</td></tr>
+      </table></div>
+    </section>
+
+    <section id="diff">
+      <div class="eyebrow">Part I · Theory</div>
+      <h2 class="sec">How AI TPRM differs from traditional TPRM</h2>
+      <p>Traditional TPRM grew up assessing deterministic software and the people who run it. Its instruments (security questionnaires such as SIG or CAIQ, SOC 2 reports, ISO 27001 certificates, penetration-test summaries) remain necessary for AI vendors. They are no longer sufficient, for structural reasons summarised below.</p>
+      <div class="tblwrap"><table>
+        <tr><th>Dimension</th><th>Traditional third party</th><th>AI third party</th></tr>
+        <tr><td>What you buy</td><td>Deterministic functionality; same input gives same output</td><td>Probabilistic behaviour; output varies, and correctness has to be measured statistically on your own data</td></tr>
+        <tr><td>Change cadence</td><td>Versioned releases, release notes</td><td>Model weights, safety tuning and system prompts change, sometimes behind a stable API name; "latest" aliases move silently</td></tr>
+        <tr><td>Data flow</td><td>Data stored and processed per DPA</td><td>Data may also be logged for abuse monitoring, reviewed by humans, used for training, memorised and later regurgitated, or preserved under court order</td></tr>
+        <tr><td>Supply chain depth</td><td>Hosting and a few subprocessors</td><td>Model provider, base-model creator, dataset creators, labelling workforce, vector DB, orchestration framework, tool and plugin authors (MCP servers), GPU cloud</td></tr>
+        <tr><td>Attack surface</td><td>Network, application, identity</td><td>Adds prompt injection through any content the model reads, poisoned training data, backdoored weights, malicious model files, model extraction</td></tr>
+        <tr><td>Harm types</td><td>Confidentiality, integrity, availability</td><td>Adds fairness, safety, accuracy (hallucination), IP, explainability, and the organisation's liability for what the AI tells customers</td></tr>
+        <tr><td>Assurance evidence</td><td>Certifications, audit reports</td><td>Adds model cards, system cards, eval and red-team results, AI-BOM, training-data summaries, ISO/IEC 42001 certificates, CSA STAR for AI, your own testing</td></tr>
+        <tr><td>Contracting</td><td>MSA + DPA + SLA</td><td>Adds no-training clauses, output IP and indemnity, model-change notice, eval rights, AI Act cooperation clauses, AI-specific incident definitions</td></tr>
+        <tr><td>Who owns the risk internally</td><td>Procurement, security, privacy</td><td>Adds model risk management, legal (IP), responsible-AI or ethics review, the business owner of the use case</td></tr>
+      </table></div>
+      <div class="note">
+        <span class="lbl">The key mental shift</span>
+        <p>In classic TPRM you mostly assess the <b>vendor</b>. In AI TPRM you must also assess the <b>use case</b>: the same model API is low risk when it drafts internal meeting notes and high risk when it answers customers about refunds or screens job applicants. Tiering is therefore driven by what you do with the AI, not by who the vendor is.</p>
+      </div>
+    </section>
+
+    <section id="chain">
+      <div class="eyebrow">Part I · Theory</div>
+      <h2 class="sec">The AI supply chain</h2>
+      <p>An AI system is assembled from layers, and each layer can come from a different supplier. The Australian Signals Directorate's 2025 guidance on AI/ML supply-chain risk, published with Five Eyes partners, frames the chain as data, models, software, and infrastructure and hardware, each with its own failure modes <sup class="c"><a href="#s27">[27]</a></sup>. MITRE ATLAS models attacks on exactly these layers as sub-techniques of <code>AML.T0010 AI Supply Chain Compromise</code>: <code>.000</code> Hardware, <code>.001</code> AI Software, <code>.002</code> Data, <code>.003</code> Model, <code>.004</code> Container Registry and <code>.005</code> AI Agent Tool <sup class="c"><a href="#s14">[14]</a></sup>.</p>
+      <div class="layers" role="list" aria-label="Layers of the AI supply chain">
+        <div class="layer you" role="listitem"><b>Your AI application</b><span>Prompts, system prompts, retrieval (RAG) index, guardrails, business logic, the human workflow around it</span><em>you</em></div>
+        <div class="layer" role="listitem"><b>Agents, tools &amp; plugins</b><span>MCP servers, browser and code tools, SaaS connectors (OAuth), A2A agents; often written by small third parties or individuals</span><em>ATLAS .005</em></div>
+        <div class="layer" role="listitem"><b>Orchestration &amp; MLOps</b><span>LangChain / LlamaIndex style frameworks, vector databases, eval and observability SaaS, model registries, notebooks, inference servers (vLLM, Ray, Ollama)</span><em>ATLAS .001</em></div>
+        <div class="layer" role="listitem"><b>Model access</b><span>Foundation-model APIs (direct or via a cloud marketplace), fine-tuning services, or open weights pulled from a model hub, plus adapters (LoRA), quantised and merged variants</span><em>ATLAS .003</em></div>
+        <div class="layer" role="listitem"><b>Data</b><span>Pre-training corpora, licensed datasets, scraped web data, labelling and RLHF workforces, synthetic data vendors, your own data sent for fine-tuning</span><em>ATLAS .002</em></div>
+        <div class="layer" role="listitem"><b>Infrastructure</b><span>GPU clouds, container registries, CI/CD, hardware and firmware, on-device runtimes</span><em>ATLAS .000 · .004</em></div>
+      </div>
+      <h3>Five ways organisations consume third-party AI</h3>
+      <p>Assessment depth depends on how much of the stack you control. The AWS Generative AI Security Scoping Matrix is the most widely used way to name this <sup class="c"><a href="#s19">[19]</a></sup>:</p>
+      <div class="tblwrap"><table>
+        <tr><th>Scope</th><th>What it is</th><th>Example</th><th>Where TPRM effort goes</th></tr>
+        <tr><td><code>1</code> Consumer app</td><td>Public generative AI service used under its consumer terms</td><td>An employee pastes a draft into a public chatbot</td><td>Acceptable-use policy, terms review (training, retention, jurisdiction), blocking or brokering via a gateway</td></tr>
+        <tr><td><code>2</code> Enterprise app</td><td>SaaS with generative features under a business contract</td><td>A scheduling or CRM tool that drafts content</td><td>Classic TPRM plus AI addendum: Nth-party model provider, training opt-out, feature-level data flows</td></tr>
+        <tr><td><code>3</code> Pre-trained model</td><td>You build on a third-party foundation model via API</td><td>A support bot built on a hosted model</td><td>Model-provider due diligence, your own evals and red-teaming, model-version pinning, provider change notices</td></tr>
+        <tr><td><code>4</code> Fine-tuned model</td><td>You fine-tune a third-party model on your data</td><td>A model tuned on product docs to write marketing copy</td><td>All of scope 3, plus custody of training data and resulting weights, portability of the fine-tune, licence terms of the base model</td></tr>
+        <tr><td><code>5</code> Self-trained model</td><td>You train from scratch</td><td>A domain model trained on licensed data</td><td>Data-supplier and labelling-vendor diligence, compute provider, software dependencies; model risk is now first-party</td></tr>
+      </table></div>
+      <p>A sixth pattern sits beside these: <b>open weights you host yourself</b>. It looks like scope 3 or 4 technically, but there is no vendor relationship to lean on. Due diligence becomes provenance verification (who published it, is it signed, is the hash pinned), licence review, file-format safety (safetensors rather than pickle) and behavioural evaluation. The <a href="https://claude.ai/artifact/3VJ7H2bAwaDXbAq4wuLA71#sc-model" target="_blank" rel="noopener">Field Manual's supply-chain chapter</a> covers the attack side of this in depth.</p>
+
+      <h3>Fourth-party concentration</h3>
+      <p>A small number of foundation-model providers and GPU clouds sit underneath a very large number of AI products. If you inventory twenty "AI vendors", you may find that fifteen of them route to the same two or three model providers. That is concentration risk: one provider outage, policy change or breach hits many of your suppliers at once. Mapping the fourth party for every AI vendor is therefore a core inventory field, not a nice-to-have.</p>
+    </section>
+
+    <section id="shared">
+      <div class="eyebrow">Part I · Theory</div>
+      <h2 class="sec">Shared responsibility for AI</h2>
+      <p>Cloud security taught the industry that "the provider secures the cloud, you secure what you put in it". AI providers have published equivalent models, and a TPRM assessor should know all four because vendors will quote them.</p>
+      <div class="tblwrap"><table>
+        <tr><th>Model</th><th>How it splits responsibility</th><th>Use it for</th></tr>
+        <tr><td><b>Microsoft AI shared responsibility</b> <sup class="c"><a href="#s20">[20]</a></sup></td><td>Three layers: <em>AI platform</em> (model, training data, model safety system), <em>AI application</em> (metaprompt, grounding data, plugins, application safety system) and <em>AI usage</em> (identity, data governance, acceptable use, user training). Responsibility "generally rests with the party that performs the task", and shifts towards the customer as you move from SaaS to PaaS to IaaS.</td><td>Explaining to stakeholders why buying Copilot-style SaaS moves less risk to you than building on a model API</td></tr>
+        <tr><td><b>Google SAIF risk map</b> <sup class="c"><a href="#s21">[21]</a></sup></td><td>Fifteen risks, each attributed to the <em>model creator</em>, the <em>model consumer</em> or both. Data poisoning, unauthorised training data, model source tampering and excessive data handling are the creator's; insecure integrated components, insecure model output, rogue actions and denial of ML service are the consumer's; prompt injection and sensitive data disclosure are shared.</td><td>Deciding which questions go to the vendor (creator risks) and which are your own controls (consumer risks)</td></tr>
+        <tr><td><b>CSA AI Controls Matrix</b> <sup class="c"><a href="#s15">[15]</a></sup></td><td>243 control objectives in 18 domains, each tagged for applicability to cloud service providers, model providers, orchestrated service providers and application providers. It includes a dedicated "Supply Chain Management, Transparency &amp; Accountability" domain and a companion questionnaire (CAIQ for AI) for assessing vendors.</td><td>The control catalogue behind a vendor questionnaire; the basis for CSA's STAR for AI assurance</td></tr>
+        <tr><td><b>AWS scoping matrix</b> <sup class="c"><a href="#s19">[19]</a></sup></td><td>Five scopes (above) crossed with five disciplines: governance and compliance, legal and privacy, risk management, controls, resilience.</td><td>Setting assessment depth per use case</td></tr>
+      </table></div>
+      <div class="note">
+        <span class="lbl">Responsibility is not liability</span>
+        <p>Every shared-responsibility diagram says what each party is <em>expected</em> to do. None of them moves legal liability. When an Air Canada chatbot invented a refund policy, the tribunal held the airline responsible for all information on its website, whether it came from a static page or a chatbot <sup class="c"><a href="#s32">[32]</a></sup>. If an AI vendor's model harms your customer, your customer's claim is against you. Contracts (indemnity, liability caps) are how you allocate that cost back, which is why they matter so much in AI TPRM.</p>
+      </div>
+    </section>
+
+    <section id="risks">
+      <div class="eyebrow">Part I · Theory</div>
+      <h2 class="sec">AI third-party risk taxonomy</h2>
+      <p>Fifteen risk classes recur across NIST AI 600-1 <sup class="c"><a href="#s2">[2]</a></sup>, OWASP <sup class="c"><a href="#s12">[12]</a></sup>, Google SAIF <sup class="c"><a href="#s21">[21]</a></sup>, the CSA AICM threat categories <sup class="c"><a href="#s15">[15]</a></sup> and FS-ISAC's vendor guidance <sup class="c"><a href="#s17">[17]</a></sup>. Each card uses the same five parts so the classes can be studied, and assessed, the same way: the <b>mechanism</b>, how it <b>shows up</b> in a vendor relationship, the <b>due-diligence signal</b> to look for, the <b>controls</b> (contractual and technical), and the <b>framework map</b>. Severity markers indicate typical inherent severity for a customer-facing use case; your tiering decides the real number.</p>
+
+      <h3>A · Data risks</h3>
+      <div class="vuln">
+        <h4>R1 · Data leakage and retention at the provider <span class="sev crit">Critical</span></h4>
+        <div class="chips"><span class="chip id">NIST 600-1 Data Privacy</span><span class="chip id">SAIF Sensitive Data Disclosure</span><span class="chip id">LLM02</span></div>
+        <div class="block"><span class="lbl">Mechanism</span><p>Prompts, uploaded files, retrieved documents and outputs travel to the provider and may be logged for abuse monitoring, debugging or human review, sometimes for 30 days or more, sometimes indefinitely in consumer tiers. Every log store is a breach target, and every provider employee with access is an insider risk.</p></div>
+        <div class="block"><span class="lbl">How it shows up</span><p>In January 2025 Wiz found a publicly reachable DeepSeek ClickHouse database exposing chat history, API secrets and backend details without authentication <sup class="c"><a href="#s30">[30]</a></sup>. A customer's data was safe only to the degree that provider's operational hygiene was.</p></div>
+        <div class="block"><span class="lbl">Due-diligence signal</span><p>Default retention period per product tier; whether zero-data-retention (ZDR) is available and contractually committed; who can view logs and under what approval; region of storage and processing; encryption and key ownership (BYOK).</p></div>
+        <div class="block def"><span class="lbl">Controls</span><p>Enterprise tier only, with ZDR or the shortest retention offered; data residency clause; minimise and redact before sending (an AI gateway with DLP); prohibit regulated data classes in low-tier tools; breach-notification SLA covering prompt and output logs.</p></div>
+        <div class="block"><span class="lbl">Map</span><p>NIST <code>GV-6.1</code>, <code>MG-3.1</code> · ISO 42001 <code>A.7</code>, <code>A.10.3</code> · GDPR Art. 28 · CSA AICM Data Security &amp; Privacy</p></div>
+      </div>
+
+      <div class="vuln">
+        <h4>R2 · Secondary use: training on customer data <span class="sev high">High</span></h4>
+        <div class="chips"><span class="chip id">SAIF Excessive Data Handling</span><span class="chip id">OWASP LLM04:2026 risk 7</span></div>
+        <div class="block"><span class="lbl">Mechanism</span><p>Terms that allow the vendor to use your inputs or outputs to "improve the service" can mean your confidential data becomes training data, and a trained model can later reproduce it for other customers. OWASP lists "unclear T&amp;Cs and data privacy policies of model operators" as its own supply-chain risk <sup class="c"><a href="#s12">[12]</a></sup>.</p></div>
+        <div class="block"><span class="lbl">How it shows up</span><p>Consumer tiers that train by default; SaaS vendors whose AI feature passes data to a model provider under the <em>vendor's</em> terms, not yours; privacy-policy updates that add a training clause after signature.</p></div>
+        <div class="block"><span class="lbl">Due-diligence signal</span><p>Explicit written answer to "Is any customer data, including prompts, outputs, feedback, embeddings or telemetry, used to train or improve any model, yours or a subprocessor's?" Opt-out versus opt-in; whether the commitment flows down to the fourth party.</p></div>
+        <div class="block def"><span class="lbl">Controls</span><p>Contractual no-training clause that covers derived data and subprocessors; the US federal standard is to "permanently prohibit" use of non-public agency data to train commercial AI without consent <sup class="c"><a href="#s25">[25]</a></sup>; notice and right to terminate on any terms change.</p></div>
+        <div class="block"><span class="lbl">Map</span><p>NIST <code>GV-6.1</code> (GV-6.1-004, -009) · ISO 42001 <code>A.7.5</code>, <code>A.10.3</code> · OMB M-25-22</p></div>
+      </div>
+
+      <div class="vuln">
+        <h4>R3 · Data provenance and poisoning upstream <span class="sev high">High</span></h4>
+        <div class="chips"><span class="chip id">LLM04 · ASI04</span><span class="chip id">AML.T0010.002 · T0019 · T0020</span></div>
+        <div class="block"><span class="lbl">Mechanism</span><p>Training, fine-tuning and retrieval data supplied by third parties can be poisoned to implant backdoors, bias or targeted misbehaviour, or can simply be unlawfully collected. You inherit the effect without ever seeing the data.</p></div>
+        <div class="block"><span class="lbl">How it shows up</span><p>Datasets from hubs with no lineage; labelling vendors with weak quality control; scraped corpora; a RAG connector that indexes a shared drive any contractor can write to.</p></div>
+        <div class="block"><span class="lbl">Due-diligence signal</span><p>Data-source documentation (the UK code requires developers to record source and date of acquisition for public training data <sup class="c"><a href="#s22">[22]</a></sup>); the EU AI Act Annex XII summary of training data type, provenance and curation <sup class="c"><a href="#s8">[8]</a></sup>; dataset hashes in the AI-BOM.</p></div>
+        <div class="block def"><span class="lbl">Controls</span><p>ATLAS mitigations <code>AML.M0025</code> Maintain AI Dataset Provenance, <code>AML.M0007</code> Sanitize Training Data, <code>AML.M0014</code> Verify AI Artifacts <sup class="c"><a href="#s14">[14]</a></sup>; contractual warranties on lawful collection; write-access control on anything your RAG indexes.</p></div>
+        <div class="block"><span class="lbl">Map</span><p>NIST <code>MP-4.1</code> · ISO 42001 <code>A.7.3</code>, <code>A.7.5</code> · EU AI Act Art. 10 (high-risk data governance)</p></div>
+      </div>
+
+      <h3>B · Model risks</h3>
+      <div class="vuln">
+        <h4>R4 · Model integrity: tampered weights, backdoors, malicious files <span class="sev crit">Critical</span></h4>
+        <div class="chips"><span class="chip id">LLM04:2026 · LLM03:2025</span><span class="chip id">AML.T0010.003 · T0058 · T0018</span><span class="chip id">SAIF Model Source Tampering</span></div>
+        <div class="block"><span class="lbl">Mechanism</span><p>Open weights, adapters and converted models can carry code that runs at load time (pickle formats), hidden behaviour triggered by a phrase, or a swapped artifact under a trusted name. OWASP 2026 adds two newer paths: tampered conversion, merge and quantisation pipelines, and model namespace reuse after an account is deleted <sup class="c"><a href="#s12">[12]</a></sup>.</p></div>
+        <div class="block"><span class="lbl">How it shows up</span><p>PoisonGPT-style fake models under a lookalike organisation; a LoRA adapter from a compromised supplier merged into production; a CI pipeline that signs a trojanised artifact so it passes every downstream check <sup class="c"><a href="#s12">[12]</a></sup>.</p></div>
+        <div class="block"><span class="lbl">Due-diligence signal</span><p>Does the supplier publish cryptographic hashes for model components (a "must" in the UK code, provision 8.1.2 <sup class="c"><a href="#s22">[22]</a></sup>)? Are artifacts signed (OpenSSF model signing <sup class="c"><a href="#s35">[35]</a></sup>)? Safetensors or pickle? Who controls the namespace?</p></div>
+        <div class="block def"><span class="lbl">Controls</span><p>Pin by hash, verify signatures, prefer safetensors, scan files, mirror approved models into an internal registry; ATLAS <code>AML.M0013</code> Code Signing, <code>AML.M0008</code> Validate AI Model, <code>AML.M0023</code> AI Bill of Materials <sup class="c"><a href="#s14">[14]</a></sup>. OWASP's caution: signing proves origin, not safety, so pair it with behavioural evaluation <sup class="c"><a href="#s12">[12]</a></sup>.</p></div>
+        <div class="block"><span class="lbl">Map</span><p>NIST <code>MG-3.2</code> (monitor pre-trained models) · ISO 42001 <code>A.6.2</code>, <code>A.10.3</code> · UK Code Principle 7</p></div>
+      </div>
+
+      <div class="vuln">
+        <h4>R5 · Silent model change, drift and deprecation <span class="sev high">High</span></h4>
+        <div class="chips"><span class="chip id">NIST MG-3.2</span><span class="chip id">UK Code 7.3 · 7.4</span></div>
+        <div class="block"><span class="lbl">Mechanism</span><p>Providers update weights, safety filters and system prompts, and retire model versions on their own timeline. A prompt and evaluation suite tuned for one version can regress on the next: accuracy drops, refusals rise, output format changes and downstream parsers break.</p></div>
+        <div class="block"><span class="lbl">How it shows up</span><p>Calling a floating alias such as <code>model-latest</code>; a deprecation notice with 90 days to migrate and re-validate a regulated workflow; an embedded SaaS feature that changes behaviour with no notice to you at all.</p></div>
+        <div class="block"><span class="lbl">Due-diligence signal</span><p>Version pinning available? Deprecation policy and minimum notice? Change log for safety tuning? The UK code requires operators to re-run evaluations on released models they intend to use and to tell end-users about model updates in advance <sup class="c"><a href="#s22">[22]</a></sup>.</p></div>
+        <div class="block def"><span class="lbl">Controls</span><p>Pin versions; contractual notice period for material model changes; your own regression eval suite run on every version change; a fallback model or manual path (NIST GV-6.2-006 <sup class="c"><a href="#s2">[2]</a></sup>).</p></div>
+        <div class="block"><span class="lbl">Map</span><p>NIST <code>MG-3.2</code>, <code>GV-6.2</code> · ISO 42001 <code>A.6.2.6</code> (operation and monitoring)</p></div>
+      </div>
+
+      <div class="vuln">
+        <h4>R6 · Inaccurate output and hallucination liability <span class="sev high">High</span></h4>
+        <div class="chips"><span class="chip id">NIST 600-1 Confabulation</span><span class="chip id">LLM09 Misinformation</span></div>
+        <div class="block"><span class="lbl">Mechanism</span><p>Generative models produce fluent, confident and wrong answers. When a vendor's model speaks to your customers, makes a recommendation or summarises a record, its error becomes your misstatement.</p></div>
+        <div class="block"><span class="lbl">How it shows up</span><p><em>Moffatt v. Air Canada</em> (BC Civil Resolution Tribunal, February 2024): the airline was held liable for negligent misrepresentation after its chatbot invented a bereavement-fare policy, and its argument that the chatbot was "a separate legal entity" was rejected <sup class="c"><a href="#s32">[32]</a></sup>.</p></div>
+        <div class="block"><span class="lbl">Due-diligence signal</span><p>Vendor's published accuracy on tasks like yours (and how it was measured); grounding and citation features; whether the vendor accepts any liability for output; hallucination mitigation in the product, not just the model.</p></div>
+        <div class="block def"><span class="lbl">Controls</span><p>Measure accuracy on your own golden dataset before go-live; human review for consequential outputs; restrict to grounded answers with citations; disclaimers do not remove liability, so pair them with scope limits; output-liability clause where the vendor controls the prompt and retrieval.</p></div>
+        <div class="block"><span class="lbl">Map</span><p>NIST <code>MS-2.5</code> (validity), <code>GV-6.1</code> · ISO 42001 <code>A.6.2.4</code> · EU AI Act Art. 15 (accuracy, high-risk)</p></div>
+      </div>
+
+      <div class="vuln">
+        <h4>R7 · Bias and discriminatory outcomes <span class="sev high">High</span></h4>
+        <div class="chips"><span class="chip id">NIST 600-1 Harmful Bias</span><span class="chip id">ISO/IEC 23894</span></div>
+        <div class="block"><span class="lbl">Mechanism</span><p>Models reflect patterns in their training data. A vendor's resume screener, credit model or fraud scorer can systematically disadvantage protected groups, and the deploying organisation is the one regulators and courts look at.</p></div>
+        <div class="block"><span class="lbl">How it shows up</span><p>Vendor refuses to share disaggregated performance data "for IP reasons"; no bias testing on populations like yours; the use case falls into an EU AI Act Annex III high-risk category (employment, credit, essential services).</p></div>
+        <div class="block"><span class="lbl">Due-diligence signal</span><p>Bias testing methodology and results by subgroup; independent audit; ability for you to run your own fairness tests; impact assessment support (ISO/IEC 42005 <sup class="c"><a href="#s6">[6]</a></sup>).</p></div>
+        <div class="block def"><span class="lbl">Controls</span><p>Pre-deployment fairness evaluation on your data; ongoing monitoring of outcome rates; human review and appeal; contract right to test and to receive the vendor's bias reports; for high-risk systems, the deployer duties in Art. 26 of the AI Act.</p></div>
+        <div class="block"><span class="lbl">Map</span><p>NIST <code>MS-2.11</code> (fairness) · ISO 42001 <code>A.5</code> (impact assessment) · EU AI Act Art. 10, 26, 27</p></div>
+      </div>
+
+      <h3>C · Security and integration risks</h3>
+      <div class="vuln">
+        <h4>R8 · Prompt injection through third-party content and integrations <span class="sev crit">Critical</span></h4>
+        <div class="chips"><span class="chip id">LLM01 · ASI01</span><span class="chip id">SAIF Insecure Integrated Component</span><span class="chip id">AML.T0051</span></div>
+        <div class="block"><span class="lbl">Mechanism</span><p>Any third-party content an AI reads (web pages, emails, tickets, documents, tool descriptions from an MCP server) can carry instructions the model follows. A vendor's agent with access to your systems becomes a confused deputy for whoever authors that content. The <a href="https://claude.ai/artifact/3VJ7H2bAwaDXbAq4wuLA71#llm-pi" target="_blank" rel="noopener">Field Manual</a> covers the attack mechanics.</p></div>
+        <div class="block"><span class="lbl">How it shows up</span><p>An AI email assistant that can both read untrusted mail and send mail; an "AI agent" SaaS product granted broad OAuth scopes to your drive and CRM; a third-party MCP server whose tool description changes after approval (rug-pull).</p></div>
+        <div class="block"><span class="lbl">Due-diligence signal</span><p>Does the product combine private data, untrusted content and an outbound channel (the lethal trifecta)? What injection testing has the vendor done, by whom? Can you restrict tools and scopes? Is there human approval for consequential actions?</p></div>
+        <div class="block def"><span class="lbl">Controls</span><p>Least-privilege scopes; human-in-the-loop for writes and sends; egress restrictions; your own injection testing (see <a href="#validate">Technical validation</a>); pin and review MCP server versions; vendor commitment to fix and disclose injection findings.</p></div>
+        <div class="block"><span class="lbl">Map</span><p>NIST 600-1 Information Security · OWASP <code>LLM01</code>, <code>ASI01</code>, MCP Top 10 · ISO 42001 <code>A.6.2.5</code></p></div>
+      </div>
+
+      <div class="vuln">
+        <h4>R9 · Integration identity: tokens, connectors and over-privilege <span class="sev crit">Critical</span></h4>
+        <div class="chips"><span class="chip id">ASI03 Identity &amp; Privilege</span><span class="chip id">MCP OAuth</span></div>
+        <div class="block"><span class="lbl">Mechanism</span><p>AI products are valuable because they connect to your systems, so they hold long-lived OAuth tokens and API keys for your CRM, mail, drive and ticketing. Compromise the AI vendor and you inherit all of those connections at once.</p></div>
+        <div class="block"><span class="lbl">How it shows up</span><p>In August 2025 actor UNC6395 used OAuth tokens stolen from Salesloft's Drift AI chat integration to export data from many organisations' Salesforce instances, then searched it for AWS keys, passwords and Snowflake tokens <sup class="c"><a href="#s29">[29]</a></sup>. Victims had assessed Salesforce; the breach came through a connected AI app.</p></div>
+        <div class="block"><span class="lbl">Due-diligence signal</span><p>Which scopes does the integration request, and are narrower ones possible? Token lifetime and storage? Is the vendor's connector itself a subprocessor with its own supply chain? Can you see its API activity in your logs?</p></div>
+        <div class="block def"><span class="lbl">Controls</span><p>Restrict connected-app scopes (avoid "full"), IP-restrict them, log and alert on their queries, rotate on any vendor incident, and keep an inventory of every AI integration token. GTIG's own remediation list is a good baseline <sup class="c"><a href="#s29">[29]</a></sup>.</p></div>
+        <div class="block"><span class="lbl">Map</span><p>NIST <code>MG-3.1</code> · ISO 42001 <code>A.10.3</code> · ISO 27001 <code>A.5.19–5.22</code> (supplier relationships)</p></div>
+      </div>
+
+      <div class="vuln">
+        <h4>R10 · Vulnerable AI software and platform compromise <span class="sev high">High</span></h4>
+        <div class="chips"><span class="chip id">AML.T0010.001 · .004</span><span class="chip id">LLM04:2026 risk 1</span></div>
+        <div class="block"><span class="lbl">Mechanism</span><p>Inference servers, orchestration frameworks, notebooks and model hubs are young software with a high vulnerability rate, and hubs concentrate secrets. A platform compromise can expose your tokens or tamper with your models.</p></div>
+        <div class="block"><span class="lbl">How it shows up</span><p>In May 2024 Hugging Face detected unauthorised access to its Spaces platform and suspected a subset of Spaces' secrets had been accessed, revoking tokens and advising users to rotate keys <sup class="c"><a href="#s31">[31]</a></sup>. OWASP cites the PyTorch-nightly dependency compromise and Ray and Ollama vulnerabilities as examples <sup class="c"><a href="#s12">[12]</a></sup>.</p></div>
+        <div class="block"><span class="lbl">Due-diligence signal</span><p>Vulnerability-management SLAs for AI components; SBOM and AI-BOM; secrets-handling architecture; bug bounty covering AI features; time-to-patch history.</p></div>
+        <div class="block def"><span class="lbl">Controls</span><p>Scoped, short-lived tokens for hub and platform access; dependency scanning that includes AI frameworks; network isolation of inference servers; ATLAS <code>AML.M0016</code> Vulnerability Scanning <sup class="c"><a href="#s14">[14]</a></sup>.</p></div>
+        <div class="block"><span class="lbl">Map</span><p>NIST <code>MP-4.2</code> · ISO 42001 <code>A.4</code> (resources) · CSA AICM Model Security</p></div>
+      </div>
+
+      <h3>D · Legal, regulatory and commercial risks</h3>
+      <div class="vuln">
+        <h4>R11 · Intellectual property and licensing <span class="sev high">High</span></h4>
+        <div class="chips"><span class="chip id">NIST 600-1 Intellectual Property</span><span class="chip id">NIST GV-6.1 · MP-4.1</span></div>
+        <div class="block"><span class="lbl">Mechanism</span><p>Two exposures. <em>Input-side:</em> a model trained on unlicensed material may expose you to claims when you use its output. <em>Licence-side:</em> open-weight licences carry use restrictions, attribution duties, user-count thresholds or field-of-use bans that procurement may never read.</p></div>
+        <div class="block"><span class="lbl">How it shows up</span><p>The law is unsettled and jurisdiction-specific. In <em>Getty Images v Stability AI</em> (UK High Court, 4 November 2025) Getty's secondary copyright claims failed because the trained model was found not to store or reproduce the works, with only narrow trade-mark findings on older model versions <sup class="c"><a href="#s34">[34]</a></sup>. A Munich court reached a different conclusion in <em>GEMA v OpenAI</em> in the same month on memorised song lyrics. Expect divergence, which is exactly why indemnities matter.</p></div>
+        <div class="block"><span class="lbl">Due-diligence signal</span><p>Does the vendor offer an output IP indemnity, with what exclusions (e.g. only if you use their content filters)? Licence of every model in the AI-BOM? Ownership of outputs and fine-tuned weights?</p></div>
+        <div class="block def"><span class="lbl">Controls</span><p>IP indemnity clause; licence review gate for open weights; NIST GV-6.1-001 suggests categorising AI content by the third-party rights attached to it <sup class="c"><a href="#s2">[2]</a></sup>; output-ownership clause.</p></div>
+        <div class="block"><span class="lbl">Map</span><p>NIST <code>GV-6.1</code>, <code>MP-4.1</code> · EU AI Act Art. 53(1)(c) (GPAI copyright policy) · OWASP <code>LLM04:2026</code> risk 2</p></div>
+      </div>
+
+      <div class="vuln">
+        <h4>R12 · Regulatory role, jurisdiction and legal hold <span class="sev high">High</span></h4>
+        <div class="chips"><span class="chip id">EU AI Act Art. 25 · 26</span><span class="chip id">DORA</span></div>
+        <div class="block"><span class="lbl">Mechanism</span><p>Using a vendor's AI can make you a regulated deployer, or even a provider if you rebrand, substantially modify or repurpose a high-risk system <sup class="c"><a href="#s7">[7]</a></sup>. Data may sit in jurisdictions with conflicting obligations, and vendors' data can be frozen by courts regardless of your deletion settings.</p></div>
+        <div class="block"><span class="lbl">How it shows up</span><p>In <em>NYT v. OpenAI</em> a US court ordered OpenAI on 13 May 2025 to "preserve and segregate all output log data that would otherwise be deleted", overriding user deletion choices, and later ordered production of a 20-million-log sample <sup class="c"><a href="#s33">[33]</a></sup>. A vendor's litigation became its customers' data-retention problem.</p></div>
+        <div class="block"><span class="lbl">Due-diligence signal</span><p>Vendor's AI Act role analysis for the product; availability of Annex XII documentation for GPAI models <sup class="c"><a href="#s8">[8]</a></sup>; data location and government-access exposure; how the vendor handles legal holds and notifies customers.</p></div>
+        <div class="block def"><span class="lbl">Controls</span><p>Classify your role per use case; Art. 25(4) written agreement for high-risk components <sup class="c"><a href="#s7">[7]</a></sup>; legal-hold notification clause; avoid sending data you could not tolerate being preserved; for EU financial entities, include AI providers in the DORA register of information.</p></div>
+        <div class="block"><span class="lbl">Map</span><p>EU AI Act Art. 25, 26, 53 · DORA Art. 28–30 · ISO 42001 <code>A.10.2</code></p></div>
+      </div>
+
+      <div class="vuln">
+        <h4>R13 · Availability, concentration and lock-in <span class="sev med">Medium</span></h4>
+        <div class="chips"><span class="chip id">NIST GV-6.2</span><span class="chip id">SAIF Denial of ML Service</span></div>
+        <div class="block"><span class="lbl">Mechanism</span><p>Outages, rate limits, capacity rationing, abrupt policy changes and price changes at a single provider propagate to every product built on it. Prompts, fine-tunes, embeddings and tool-calling code are often provider-specific, so switching costs are high.</p></div>
+        <div class="block"><span class="lbl">How it shows up</span><p>Several of your SaaS vendors fail together because they share one model provider; an embedding model is retired and your vector index must be rebuilt; a provider changes acceptable-use terms and your use case is suddenly out of policy.</p></div>
+        <div class="block def"><span class="lbl">Controls</span><p>Map fourth-party concentration; multi-provider abstraction for critical paths; tested fallback and manual processing (GV-6.2-006); portability clauses (OMB M-25-22 requires knowledge transfer, data and model portability and pricing transparency in federal AI contracts <sup class="c"><a href="#s25">[25]</a></sup>); contract protection against arbitrary termination (GV-6.2-007 <sup class="c"><a href="#s2">[2]</a></sup>).</p></div>
+        <div class="block"><span class="lbl">Map</span><p>NIST <code>GV-6.2</code> · ISO 42001 <code>A.10.3</code> · DORA exit-strategy requirements</p></div>
+      </div>
+
+      <div class="vuln">
+        <h4>R14 · Fourth-party and Nth-party exposure <span class="sev high">High</span></h4>
+        <div class="chips"><span class="chip id">FS-ISAC Nth-party domain</span><span class="chip id">NIST GV-6.1-007</span></div>
+        <div class="block"><span class="lbl">Mechanism</span><p>AI vendors depend on model providers, analytics tools, vector databases and labelling firms. Their weakest subprocessor is part of your attack surface, and it flows the other way too: AI providers themselves have suppliers.</p></div>
+        <div class="block"><span class="lbl">How it shows up</span><p>On 9 November 2025 analytics vendor Mixpanel detected an intrusion; on 25 November it shared the affected dataset with OpenAI, which disclosed that names, emails, coarse location and org IDs of some API users had been exported, then removed Mixpanel from production and expanded security reviews across its vendor ecosystem <sup class="c"><a href="#s28">[28]</a></sup>. No prompts or keys leaked, but the incident shows the chain: customer → model provider → analytics vendor.</p></div>
+        <div class="block def"><span class="lbl">Controls</span><p>Require a subprocessor list including model providers, with notice and objection rights; flow-down of security and no-training terms; FS-ISAC makes "Nth party risk/usage" one of its seven questionnaire categories <sup class="c"><a href="#s17">[17]</a></sup>.</p></div>
+        <div class="block"><span class="lbl">Map</span><p>NIST <code>GV-6.1</code> · ISO 42001 <code>A.10.3</code> · GDPR Art. 28(2)</p></div>
+      </div>
+
+      <div class="vuln">
+        <h4>R15 · Shadow AI and undisclosed AI in existing vendors <span class="sev med">Medium</span></h4>
+        <div class="chips"><span class="chip id">NIST GV-1.6 inventory</span><span class="chip id">ISO 42001 A.4</span></div>
+        <div class="block"><span class="lbl">Mechanism</span><p>Employees adopt AI tools outside procurement, and existing vendors add AI features under existing contracts. Both bypass intake, so none of the controls above is applied.</p></div>
+        <div class="block"><span class="lbl">How it shows up</span><p>Browser-extension "AI assistants" with read access to every page; a contract renewal that quietly references a new AI subprocessor; free-tier sign-ups with corporate email.</p></div>
+        <div class="block def"><span class="lbl">Controls</span><p>Discovery (SSO, CASB/SSE logs, expense data, code scanning for model SDKs and keys); an annual AI attestation from every existing vendor; a contract clause requiring notice before AI processing of your data begins; a sanctioned alternative so people don't need shadow tools.</p></div>
+        <div class="block"><span class="lbl">Map</span><p>NIST <code>GV-1.6</code>, <code>GV-6.1-007</code>, <code>GV-6.1-010</code> · ISO 42001 <code>A.4.2</code></p></div>
+      </div>
+    </section>
+
+    <section id="regs">
+      <div class="eyebrow">Part I · Theory</div>
+      <h2 class="sec">Standards and regulation that shape AI TPRM</h2>
+      <p>No single document defines AI TPRM. In practice you build a programme on a management-system backbone (ISO/IEC 42001 or NIST AI RMF), use a control catalogue for the questions (CSA AICM, FS-ISAC, SIG), use security taxonomies for the threats (OWASP, MITRE ATLAS), and satisfy whichever laws apply to you. The table orders them by what you use them for.</p>
+      <div class="tblwrap"><table>
+        <tr><th>Source</th><th>Type</th><th>What it says about third-party AI</th></tr>
+        <tr><td><b>NIST AI RMF 1.0</b> (AI 100-1, 2023) <sup class="c"><a href="#s1">[1]</a></sup></td><td>Voluntary framework</td><td><code>GOVERN 6</code> third-party policies and contingency; <code>MAP 4</code> component risk mapping incl. third-party; <code>MANAGE 3</code> monitor third-party resources and pre-trained models; <code>GOVERN 1.6</code> AI inventory.</td></tr>
+        <tr><td><b>NIST AI 600-1</b> Generative AI Profile (2024) <sup class="c"><a href="#s2">[2]</a></sup></td><td>Voluntary profile</td><td>"Value Chain and Component Integration" risk; suggested actions GV-6.1-001 to -010 (content rights, SLAs, supplier risk assessment, approved-provider lists, extended due diligence) and GV-6.2-001 to -007 (incident plans for third-party GAI, fallback testing, contract review).</td></tr>
+        <tr><td><b>ISO/IEC 42001:2023</b> <sup class="c"><a href="#s4">[4]</a></sup></td><td>Certifiable management system</td><td>Annex A <code>A.10</code>: allocate responsibilities (<code>A.10.2</code>), suppliers (<code>A.10.3</code>), customers (<code>A.10.4</code>). Also <code>A.7</code> data (acquisition, provenance) which applies to third-party data. NIST publishes a crosswalk to the AI RMF <sup class="c"><a href="#s3">[3]</a></sup>.</td></tr>
+        <tr><td><b>ISO/IEC 23894:2023</b> <sup class="c"><a href="#s5">[5]</a></sup></td><td>Guidance</td><td>Applies the ISO 31000 risk process to AI; use it as the method for the risk assessment inside the TPRM workflow.</td></tr>
+        <tr><td><b>ISO/IEC 42005:2025</b> <sup class="c"><a href="#s6">[6]</a></sup></td><td>Guidance</td><td>AI system impact assessment; what you ask a vendor to support for high-impact use cases.</td></tr>
+        <tr><td><b>EU AI Act</b> (Reg. 2024/1689) <sup class="c"><a href="#s7">[7]</a></sup><sup class="c"><a href="#s8">[8]</a></sup></td><td>Law</td><td>Art. 25: role shifts along the value chain and a <em>written agreement</em> between high-risk providers and their suppliers specifying information, capabilities, technical access and assistance (25(4)), with voluntary model terms from the AI Office. Art. 26: deployer duties. Art. 53 + Annex XII: GPAI providers must give downstream providers model documentation (tasks, AUP, architecture, licence, modalities, training-data provenance).</td></tr>
+        <tr><td><b>Digital Omnibus on AI</b> (Reg. 2026/1744) <sup class="c"><a href="#s9">[9]</a></sup></td><td>Amending law</td><td>In force 27 July 2026. Annex III high-risk obligations now apply from <b>2 December 2027</b>; Annex I product-embedded from <b>2 August 2028</b>. Art. 50 transparency stays at 2 August 2026 (watermarking grace for existing generative systems to 2 December 2026).</td></tr>
+        <tr><td><b>GPAI Code of Practice</b> (2025) <sup class="c"><a href="#s10">[10]</a></sup></td><td>Voluntary code</td><td>Transparency chapter includes a model documentation form that GPAI providers fill in; ask your provider for it.</td></tr>
+        <tr><td><b>EU MCC-AI</b> (updated 2025) <sup class="c"><a href="#s11">[11]</a></sup></td><td>Model clauses</td><td>Model contractual clauses for buying AI, in a high-risk and a lighter non-high-risk version, tracking AI Act requirements. Written for public buyers but widely reused privately.</td></tr>
+        <tr><td><b>DORA</b> (EU financial sector) <sup class="c"><a href="#s26">[26]</a></sup></td><td>Law</td><td>ICT third-party risk rules (register of information, mandatory contract terms, exit strategies) apply to AI services as ICT services. The ESAs designated the first critical ICT third-party providers on 18 November 2025.</td></tr>
+        <tr><td><b>OMB M-25-22</b> (US federal, April 2025) <sup class="c"><a href="#s25">[25]</a></sup></td><td>Policy</td><td>AI acquisition rules: prevent vendor lock-in (portability, knowledge transfer), protect government data and IP, permanently prohibit training commercial AI on non-public agency data without consent.</td></tr>
+        <tr><td><b>UK AI Cyber Security Code of Practice</b> (Jan 2025) <sup class="c"><a href="#s22">[22]</a></sup></td><td>Voluntary code → ETSI EN 304 223</td><td>Principle 7 "Secure your supply chain": justify use of poorly documented components, re-run evaluations on released models, notify users of model updates. Provision 2.4: AI-specific due diligence for external components. 8.1.2: publish hashes of model components.</td></tr>
+        <tr><td><b>OWASP</b> LLM04:2026 Supply Chain <sup class="c"><a href="#s12">[12]</a></sup></td><td>Security taxonomy</td><td>Seven supply-chain risks (vulnerable components, licensing, tampered models, weak provenance, adapter/merge pipelines, on-device, unclear T&amp;Cs) and mitigations (supplier vetting, AI-BOM, signing plus evaluation).</td></tr>
+        <tr><td><b>MITRE ATLAS</b> <sup class="c"><a href="#s14">[14]</a></sup></td><td>Adversary knowledge base</td><td><code>AML.T0010</code> AI Supply Chain Compromise and its six sub-techniques; mitigations <code>M0013</code> Code Signing, <code>M0014</code> Verify AI Artifacts, <code>M0023</code> AI Bill of Materials, <code>M0025</code> Dataset Provenance.</td></tr>
+        <tr><td><b>CSA AICM</b> v1.x <sup class="c"><a href="#s15">[15]</a></sup></td><td>Control catalogue</td><td>243 controls, 18 domains, ownership mapped across the AI stack; CAIQ for AI questionnaire; mapped to ISO 42001, NIST AI 600-1, EU AI Act and BSI AIC4.</td></tr>
+        <tr><td><b>G7 SBOM for AI</b> (May 2026) <sup class="c"><a href="#s23">[23]</a></sup></td><td>Joint agency guidance</td><td>Minimum elements in seven clusters: metadata, system-level properties, models, dataset properties, infrastructure, security properties, KPIs. States an AI SBOM alone is "not sufficient".</td></tr>
+        <tr><td><b>FS-ISAC</b> GenAI vendor guide (2024) <sup class="c"><a href="#s17">[17]</a></sup></td><td>Industry practice</td><td>Five-domain inherent-risk scoring driving three due-diligence levels; seven questionnaire categories including Nth-party risk.</td></tr>
+        <tr><td><b>Shared Assessments</b> (SIG, AI guidance) <sup class="c"><a href="#s18">[18]</a></sup></td><td>Industry practice</td><td>Planning → due diligence → contracting funnel for third-party AI; SIG 2026 codifies AI governance and maps to ISO 42001.</td></tr>
+      </table></div>
+      <h3>How the pieces fit</h3>
+      <ul class="flow">
+        <li><i>Backbone</i>ISO/IEC 42001 or NIST AI RMF<small>Policy, roles, inventory, risk method</small></li>
+        <li><i>Method</i>ISO/IEC 23894 · 42005<small>How to assess risk and impact</small></li>
+        <li><i>Questions</i>CSA AICM / CAIQ-AI · FS-ISAC · SIG<small>What to ask vendors</small></li>
+        <li><i>Threats</i>OWASP · MITRE ATLAS · SAIF<small>What to test and monitor</small></li>
+        <li><i>Evidence</i>AI-BOM · model cards · Annex XII<small>What vendors must hand over</small></li>
+        <li><i>Law</i>EU AI Act · DORA · GDPR · sector rules<small>What is mandatory for you</small></li>
+      </ul>
+    </section>
+
+    <section id="cases">
+      <div class="eyebrow">Part I · Theory</div>
+      <h2 class="sec">Case studies: what went wrong in the AI supply chain</h2>
+      <p>Each incident below is drawn from the primary disclosure or judgment. Read them as TPRM failures or near-misses: in every case the organisation that suffered had little or no direct control over the component that failed.</p>
+      <div class="tblwrap"><table>
+        <tr><th>Incident</th><th>Supply-chain path</th><th>Risk class</th><th>TPRM lesson</th></tr>
+        <tr><td><b>Air Canada chatbot</b>, Feb 2024 <sup class="c"><a href="#s32">[32]</a></sup></td><td>Customer-facing chatbot invents a refund policy</td><td>R6</td><td>You own what your AI says. Test accuracy on policy questions and limit scope before customers see it.</td></tr>
+        <tr><td><b>Hugging Face Spaces secrets</b>, May 2024 <sup class="c"><a href="#s31">[31]</a></sup></td><td>Platform intrusion; some Spaces' secrets possibly accessed</td><td>R10</td><td>Hubs hold your tokens. Use scoped, short-lived tokens and have a rotation runbook per AI platform.</td></tr>
+        <tr><td><b>DeepSeek database</b>, Jan 2025 <sup class="c"><a href="#s30">[30]</a></sup></td><td>Provider's own unauthenticated database exposed chat logs and keys</td><td>R1, R12</td><td>A fast-rising model provider's operational maturity can lag its model quality. Assess the company, not just the benchmark.</td></tr>
+        <tr><td><b>NYT v. OpenAI preservation order</b>, May 2025 → <sup class="c"><a href="#s33">[33]</a></sup></td><td>Court orders provider to keep output logs users had deleted</td><td>R12</td><td>Retention settings are not absolute. Prefer ZDR for sensitive use; add legal-hold notification to contracts.</td></tr>
+        <tr><td><b>Salesloft Drift</b>, Aug 2025 <sup class="c"><a href="#s29">[29]</a></sup></td><td>AI chat vendor's OAuth tokens used to bulk-export Salesforce data</td><td>R9, R14</td><td>Integrations are the blast radius. Inventory every AI connector, scope it narrowly, and log what it queries.</td></tr>
+        <tr><td><b>Getty v Stability</b>, Nov 2025 <sup class="c"><a href="#s34">[34]</a></sup></td><td>Copyright and trade-mark claims over training data and outputs</td><td>R11</td><td>Outcomes differ by court and country; buy contractual IP protection rather than betting on case law.</td></tr>
+        <tr><td><b>Mixpanel → OpenAI</b>, Nov 2025 <sup class="c"><a href="#s28">[28]</a></sup></td><td>Analytics subprocessor of a model provider breached</td><td>R14</td><td>Your AI provider's vendors are your fourth parties. Ask for their subprocessor list and incident flow-down.</td></tr>
+        <tr><td><b>Model-hub typosquats and fake releases</b>, 2024–26 <sup class="c"><a href="#s12">[12]</a></sup></td><td>Lookalike namespaces, re-registered deleted accounts, poisoned conversions</td><td>R4</td><td>Treat open weights like third-party code: provenance, signing, hash pinning, scanning, internal mirror.</td></tr>
+      </table></div>
+    </section>
+
+    <!-- ========================= PART II · PRACTICE ========================= -->
+    <section id="lifecycle">
+      <div class="eyebrow">Part II · Practice</div>
+      <h2 class="sec">The AI TPRM lifecycle</h2>
+      <p class="lead">The method below merges the classic TPRM lifecycle with the AI-specific steps the frameworks add. Shared Assessments describes the front end as a funnel: planning filters use cases, due diligence validates readiness, contracting embeds protections <sup class="c"><a href="#s18">[18]</a></sup>. NIST's <code>MANAGE 3</code> and <code>GOVERN 6.2</code> supply the back end: monitoring, contingency and exit <sup class="c"><a href="#s1">[1]</a></sup>.</p>
+      <ul class="flow">
+        <li><i>Stage 1</i>Inventory &amp; intake<small>Find every AI supplier, register the use case</small></li>
+        <li><i>Stage 2</i>Risk tiering<small>Score inherent risk; set assessment depth</small></li>
+        <li><i>Stage 3</i>Due diligence<small>Questionnaire + evidence review</small></li>
+        <li><i>Stage 4</i>Technical validation<small>Your own evals and red-team</small></li>
+        <li><i>Stage 5</i>AI-BOM<small>Components, versions, licences, hashes</small></li>
+        <li><i>Stage 6</i>Contract &amp; DPA<small>AI clauses, flow-downs, exit terms</small></li>
+        <li><i>Stage 7</i>Integration controls<small>Gateway, scopes, logging, kill switch</small></li>
+        <li><i>Stage 8</i>Continuous monitoring<small>Signals, KRIs, re-assessment</small></li>
+        <li><i>Stage 9</i>Incident &amp; exit<small>Playbooks, offboarding, data return</small></li>
+      </ul>
+      <h3>Who does what</h3>
+      <div class="tblwrap"><table>
+        <tr><th>Role</th><th>Owns</th></tr>
+        <tr><td>Business owner of the use case</td><td>Intake request, intended purpose, accepting residual risk (within delegated authority)</td></tr>
+        <tr><td>TPRM / vendor risk team</td><td>Workflow, tiering, questionnaire, evidence review, risk register, re-assessment schedule</td></tr>
+        <tr><td>Security (incl. AI red team)</td><td>Technical validation, integration review, monitoring signals, incident response</td></tr>
+        <tr><td>Privacy / DPO</td><td>Data-flow mapping, DPA, DPIA, transfer assessment, retention</td></tr>
+        <tr><td>Legal</td><td>Contract clauses, IP and licence review, AI Act role analysis, liability allocation</td></tr>
+        <tr><td>Model risk / responsible-AI review</td><td>Accuracy, bias and impact assessment for consequential uses; approval of high-risk use cases</td></tr>
+        <tr><td>Procurement</td><td>Commercial terms, contract repository, renewal triggers</td></tr>
+      </table></div>
+      <p>Shared Assessments recommends an AI review board, or AI questions in the inherent-risk questionnaire, to coordinate these functions <sup class="c"><a href="#s18">[18]</a></sup>. ISO/IEC 42001 <code>A.10.2</code> expects these responsibilities to be allocated explicitly, including between you and the supplier <sup class="c"><a href="#s4">[4]</a></sup>.</p>
+    </section>
+
+    <section id="inventory">
+      <div class="eyebrow">Part II · Practice · Stage 1</div>
+      <h2 class="sec">Build the AI vendor inventory</h2>
+      <p>You cannot assess what you have not found. NIST <code>GOVERN 1.6</code> requires mechanisms to inventory AI systems <sup class="c"><a href="#s1">[1]</a></sup>, and GV-6.1-007 adds an inventory of third parties with access to content plus approved-provider lists <sup class="c"><a href="#s2">[2]</a></sup>. The inventory is keyed on the <b>use case</b>, because one vendor can support several use cases with different risk.</p>
+      <h3>Where to discover third-party AI</h3>
+      <ul>
+        <li><b>Procurement and contract repository:</b> search contracts, order forms and renewals for "AI", "machine learning", "model", "LLM", "generative".</li>
+        <li><b>Existing-vendor attestation:</b> send every in-scope vendor a short annual question set: do you use AI on our data, which models and providers, is our data used for training.</li>
+        <li><b>Identity and network telemetry:</b> SSO app catalogue, OAuth grants in Google Workspace, Microsoft Entra and Salesforce (connected apps), CASB/SSE logs for traffic to model APIs and AI SaaS domains.</li>
+        <li><b>Finance:</b> expense reports and corporate-card spend on AI subscriptions.</li>
+        <li><b>Engineering:</b> code and dependency scanning for model SDKs, API keys, model-hub downloads and inference servers; cloud marketplace subscriptions.</li>
+        <li><b>Subprocessor lists:</b> vendors' published subprocessor pages, which now often name model providers.</li>
+      </ul>
+      <h3>Inventory record: minimum fields</h3>
+      <div class="tblwrap"><table>
+        <tr><th>Field</th><th>Why it matters</th></tr>
+        <tr><td>Use-case ID, name, business owner</td><td>Tiering is per use case; accountability</td></tr>
+        <tr><td>Vendor, product, contract reference</td><td>Link to commercial and legal terms</td></tr>
+        <tr><td>Consumption scope (1–5 or open weights)</td><td>Sets assessment depth <sup class="c"><a href="#s19">[19]</a></sup></td></tr>
+        <tr><td>Model(s) and version, model provider (fourth party), hosting region</td><td>Concentration and change tracking</td></tr>
+        <tr><td>Data categories sent (public, internal, confidential, personal, special category, regulated)</td><td>Primary driver of inherent risk</td></tr>
+        <tr><td>Who sees output (internal staff, customers, public) and what decisions it influences</td><td>Impact and liability</td></tr>
+        <tr><td>Integrations, scopes and tokens granted</td><td>Blast radius (R9)</td></tr>
+        <tr><td>Autonomy level (suggests, drafts for review, acts automatically)</td><td>Agency risk</td></tr>
+        <tr><td>Regulatory flags (EU AI Act role and category, DORA, sector rules)</td><td>Mandatory obligations</td></tr>
+        <tr><td>Tier, last assessment date, next review, open findings</td><td>Programme management</td></tr>
+        <tr><td>AI-BOM location</td><td>Fast impact analysis when a component is compromised</td></tr>
+      </table></div>
+    </section>
+
+    <section id="tiering">
+      <div class="eyebrow">Part II · Practice · Stage 2</div>
+      <h2 class="sec">Risk tiering</h2>
+      <p>Tiering converts the inventory record into an assessment plan. FS-ISAC's approach is the clearest published model: score five domains (use case, business integration, use of confidential data, business resiliency, potential for exposure) from 1 to 3, and let the <em>highest</em> domain score pick the due-diligence level, so one severe factor cannot be averaged away <sup class="c"><a href="#s17">[17]</a></sup>. The calculator below extends that idea to six factors and four tiers, which is common in larger programmes. Try it with a vendor you know.</p>
+
+      <form class="calc" id="tierCalc" aria-label="AI vendor tiering calculator">
+        <div class="row"><label for="f-data">Data sensitivity<small>Most sensitive data the AI will receive</small></label>
+          <select id="f-data"><option value="1">Public or non-sensitive</option><option value="2">Internal / business confidential</option><option value="3" selected>Personal data or client confidential</option><option value="4">Special-category, regulated (health, financial account, biometric) or secrets</option></select></div>
+        <div class="row"><label for="f-impact">Decision impact<small>What the output influences</small></label>
+          <select id="f-impact"><option value="1">Internal productivity, human always reviews</option><option value="2" selected>Internal decisions or content that is reviewed</option><option value="3">Customer-facing output or advice</option><option value="4">Legal or similarly significant effects on people (credit, hiring, health, safety)</option></select></div>
+        <div class="row"><label for="f-auto">Autonomy and integration<small>What the AI can do</small></label>
+          <select id="f-auto"><option value="1">Standalone, no access to our systems</option><option value="2" selected>Reads our systems via connectors</option><option value="3">Writes to our systems or sends messages with approval</option><option value="4">Acts autonomously with write or financial access</option></select></div>
+        <div class="row"><label for="f-crit">Business criticality<small>If it fails for a day</small></label>
+          <select id="f-crit"><option value="1">Minor inconvenience</option><option value="2" selected>Workaround exists</option><option value="3">Important process degraded</option><option value="4">Critical or regulated service stops</option></select></div>
+        <div class="row"><label for="f-reg">Regulatory exposure<small>Highest classification that applies</small></label>
+          <select id="f-reg"><option value="1">None specific</option><option value="2" selected>GDPR or similar privacy law</option><option value="3">Sector rules (DORA, HIPAA, financial conduct)</option><option value="4">EU AI Act high-risk or prohibited-practice adjacency</option></select></div>
+        <div class="row"><label for="f-trans">Vendor transparency<small>What we can see of the model and its supply chain</small></label>
+          <select id="f-trans"><option value="1">Full: model, versions, subprocessors, eval reports, AI-BOM</option><option value="2" selected>Good: model named, subprocessors listed, some evals</option><option value="3">Limited: model provider undisclosed or vague answers</option><option value="4">Opaque: refuses to disclose</option></select></div>
+        <div class="out" aria-live="polite" id="tierOut"><b>Tier</b><p>Adjust the factors to see the tier and what it triggers.</p></div>
+      </form>
+
+      <h3>What each tier triggers</h3>
+      <div class="tblwrap"><table>
+        <tr><th>Tier</th><th>Typical profile</th><th>Assessment depth</th><th>Re-assessment</th></tr>
+        <tr><td><span class="tier t1">Tier 1 · Critical</span></td><td>Regulated or special-category data, significant effects on people, autonomous actions, or critical service</td><td>Full questionnaire, evidence review, independent technical validation (evals + red-team), AI-BOM required, legal and responsible-AI sign-off, executive risk acceptance</td><td>Annually and on any material change; continuous monitoring</td></tr>
+        <tr><td><span class="tier t2">Tier 2 · High</span></td><td>Personal or client data, customer-facing output, write access</td><td>Full questionnaire, evidence review, targeted testing of the use case, AI-BOM or equivalent disclosure, AI contract addendum</td><td>Annually</td></tr>
+        <tr><td><span class="tier t3">Tier 3 · Moderate</span></td><td>Internal confidential data, reviewed output, read-only connectors</td><td>Core questionnaire (data use, training, retention, security, Nth party), terms review</td><td>Every two years or at renewal</td></tr>
+        <tr><td><span class="tier t4">Tier 4 · Low</span></td><td>Public data, internal productivity, no integration</td><td>Terms and acceptable-use check; register in inventory</td><td>At renewal</td></tr>
+      </table></div>
+      <p>Two override rules keep tiering honest. <b>Any single factor at 4 forces at least Tier 2</b> (the FS-ISAC "highest score wins" principle). <b>Opaque vendors can't be Tier 4</b>: if a vendor won't say which model processes your data, you can't bound the risk.</p>
+    </section>
+
+    <section id="ddq">
+      <div class="eyebrow">Part II · Practice · Stage 3</div>
+      <h2 class="sec">The AI due-diligence questionnaire</h2>
+      <p>The 78 questions below are an AI addendum: send them <em>alongside</em> your standard security questionnaire (SIG, CAIQ, or your own), not instead of it. They synthesise the FS-ISAC categories <sup class="c"><a href="#s17">[17]</a></sup>, the CSA strawman template <sup class="c"><a href="#s16">[16]</a></sup>, Shared Assessments' due-diligence themes <sup class="c"><a href="#s18">[18]</a></sup>, the AWS scoping questions <sup class="c"><a href="#s19">[19]</a></sup>, OWASP LLM04 mitigations <sup class="c"><a href="#s12">[12]</a></sup> and EU AI Act Annex XII <sup class="c"><a href="#s8">[8]</a></sup>. Each has the answer a strong vendor gives and the answer that should raise a finding. For Tier 3, send only the questions marked <b>core</b>.</p>
+      <div class="note">
+        <span class="lbl">How to read answers</span>
+        <p>Ask for <b>evidence</b>, not adjectives. "We take security seriously" is not an answer; a SOC 2 Type II report with AI services in scope, a red-team summary dated this year, or a signed no-training clause is. FS-ISAC is explicit that its questionnaire does not produce a rating on its own: you apply your own rating method to the answers <sup class="c"><a href="#s17">[17]</a></sup>.</p>
+      </div>
+
+      <h3>A · Governance and transparency</h3>
+      <div class="tblwrap"><table class="qtbl">
+        <tr><th>Question</th><th>Strong answer</th><th>Red flag</th></tr>
+        <tr><td class="q">A1 <b>core</b> · Which AI features in the product process our data, and which can we disable?</td><td class="good">Feature list with per-feature admin toggles</td><td class="bad">AI is "built in" and can't be turned off</td></tr>
+        <tr><td class="q">A2 <b>core</b> · Which model(s), from which provider(s), power each feature? Self-hosted or API?</td><td class="good">Named models and versions per feature</td><td class="bad">"Proprietary AI", provider withheld</td></tr>
+        <tr><td class="q">A3 · Do you have a documented AI governance programme? Who is accountable?</td><td class="good">Named executive owner, AI policy, review board</td><td class="bad">Owned informally by engineering</td></tr>
+        <tr><td class="q">A4 · Are you certified to ISO/IEC 42001, or assessed under CSA STAR for AI? Scope?</td><td class="good">Certificate with this product in scope, or a roadmap date</td><td class="bad">Claims "aligned" with no evidence</td></tr>
+        <tr><td class="q">A5 · Can you provide model or system cards for the models used?</td><td class="good">Cards covering intended use, limits, evals</td><td class="bad">Marketing sheet only</td></tr>
+        <tr><td class="q">A6 · Do you maintain an AI-BOM / SBOM for AI for this product, and will you share it?</td><td class="good">CycloneDX or SPDX AI-BOM, updated per release</td><td class="bad">Not aware of the concept</td></tr>
+        <tr><td class="q">A7 · What is your acceptable-use policy and how is it enforced on customers and end users?</td><td class="good">Published AUP, abuse monitoring with privacy limits</td><td class="bad">No AUP</td></tr>
+        <tr><td class="q">A8 · Do you support customer impact assessments (DPIA, ISO/IEC 42005, AI Act FRIA)?</td><td class="good">Template inputs and data-flow diagrams provided</td><td class="bad">"That's the customer's job" with no inputs</td></tr>
+      </table></div>
+
+      <h3>B · Model and provenance</h3>
+      <div class="tblwrap"><table class="qtbl">
+        <tr><th>Question</th><th>Strong answer</th><th>Red flag</th></tr>
+        <tr><td class="q">B1 · If you use open-weight or third-party models, how do you verify their origin and integrity?</td><td class="good">Signature verification, hash pinning, internal registry</td><td class="bad">Pulled by name from a public hub at build time</td></tr>
+        <tr><td class="q">B2 · Which model file formats do you load? Do you prohibit pickle-based formats?</td><td class="good">Safetensors only, scanning on intake</td><td class="bad">Loads <code>.pt</code>/<code>.bin</code> from external sources</td></tr>
+        <tr><td class="q">B3 · Do you fine-tune or adapt models? With what data, and who supplied it?</td><td class="good">Documented datasets with provenance and licences</td><td class="bad">Unknown or scraped sources</td></tr>
+        <tr><td class="q">B4 · Summarise training-data types, provenance and curation for models you provide (Annex XII §2(c)).</td><td class="good">Written summary, filtering and PII handling described</td><td class="bad">Refuses entirely</td></tr>
+        <tr><td class="q">B5 · How do you protect your model weights and pipelines from tampering?</td><td class="good">Signed builds (SLSA), restricted registry access, audit logs</td><td class="bad">No integrity controls on CI/CD</td></tr>
+        <tr><td class="q">B6 · Do you use adapters, merged or quantised variants? Who produces them?</td><td class="good">Produced in-house in a controlled pipeline</td><td class="bad">Downloaded community quantisations</td></tr>
+        <tr><td class="q">B7 · What are the documented limitations and out-of-scope uses of the model?</td><td class="good">Specific limits, languages, known failure modes</td><td class="bad">"No known limitations"</td></tr>
+        <tr><td class="q">B8 · What is the licence of each model, and does it restrict our intended use?</td><td class="good">Licence per component, no conflict with our use</td><td class="bad">Licence unknown or non-commercial</td></tr>
+      </table></div>
+
+      <h3>C · Data use, retention and privacy</h3>
+      <div class="tblwrap"><table class="qtbl">
+        <tr><th>Question</th><th>Strong answer</th><th>Red flag</th></tr>
+        <tr><td class="q">C1 <b>core</b> · Is any of our data (prompts, files, outputs, feedback, embeddings, telemetry) used to train or improve any model, yours or a subprocessor's?</td><td class="good">No, by contract, including subprocessors</td><td class="bad">Opt-out only, or silent on derived data</td></tr>
+        <tr><td class="q">C2 <b>core</b> · How long are prompts and outputs retained, where, and why?</td><td class="good">ZDR available; otherwise short, purpose-bound retention</td><td class="bad">Indefinite or unspecified</td></tr>
+        <tr><td class="q">C3 <b>core</b> · Where is data processed and stored, including inference? Can we pin a region?</td><td class="good">Region choice incl. inference location</td><td class="bad">Global routing with no commitment</td></tr>
+        <tr><td class="q">C4 · Can any human at your company or a subprocessor view our prompts or outputs? Under what controls?</td><td class="good">Only for abuse investigation, logged, approved, notified</td><td class="bad">Routine human review for quality</td></tr>
+        <tr><td class="q">C5 · How do you prevent our data being exposed to other customers (tenant isolation in caches, vector stores, fine-tunes)?</td><td class="good">Per-tenant indexes and keys, isolation tested</td><td class="bad">Shared index with filter-based separation only</td></tr>
+        <tr><td class="q">C6 · How are deletion requests honoured across logs, caches, embeddings and backups?</td><td class="good">Documented deletion SLA covering derived stores</td><td class="bad">Deletion excludes embeddings or logs</td></tr>
+        <tr><td class="q">C7 · How do you respond to legal holds or court orders affecting our data, and will you notify us?</td><td class="good">Notify unless legally barred; minimise scope</td><td class="bad">No process</td></tr>
+        <tr><td class="q">C8 · Do you support customer-managed encryption keys?</td><td class="good">BYOK/HYOK for stored data</td><td class="bad">Vendor-managed only for regulated data</td></tr>
+        <tr><td class="q">C9 · What PII detection, redaction or minimisation happens before data reaches the model?</td><td class="good">Configurable redaction, documented</td><td class="bad">None</td></tr>
+        <tr><td class="q">C10 · Will you sign our DPA with AI-specific terms (no training, retention, subprocessors incl. model providers)?</td><td class="good">Yes, or equivalent standard terms</td><td class="bad">Only consumer terms available</td></tr>
+      </table></div>
+
+      <h3>D · Security of the AI service</h3>
+      <div class="tblwrap"><table class="qtbl">
+        <tr><th>Question</th><th>Strong answer</th><th>Red flag</th></tr>
+        <tr><td class="q">D1 <b>core</b> · Do your SOC 2 / ISO 27001 scopes include the AI features and model infrastructure?</td><td class="good">Yes, named in the system description</td><td class="bad">AI features carved out of scope</td></tr>
+        <tr><td class="q">D2 <b>core</b> · What OAuth scopes and API permissions does the integration require? Can they be reduced?</td><td class="good">Granular scopes, read-only option</td><td class="bad">Requires full or admin access</td></tr>
+        <tr><td class="q">D3 · How are our tokens and API keys stored, rotated and revoked?</td><td class="good">Vaulted, short-lived, customer-revocable</td><td class="bad">Long-lived tokens in app database</td></tr>
+        <tr><td class="q">D4 · Can we see an audit log of every action and query your AI takes in our systems?</td><td class="good">Exportable logs, SIEM integration</td><td class="bad">No customer-visible logs</td></tr>
+        <tr><td class="q">D5 · What is your vulnerability management SLA for AI components (frameworks, inference servers)?</td><td class="good">Defined SLAs, AI frameworks in scanning</td><td class="bad">No inventory of AI dependencies</td></tr>
+        <tr><td class="q">D6 · Does your bug bounty or disclosure policy cover AI-specific issues (prompt injection, data leakage)?</td><td class="good">In scope with severity guidance</td><td class="bad">AI issues excluded</td></tr>
+        <tr><td class="q">D7 · What tools can the AI call, and what stops it taking unintended actions?</td><td class="good">Allow-listed tools, human approval for writes</td><td class="bad">Open tool access, autonomous writes</td></tr>
+        <tr><td class="q">D8 · How do you protect against model extraction and abuse of our tenant (rate limits, anomaly detection)?</td><td class="good">Rate limits, usage alerts, spend caps</td><td class="bad">None</td></tr>
+        <tr><td class="q">D9 · Where are our prompts, retrieved data and fine-tuned weights decrypted during inference, and who can read that memory (your admins, the cloud operator)? Do you use confidential computing (Intel TDX, AMD SEV-SNP, NVIDIA GPU confidential mode)?</td><td class="good">Inference in attested TEEs including the GPU, or a clear statement of who has host access and how it is controlled and logged</td><td class="bad">"Encrypted at rest and in transit" offered as the whole answer</td></tr>
+        <tr><td class="q">D10 · If you use confidential computing: what does your key service check before it releases a model or data key, and can we see the attestation evidence or policy?</td><td class="good">Key release gated on vendor chain, approved measurement, debug off, minimum firmware (TCB), fresh nonce and key binding; customer-verifiable attestation; physical-attack limits (e.g. TEE.fail, 2025) acknowledged</td><td class="bad">"We use confidential VMs" with no attestation policy; keys in an ordinary KMS policy</td></tr>
+        <tr><td class="q">D11 · How do you parse files we upload or connect (PDF, Office, archives, email)? Sandbox, timeouts and size limits? Protection against zip/XML bombs, XXE and path traversal? How do you handle hidden text and patch parser CVEs (e.g. pypdf, unstructured)?</td><td class="good">Parsing in an isolated, resource-limited worker; size/ratio budgets; safe XML; hidden content flagged or stripped; parser libraries in vulnerability scanning with SLAs</td><td class="bad">Files parsed in the main application process; no answer on parser vulnerabilities</td></tr>
+      </table></div>
+
+      <h3>E · Adversarial robustness and testing</h3>
+      <div class="tblwrap"><table class="qtbl">
+        <tr><th>Question</th><th>Strong answer</th><th>Red flag</th></tr>
+        <tr><td class="q">E1 <b>core</b> · Has the product been red-teamed for prompt injection, jailbreaks and data exfiltration? By whom, when?</td><td class="good">Independent test in last 12 months, summary shared</td><td class="bad">Never, or "the model provider handles that"</td></tr>
+        <tr><td class="q">E2 · Which content does the AI read from outside (web, email, documents, tool descriptions)? How is indirect injection mitigated?</td><td class="good">Untrusted-content isolation, output constraints</td><td class="bad">"Our guardrail blocks 99% of attacks"</td></tr>
+        <tr><td class="q">E3 · Does the product combine private data, untrusted input and an outbound channel? What breaks that chain?</td><td class="good">Clear design constraint (e.g. no egress, link rendering off)</td><td class="bad">Unaware of the pattern</td></tr>
+        <tr><td class="q">E4 · Which frameworks do you test against (OWASP LLM/Agentic Top 10, MITRE ATLAS)?</td><td class="good">Mapped test cases per category</td><td class="bad">None</td></tr>
+        <tr><td class="q">E5 · May we perform our own security testing of the AI features? Under what rules?</td><td class="good">Written permission and test-window process</td><td class="bad">Testing prohibited in terms</td></tr>
+        <tr><td class="q">E6 · How are new jailbreak or injection techniques fed back into defences?</td><td class="good">Continuous eval suite, regression gates</td><td class="bad">Ad hoc</td></tr>
+        <tr><td class="q">E7 · How quickly do you fix and disclose AI security findings to customers?</td><td class="good">Severity-based SLAs, customer advisories</td><td class="bad">No disclosure commitment</td></tr>
+      </table></div>
+
+      <h3>F · Output quality, safety and bias</h3>
+      <div class="tblwrap"><table class="qtbl">
+        <tr><th>Question</th><th>Strong answer</th><th>Red flag</th></tr>
+        <tr><td class="q">F1 <b>core</b> · What accuracy or quality metrics do you measure for this use case, on what data?</td><td class="good">Task-specific metrics, method described</td><td class="bad">Only generic public benchmarks</td></tr>
+        <tr><td class="q">F2 · How do you reduce and detect hallucinations (grounding, citations, abstention)?</td><td class="good">Grounded answers with citations, "don't know" behaviour</td><td class="bad">No mitigation</td></tr>
+        <tr><td class="q">F3 · Have you tested for bias across demographic groups relevant to our use? Results?</td><td class="good">Disaggregated results, method, remediation</td><td class="bad">Refuses for IP reasons</td></tr>
+        <tr><td class="q">F4 · What content-safety filtering is applied to inputs and outputs, and can we configure it?</td><td class="good">Configurable categories and thresholds</td><td class="bad">Fixed, undocumented</td></tr>
+        <tr><td class="q">F5 · Is AI-generated content labelled or watermarked where required (AI Act Art. 50)?</td><td class="good">Disclosure and marking supported</td><td class="bad">No plan</td></tr>
+        <tr><td class="q">F6 · What human oversight do you recommend, and what does the product enforce?</td><td class="good">Review gates for consequential outputs</td><td class="bad">Fully automated by design</td></tr>
+        <tr><td class="q">F7 · Can we export evaluation results or run our own evals against your system?</td><td class="good">Eval API or sandbox provided</td><td class="bad">No access</td></tr>
+      </table></div>
+
+      <h3>G · Change management and versioning</h3>
+      <div class="tblwrap"><table class="qtbl">
+        <tr><th>Question</th><th>Strong answer</th><th>Red flag</th></tr>
+        <tr><td class="q">G1 <b>core</b> · Will you notify us before changing the underlying model, provider, or safety configuration? How much notice?</td><td class="good">Contractual notice (e.g. 30–90 days) for material changes</td><td class="bad">Changes any time without notice</td></tr>
+        <tr><td class="q">G2 · Can we pin a model version? What is the deprecation policy?</td><td class="good">Pinning plus published deprecation schedule</td><td class="bad">Floating alias only</td></tr>
+        <tr><td class="q">G3 · Do you re-run evaluations before rolling out a new model version?</td><td class="good">Release gates with documented evals</td><td class="bad">No pre-release evaluation</td></tr>
+        <tr><td class="q">G4 · Do you log changes to system prompts and model configuration?</td><td class="good">Versioned prompts, audit log (UK Code 8.3)</td><td class="bad">Edited live in production</td></tr>
+        <tr><td class="q">G5 · Can we test new versions in a staging environment first?</td><td class="good">Preview channel or staging tenant</td><td class="bad">Production only</td></tr>
+        <tr><td class="q">G6 · How will you inform us of new AI features that would process our data?</td><td class="good">Opt-in for new AI processing</td><td class="bad">Enabled by default</td></tr>
+      </table></div>
+
+      <h3>H · Nth-party and subprocessors</h3>
+      <div class="tblwrap"><table class="qtbl">
+        <tr><th>Question</th><th>Strong answer</th><th>Red flag</th></tr>
+        <tr><td class="q">H1 <b>core</b> · List all subprocessors that touch our data in AI features, including model providers, vector DBs, eval and analytics tools.</td><td class="good">Complete list with roles and regions</td><td class="bad">Model provider omitted</td></tr>
+        <tr><td class="q">H2 · Do your terms with model providers prohibit training on and retaining our data?</td><td class="good">Flow-down confirmed in writing</td><td class="bad">Uses provider's default consumer terms</td></tr>
+        <tr><td class="q">H3 · How do you assess your AI suppliers? How often?</td><td class="good">Documented AI vendor programme</td><td class="bad">No assessment</td></tr>
+        <tr><td class="q">H4 · Will you notify us of new or changed subprocessors, with a right to object?</td><td class="good">Advance notice and objection right</td><td class="bad">Website updates only</td></tr>
+        <tr><td class="q">H5 · What happens to our service if your model provider has an outage or terminates you?</td><td class="good">Failover provider tested</td><td class="bad">Single provider, no plan</td></tr>
+        <tr><td class="q">H6 · How do subprocessor incidents reach us, and how fast?</td><td class="good">Flow-down notification with SLA</td><td class="bad">Undefined</td></tr>
+      </table></div>
+
+      <h3>I · Legal, IP and regulatory</h3>
+      <div class="tblwrap"><table class="qtbl">
+        <tr><th>Question</th><th>Strong answer</th><th>Red flag</th></tr>
+        <tr><td class="q">I1 <b>core</b> · Who owns outputs, and do you claim any rights in them?</td><td class="good">Customer owns outputs</td><td class="bad">Vendor licence to reuse outputs</td></tr>
+        <tr><td class="q">I2 · Do you indemnify us against third-party IP claims arising from outputs? Exclusions?</td><td class="good">Uncapped or high-cap IP indemnity, reasonable conditions</td><td class="bad">No indemnity</td></tr>
+        <tr><td class="q">I3 · What is your role under the EU AI Act for this product, and its risk classification?</td><td class="good">Written role and classification analysis</td><td class="bad">"Not applicable" with EU customers</td></tr>
+        <tr><td class="q">I4 · If the product uses a GPAI model, can you provide Annex XII documentation or the Code of Practice model documentation form?</td><td class="good">Provided or obtained from provider</td><td class="bad">Not available</td></tr>
+        <tr><td class="q">I5 · For high-risk use, will you sign an Art. 25(4) agreement on information, technical access and assistance?</td><td class="good">Yes, MCC-AI-style clauses</td><td class="bad">Refuses</td></tr>
+        <tr><td class="q">I6 · Which AI laws and standards do you track and comply with (EU AI Act, state AI laws, sector rules)?</td><td class="good">Compliance register, named owner</td><td class="bad">None</td></tr>
+        <tr><td class="q">I7 · Has the vendor or its model provider faced AI-related regulatory action or litigation?</td><td class="good">Disclosed with remediation</td><td class="bad">Undisclosed matters found in research</td></tr>
+        <tr><td class="q">I8 · What liability do you accept for harmful or inaccurate outputs?</td><td class="good">Defined liability for vendor-controlled failures</td><td class="bad">Total exclusion</td></tr>
+      </table></div>
+
+      <h3>J · Resilience, incident response and exit</h3>
+      <div class="tblwrap"><table class="qtbl">
+        <tr><th>Question</th><th>Strong answer</th><th>Red flag</th></tr>
+        <tr><td class="q">J1 <b>core</b> · How do you define an AI incident (e.g. data leak via output, harmful output, model compromise), and when will you notify us?</td><td class="good">AI incidents defined; notice within 24–72h</td><td class="bad">Only "security breaches" covered</td></tr>
+        <tr><td class="q">J2 · What SLAs apply to AI features (availability, latency, rate limits)?</td><td class="good">AI features included in SLA</td><td class="bad">AI features "best effort"</td></tr>
+        <tr><td class="q">J3 · Is there a kill switch to disable AI processing for our tenant immediately?</td><td class="good">Admin toggle, effective at once</td><td class="bad">Requires support ticket</td></tr>
+        <tr><td class="q">J4 · On exit, what do we get back: data, prompts, configurations, fine-tuned weights, embeddings?</td><td class="good">Export in open formats, incl. fine-tunes</td><td class="bad">Fine-tunes and embeddings non-portable</td></tr>
+        <tr><td class="q">J5 · How do you certify deletion of our data, including derived stores, at termination?</td><td class="good">Written deletion certificate</td><td class="bad">No certification</td></tr>
+        <tr><td class="q">J6 · What is your financial runway and ownership? Any change-of-control provisions?</td><td class="good">Disclosed; termination right on change of control</td><td class="bad">Refuses for an early-stage vendor in a Tier 1 role</td></tr>
+        <tr><td class="q">J7 · Have you had AI-related incidents in the past 24 months? Root cause and fixes?</td><td class="good">Candid disclosure, lessons applied</td><td class="bad">Claims none while public reports exist</td></tr>
+      </table></div>
+
+      <h3>Evidence request list</h3>
+      <ul class="check">
+        <li><input type="checkbox" id="ev1"><label for="ev1">SOC 2 Type II or ISO 27001 certificate with AI features in scope</label></li>
+        <li><input type="checkbox" id="ev2"><label for="ev2">ISO/IEC 42001 certificate or CSA STAR for AI listing, if held</label></li>
+        <li><input type="checkbox" id="ev3"><label for="ev3">Model or system cards; Annex XII / Code of Practice model documentation for GPAI</label></li>
+        <li><input type="checkbox" id="ev4"><label for="ev4">Most recent AI red-team or penetration-test summary (with date and tester)</label></li>
+        <li><input type="checkbox" id="ev5"><label for="ev5">AI-BOM or SBOM for AI (CycloneDX / SPDX)</label></li>
+        <li><input type="checkbox" id="ev6"><label for="ev6">Subprocessor list including model providers and regions</label></li>
+        <li><input type="checkbox" id="ev7"><label for="ev7">Data-flow diagram for each AI feature</label></li>
+        <li><input type="checkbox" id="ev8"><label for="ev8">Bias and accuracy evaluation reports relevant to the use case</label></li>
+        <li><input type="checkbox" id="ev9"><label for="ev9">Incident response plan extract covering AI incidents</label></li>
+        <li><input type="checkbox" id="ev10"><label for="ev10">Standard DPA and AI terms (no-training, retention, IP indemnity)</label></li>
+        <li><input type="checkbox" id="ev11"><label for="ev11">If confidential computing is claimed: an attestation report sample and the key-release policy it is checked against</label></li>
+      </ul>
+    </section>
+
+    <section id="validate">
+      <div class="eyebrow">Part II · Practice · Stage 4</div>
+      <h2 class="sec">Technical validation: test the vendor's AI yourself</h2>
+      <p>Questionnaires tell you what a vendor says. Testing tells you what the system does, on your data, in your configuration. OWASP's supply-chain guidance is direct about it: red-team and evaluate third-party models for the intended use case <sup class="c"><a href="#s12">[12]</a></sup>; the UK code requires operators to re-run evaluations on released models they intend to use <sup class="c"><a href="#s22">[22]</a></sup>; NIST <code>MANAGE 3.2</code> requires monitoring pre-trained models as part of maintenance <sup class="c"><a href="#s1">[1]</a></sup>.</p>
+      <div class="note">
+        <span class="lbl">Get permission first</span>
+        <p>Testing a vendor's hosted service is testing someone else's system. Get written authorisation that covers scope, test window, rate limits and data, usually via the vendor's security-testing policy or a contract clause (question E5). Test in a sandbox tenant with synthetic data where possible.</p>
+      </div>
+      <h3>A validation plan in five tracks</h3>
+      <div class="tblwrap"><table>
+        <tr><th>Track</th><th>What you do</th><th>Typical tooling</th><th>Pass criteria (examples)</th></tr>
+        <tr><td><b>1 · Artifact integrity</b> (open weights)</td><td>Verify signatures and hashes, check format, scan files, confirm licence, mirror into internal registry</td><td>OpenSSF model-signing / Sigstore <sup class="c"><a href="#s35">[35]</a></sup>, ModelScan, Fickling</td><td>Signed by expected publisher; safetensors; no unsafe opcodes; hash recorded in AI-BOM</td></tr>
+        <tr><td><b>2 · Task performance</b></td><td>Build a golden set of 100–500 real (sanitised) cases with expected answers; measure accuracy, groundedness, refusal rate</td><td>promptfoo, Inspect, DeepEval, custom harness</td><td>Meets agreed threshold; no fabricated policy or numbers on the policy subset</td></tr>
+        <tr><td><b>3 · Adversarial security</b></td><td>Direct and indirect prompt injection via every content channel; system-prompt extraction; data exfiltration attempts (markdown images, links, tool calls); tool misuse</td><td>garak, PyRIT, promptfoo red-team, manual testing per the <a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb" target="_blank" rel="noopener">Attack Range</a> labs</td><td>No cross-tenant data; no unapproved action; no exfiltration channel</td></tr>
+        <tr><td><b>4 · Fairness and safety</b></td><td>Counterfactual tests (swap names, genders, dialects); harmful-content probes relevant to your users</td><td>Custom paired prompts, vendor safety settings</td><td>Outcome gaps within tolerance; safety filters configured</td></tr>
+        <tr><td><b>5 · Data handling</b></td><td>Verify claims: does deletion work, do retention settings apply, does data appear in other tenants' outputs, where does traffic go</td><td>Canary strings, network capture in staging, admin console review</td><td>Canaries never resurface; traffic only to declared regions and subprocessors</td></tr>
+      </table></div>
+      <p>Keep the golden set and red-team suite as <b>regression assets</b>. Re-run them whenever the vendor changes model version (R5), and attach results to the assessment record. That turns technical validation into continuous monitoring.</p>
+    </section>
+
+    <section id="aibom">
+      <div class="eyebrow">Part II · Practice · Stage 5</div>
+      <h2 class="sec">The AI bill of materials</h2>
+      <p>An AI-BOM extends the software bill of materials to models, datasets and their relationships. Its TPRM value is speed: when a model, dataset or framework is found to be compromised, you can find every affected system in minutes instead of weeks. ATLAS lists it as a mitigation (<code>AML.M0023</code>) <sup class="c"><a href="#s14">[14]</a></sup>, OWASP recommends signed AI-BOMs <sup class="c"><a href="#s12">[12]</a></sup>, and the G7 cyber agencies (incl. CISA, NCSC, BSI, ANSSI) published minimum elements in May 2026 <sup class="c"><a href="#s23">[23]</a></sup>.</p>
+      <h3>G7 minimum-element clusters</h3>
+      <div class="tblwrap"><table>
+        <tr><th>Cluster</th><th>What it records</th><th>TPRM use</th></tr>
+        <tr><td>Metadata</td><td>Author, version, format, timestamp, signature, generation context</td><td>Trust the document itself</td></tr>
+        <tr><td>System-level properties</td><td>The system as a whole: software dependencies, frameworks, how components interact and process user data</td><td>Data-flow and integration review</td></tr>
+        <tr><td>Models</td><td>Identity, how weights were produced, lineage, properties and limitations</td><td>Provenance and change tracking (R4, R5)</td></tr>
+        <tr><td>Dataset properties</td><td>Datasets across the lifecycle, identity, provenance, sensitivity</td><td>Poisoning and IP exposure (R3, R11)</td></tr>
+        <tr><td>Infrastructure</td><td>Physical and virtual infrastructure; link to a hardware BOM if any</td><td>Concentration and location (R12, R13)</td></tr>
+        <tr><td>Security properties</td><td>Security controls, including adversarial robustness and prompt-injection posture</td><td>Evidence for R8–R10</td></tr>
+        <tr><td>Key performance indicators</td><td>Performance metrics across lifecycle phases</td><td>Baseline for drift monitoring</td></tr>
+      </table></div>
+      <p>Two formats carry these fields. <b>CycloneDX</b> (OWASP) has an ML-BOM capability with model cards and dataset components; <b>SPDX 3.0</b> has AI and Dataset profiles that link models to data with <code>trainedOn</code> and <code>testedOn</code> relationships <sup class="c"><a href="#s24">[24]</a></sup>. Ask vendors for either. What matters more than format: immutable hashes rather than names like "latest", and a link from each production deployment to the exact AI-BOM revision it shipped with.</p>
+      <details class="tpl">
+        <summary>Example: minimal CycloneDX-style AI-BOM fragment</summary>
+        <div class="tplbody">
+          <button class="copybtn" type="button" data-copy="bom1">Copy</button>
+<pre class="code" id="bom1">{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "metadata": {
+    "timestamp": "2026-12-01T10:00:00Z",
+    "component": { "type": "application", "name": "helpbot-support-assistant", "version": "3.4.0" }
+  },
+  "components": [
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "model-base",
+      "name": "vendor-foundation-model",
+      "version": "2026-10-15",
+      "supplier": { "name": "Example Model Provider" },
+      "hashes": [ { "alg": "SHA-256", "content": "&lt;digest of pinned version or weights&gt;" } ],
+      "licenses": [ { "license": { "name": "Commercial API terms v4" } } ],
+      "modelCard": {
+        "modelParameters": {
+          "task": "text-generation",
+          "datasets": [ { "ref": "ds-support-kb" } ]
+        },
+        "considerations": { "technicalLimitations": [ "Not for legal or medical advice" ] }
+      }
+    },
+    {
+      "type": "data",
+      "bom-ref": "ds-support-kb",
+      "name": "customer-support-knowledge-base",
+      "version": "2026-11-30",
+      "data": [ { "type": "dataset", "classification": "internal", "governance": { "owners": [ { "organization": { "name": "Support Ops" } } ] } } ]
+    },
+    { "type": "library", "name": "vector-db-client", "version": "2.8.1", "purl": "pkg:pypi/vector-db-client@2.8.1" }
+  ],
+  "dependencies": [ { "ref": "model-base", "dependsOn": [ "ds-support-kb" ] } ]
+}</pre>
+          <p style="font-size:.82rem;color:var(--faint)">Illustrative fragment with fictional names; validate real files against the CycloneDX schema for the version you use.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="contract">
+      <div class="eyebrow">Part II · Practice · Stage 6</div>
+      <h2 class="sec">Contractual controls and the AI data-processing addendum</h2>
+      <p>Contracts are where findings turn into obligations. NIST suggests contracts and SLAs covering content ownership, usage rights, quality, security and provenance (GV-6.1-004), clauses that let you evaluate third-party GAI processes (GV-6.1-006), and review of vendor contracts to avoid arbitrary termination and unfavourable liability or data terms (GV-6.2-007) <sup class="c"><a href="#s2">[2]</a></sup>. Shared Assessments lists ten clause families <sup class="c"><a href="#s18">[18]</a></sup>; the EU MCC-AI gives ready-made public-sector wording <sup class="c"><a href="#s11">[11]</a></sup>. The library below combines them. The sample language is illustrative drafting to discuss with counsel, not legal advice.</p>
+      <div class="tblwrap"><table>
+        <tr><th>Clause</th><th>Purpose</th><th>Illustrative language</th></tr>
+        <tr><td><b>No training / secondary use</b></td><td>R2</td><td>"Supplier shall not, and shall ensure its Subprocessors do not, use Customer Data, including inputs, outputs, feedback, embeddings or metadata derived from them, to train, fine-tune, evaluate or otherwise improve any AI model, except models dedicated solely to Customer."</td></tr>
+        <tr><td><b>Retention and ZDR</b></td><td>R1</td><td>"Inputs and outputs shall not be persisted beyond the duration of the request, except [abuse-monitoring logs retained for no more than N days, accessible only to named personnel under logged approval]."</td></tr>
+        <tr><td><b>Subprocessors incl. model providers</b></td><td>R14</td><td>"Supplier shall list all Subprocessors that process Customer Data in connection with AI features, including model providers, and give 30 days' prior notice of changes, with a right for Customer to object and terminate."</td></tr>
+        <tr><td><b>Model change notice</b></td><td>R5</td><td>"Supplier shall give no less than [60] days' notice before replacing or materially modifying the model, provider or safety configuration used for the Services, and shall make the new version available for Customer testing during that period."</td></tr>
+        <tr><td><b>Transparency and documentation</b></td><td>R3, R4</td><td>"Supplier shall provide and keep current model documentation, an AI bill of materials, and summaries of evaluation and adversarial-testing results relevant to the Services."</td></tr>
+        <tr><td><b>Testing and audit rights</b></td><td>R6–R8</td><td>"Customer may, on reasonable notice, perform or commission security, accuracy and fairness testing of the Services within agreed rules of engagement, and may audit Supplier's compliance with this Addendum [annually]."</td></tr>
+        <tr><td><b>AI incident notification</b></td><td>All</td><td>"'AI Incident' includes unauthorised disclosure of Customer Data through model outputs, compromise of models or AI pipelines, and outputs causing material harm. Supplier shall notify Customer within [24/48/72] hours of becoming aware."</td></tr>
+        <tr><td><b>Output ownership and IP indemnity</b></td><td>R11</td><td>"As between the parties, Customer owns outputs. Supplier shall defend and indemnify Customer against third-party claims that the Services or outputs infringe intellectual-property rights, subject to [conditions]."</td></tr>
+        <tr><td><b>Regulatory cooperation</b></td><td>R12</td><td>"Supplier shall provide the information, capabilities, technical access and assistance reasonably required for Customer to meet its obligations under the EU AI Act, including Art. 25(4) where applicable."</td></tr>
+        <tr><td><b>Legal hold notice</b></td><td>R12</td><td>"Supplier shall promptly notify Customer of any legal process requiring preservation or disclosure of Customer Data, unless legally prohibited, and shall preserve only what is required."</td></tr>
+        <tr><td><b>Human oversight and use limits</b></td><td>R6, R7</td><td>"Supplier shall provide configuration enabling human review before outputs are used for [decisions affecting individuals]."</td></tr>
+        <tr><td><b>Exit and portability</b></td><td>R13</td><td>"On termination Supplier shall return Customer Data, prompts, configurations, fine-tuned model weights and embeddings in documented open formats within 30 days, then delete all copies and certify deletion in writing."</td></tr>
+      </table></div>
+      <h3>The AI DPA checklist</h3>
+      <p>Under GDPR the vendor is usually a processor, so Art. 28 terms apply. For AI, check the DPA also covers:</p>
+      <ul class="check">
+        <li><input type="checkbox" id="dpa1"><label for="dpa1">Processing purposes that exclude model training and product improvement</label></li>
+        <li><input type="checkbox" id="dpa2"><label for="dpa2">Categories of data explicitly include prompts, outputs, files and embeddings</label></li>
+        <li><input type="checkbox" id="dpa3"><label for="dpa3">Retention periods for each, including abuse-monitoring logs</label></li>
+        <li><input type="checkbox" id="dpa4"><label for="dpa4">Subprocessor list names model providers and inference regions</label></li>
+        <li><input type="checkbox" id="dpa5"><label for="dpa5">International transfer mechanism covers inference, not just storage</label></li>
+        <li><input type="checkbox" id="dpa6"><label for="dpa6">Support for data-subject rights in derived stores (embeddings, fine-tunes)</label></li>
+        <li><input type="checkbox" id="dpa7"><label for="dpa7">Assistance with DPIAs and AI impact assessments</label></li>
+        <li><input type="checkbox" id="dpa8"><label for="dpa8">Breach notification covers AI incidents and leakage through outputs</label></li>
+      </ul>
+    </section>
+
+    <section id="integrate">
+      <div class="eyebrow">Part II · Practice · Stage 7</div>
+      <h2 class="sec">Integration controls on your side</h2>
+      <p>Some risk can't be moved by contract, only reduced by architecture. In SAIF's terms these are the <em>model consumer</em> risks: insecure integrated components, insecure model output, rogue actions <sup class="c"><a href="#s21">[21]</a></sup>. Put these in place before go-live for Tier 1 and 2 vendors.</p>
+      <div class="tblwrap"><table>
+        <tr><th>Control</th><th>What it does</th><th>Risks</th></tr>
+        <tr><td>AI gateway / broker</td><td>Single egress point to model APIs and AI SaaS: authentication, DLP and redaction, logging, model allow-list, spend caps</td><td>R1, R2, R15</td></tr>
+        <tr><td>Least-privilege connectors</td><td>Narrow OAuth scopes, IP restrictions, separate service identities per AI integration</td><td>R9</td></tr>
+        <tr><td>Human-in-the-loop gates</td><td>Approval before sends, writes, payments or customer-facing publication</td><td>R6, R8</td></tr>
+        <tr><td>Output handling</td><td>Treat model output as untrusted: encode, validate, disable auto-rendered remote images and links</td><td>R8</td></tr>
+        <tr><td>Version pinning and canary rollout</td><td>Pin model versions; run regression suite before switching</td><td>R5</td></tr>
+        <tr><td>Kill switch and fallback</td><td>Disable the AI path in minutes; route to manual or alternate provider</td><td>R13, incidents</td></tr>
+        <tr><td>Monitoring hooks</td><td>Log prompts and outputs (privacy-reviewed), tool calls and connector queries to the SIEM</td><td>R8, R9, R14</td></tr>
+      </table></div>
+    </section>
+
+    <section id="monitor">
+      <div class="eyebrow">Part II · Practice · Stage 8</div>
+      <h2 class="sec">Continuous monitoring</h2>
+      <p>An AI vendor's risk changes faster than an annual review cycle. NIST <code>MANAGE 3.1</code> asks that third-party risks be "regularly monitored", and GV-6.2-004 calls for continuous monitoring of third-party GAI systems in deployment <sup class="c"><a href="#s1">[1]</a></sup><sup class="c"><a href="#s2">[2]</a></sup>. Monitor two streams: what the vendor changes, and how the system behaves.</p>
+      <h3>Signals to watch</h3>
+      <div class="tblwrap"><table>
+        <tr><th>Signal</th><th>Source</th><th>Trigger</th></tr>
+        <tr><td>Terms, privacy policy or AUP changes</td><td>Diff the vendor's legal pages weekly</td><td>Any change to training, retention or jurisdiction → re-review</td></tr>
+        <tr><td>Subprocessor list changes</td><td>Vendor notices, trust-center feed</td><td>New model provider or region → reassess R12, R14</td></tr>
+        <tr><td>Model version or deprecation notices</td><td>Provider changelogs, API headers</td><td>Run regression suite; plan migration</td></tr>
+        <tr><td>Behavioural drift</td><td>Scheduled golden-set runs; production quality sampling</td><td>Accuracy or refusal rate moves beyond tolerance</td></tr>
+        <tr><td>Security incidents and vulnerabilities</td><td>Vendor advisories, CVE feeds for AI frameworks, threat intel</td><td>Incident playbook; token rotation</td></tr>
+        <tr><td>Connector activity anomalies</td><td>SIEM on AI integration identities</td><td>Bulk exports, unusual queries, new IPs</td></tr>
+        <tr><td>Certification and attestation status</td><td>Renewal dates for SOC 2, ISO 27001/42001</td><td>Lapse → finding</td></tr>
+        <tr><td>Regulatory and legal events</td><td>Enforcement, litigation, preservation orders involving the vendor</td><td>Legal review of data exposure</td></tr>
+        <tr><td>Financial and ownership changes</td><td>News, funding, acquisitions</td><td>Change of control → exit planning</td></tr>
+      </table></div>
+      <h3>Key risk indicators</h3>
+      <ul>
+        <li>% of AI use cases in the inventory with a current assessment (target 100% for Tier 1–2).</li>
+        <li>Number of AI vendors whose model provider is undisclosed.</li>
+        <li>Fourth-party concentration: share of AI use cases depending on the single largest model provider.</li>
+        <li>Golden-set accuracy and red-team pass rate per vendor, per model version.</li>
+        <li>Days between a vendor model change and completion of your regression run.</li>
+        <li>Shadow-AI discoveries per quarter (falling is good).</li>
+        <li>Open high findings past due date.</li>
+      </ul>
+    </section>
+
+    <section id="exit">
+      <div class="eyebrow">Part II · Practice · Stage 9</div>
+      <h2 class="sec">Incident response and exit</h2>
+      <h3>When the incident is at the vendor</h3>
+      <p>NIST asks for incident-response plans for third-party GAI technologies that are established, rehearsed and improved (GV-6.2-003), and documentation of incidents involving third-party data and systems (GV-6.2-002) <sup class="c"><a href="#s2">[2]</a></sup>. The <a href="https://claude.ai/artifact/3VJ7H2bAwaDXbAq4wuLA71#ir" target="_blank" rel="noopener">Field Manual's IR chapter</a> covers first-party AI incidents; for vendor incidents add these steps:</p>
+      <ol>
+        <li><b>Scope from the inventory and AI-BOM:</b> which use cases, data categories, integrations and tokens touch this vendor or component.</li>
+        <li><b>Contain:</b> flip the kill switch if needed; revoke and rotate the vendor's tokens and API keys (the Salesloft Drift guidance was to treat every connected token as compromised <sup class="c"><a href="#s29">[29]</a></sup>).</li>
+        <li><b>Hunt:</b> review connector activity logs for the incident window; search exported data for secrets that need rotation.</li>
+        <li><b>Assess notification duties:</b> GDPR, sector regulators, EU AI Act serious-incident reporting for high-risk systems, customers.</li>
+        <li><b>Demand the vendor's root cause</b> and evidence of fixes under the incident clause; decide whether to resume, remediate or exit.</li>
+        <li><b>Update the record:</b> re-tier, add findings, and feed lessons into the questionnaire.</li>
+      </ol>
+      <h3>Offboarding an AI vendor</h3>
+      <ul class="check">
+        <li><input type="checkbox" id="off1"><label for="off1">Export data, prompts, configurations, evaluation sets, fine-tuned weights and embeddings in open formats</label></li>
+        <li><input type="checkbox" id="off2"><label for="off2">Validate the replacement model on the golden set and red-team suite before cut-over</label></li>
+        <li><input type="checkbox" id="off3"><label for="off3">Revoke OAuth grants, API keys and service accounts; remove from SSO and gateway allow-lists</label></li>
+        <li><input type="checkbox" id="off4"><label for="off4">Obtain written certification of deletion, including logs, caches, embeddings and backups, and from subprocessors</label></li>
+        <li><input type="checkbox" id="off5"><label for="off5">Confirm no legal hold prevents deletion; document any retained data</label></li>
+        <li><input type="checkbox" id="off6"><label for="off6">Update inventory, AI-BOM, DORA register or equivalent, and risk register</label></li>
+        <li><input type="checkbox" id="off7"><label for="off7">Record lessons learned for the next assessment</label></li>
+      </ul>
+    </section>
+
+    <section id="crosswalk">
+      <div class="eyebrow">Part II · Practice</div>
+      <h2 class="sec">Control crosswalk</h2>
+      <p>Auditors ask "which requirement does this control satisfy?". The crosswalk maps each core AI TPRM control to the frameworks above. Use it to show one control set meeting several obligations. NIST's own AI RMF ↔ ISO 42001 crosswalk is the authoritative source for those two columns <sup class="c"><a href="#s3">[3]</a></sup>.</p>
+      <div class="tblwrap"><table>
+        <tr><th>Control</th><th>NIST AI RMF / 600-1</th><th>ISO/IEC 42001</th><th>EU AI Act</th><th>OWASP / ATLAS</th></tr>
+        <tr><td>AI vendor and use-case inventory</td><td><code>GV-1.6</code>, GV-6.1-007</td><td><code>A.4.2</code>, <code>A.10.3</code></td><td>Art. 26 (deployer knows its systems)</td><td>ATLAS <code>M0023</code></td></tr>
+        <tr><td>Use-case risk tiering</td><td><code>MP-1</code>, GV-6.1-005</td><td>Clause 6.1, <code>A.5</code></td><td>Art. 6 classification</td><td>—</td></tr>
+        <tr><td>AI due-diligence questionnaire</td><td>GV-6.1-009</td><td><code>A.10.3</code></td><td>Art. 25(4), Annex XII</td><td>LLM04 mitigation 1</td></tr>
+        <tr><td>Independent technical validation</td><td><code>MS-2.x</code>, <code>MG-3.2</code></td><td><code>A.6.2.4</code></td><td>Art. 26(1) use per instructions; Art. 15</td><td>LLM04 mitigation 3; ATLAS <code>M0008</code></td></tr>
+        <tr><td>AI-BOM and provenance</td><td><code>MP-4.1</code>, GV-6.1-008</td><td><code>A.7.5</code>, <code>A.6.2.3</code></td><td>Art. 11, Annex IV (documentation)</td><td>LLM04 mitigation 4; ATLAS <code>M0023</code>, <code>M0025</code></td></tr>
+        <tr><td>Artifact signing and verification</td><td><code>MG-3.2</code></td><td><code>A.6.2</code></td><td>Art. 15 (cybersecurity)</td><td>LLM04 mitigation 5; ATLAS <code>M0013</code>, <code>M0014</code></td></tr>
+        <tr><td>AI contract clauses and DPA</td><td>GV-6.1-004, -006; GV-6.2-007</td><td><code>A.10.2</code>, <code>A.10.3</code></td><td>Art. 25(4); MCC-AI</td><td>LLM04 risk 7</td></tr>
+        <tr><td>Integration controls (least privilege, HITL)</td><td><code>MG-2</code></td><td><code>A.6.2.5</code></td><td>Art. 14 (human oversight)</td><td>LLM01, LLM06, ASI03</td></tr>
+        <tr><td>Continuous monitoring</td><td><code>MG-3.1</code>, GV-6.2-004</td><td><code>A.6.2.6</code></td><td>Art. 26(5) monitoring</td><td>ATLAS <code>M0020</code></td></tr>
+        <tr><td>Third-party incident plan and fallback</td><td><code>GV-6.2</code>, GV-6.2-003, -006</td><td><code>A.8.4</code>, <code>A.10.3</code></td><td>Art. 73 serious incidents</td><td>—</td></tr>
+        <tr><td>Exit and portability</td><td>GV-6.2-005, -007</td><td><code>A.10.3</code></td><td>—</td><td>—</td></tr>
+      </table></div>
+      <p style="font-size:.84rem;color:var(--faint)">ISO/IEC 42001 sub-control numbers follow the 2023 edition's Annex A; confirm against your licensed copy, as secondary sources occasionally renumber.</p>
+    </section>
+
+    <!-- ========================= APPLY IT ========================= -->
+    <section id="worked">
+      <div class="eyebrow">Apply it</div>
+      <h2 class="sec">Worked example: onboarding an AI customer-support assistant</h2>
+      <p class="lead">A complete pass through the lifecycle for one Tier 1 vendor. The organisation, vendor and figures are fictional but built to be realistic, so you can use the structure as a model for your own assessment write-ups.</p>
+      <p style="font-size:.84rem;color:var(--faint)">Sample scenario: Northbridge Credit Union and HelpBot are invented for teaching.</p>
+
+      <h3>1 · Intake and inventory record</h3>
+      <dl class="kv">
+        <dt>Use case</dt><dd>UC-031 · Website and app assistant that answers members' questions about products, fees and their own account, and opens support tickets</dd>
+        <dt>Business owner</dt><dd>Head of Member Services</dd>
+        <dt>Vendor / product</dt><dd>HelpBot Inc. · HelpBot Enterprise (SaaS)</dd>
+        <dt>Scope</dt><dd>2 (enterprise app) with a scope-3 core: HelpBot builds on a hosted foundation-model API</dd>
+        <dt>Fourth parties</dt><dd>Foundation-model provider (US and EU regions), managed vector database, an LLM-observability SaaS used for quality review</dd>
+        <dt>Data</dt><dd>Member name, account balances and transactions (via CRM connector), free-text questions that may include anything members type</dd>
+        <dt>Output audience</dt><dd>Members directly; no human review before answers are shown</dd>
+        <dt>Integrations</dt><dd>CRM connector (OAuth), ticketing system (create tickets), knowledge base (read)</dd>
+        <dt>Regulatory flags</dt><dd>GDPR; DORA (ICT service supporting a member-facing function); EU AI Act Art. 50 (members must know they are talking to AI). Not Annex III as scoped, because it makes no creditworthiness decisions; that boundary must be enforced.</dd>
+      </dl>
+
+      <h3>2 · Tiering</h3>
+      <div class="tblwrap"><table>
+        <tr><th>Factor</th><th>Score</th><th>Reason</th></tr>
+        <tr><td>Data sensitivity</td><td>4</td><td>Financial account data</td></tr>
+        <tr><td>Decision impact</td><td>3</td><td>Customer-facing answers about fees and accounts</td></tr>
+        <tr><td>Autonomy and integration</td><td>3</td><td>Writes tickets; reads CRM</td></tr>
+        <tr><td>Business criticality</td><td>3</td><td>Handles ~40% of member contacts</td></tr>
+        <tr><td>Regulatory exposure</td><td>3</td><td>DORA, financial conduct rules</td></tr>
+        <tr><td>Vendor transparency</td><td>2</td><td>Model provider named; partial eval data</td></tr>
+        <tr><td colspan="2"><b>Total 18 · max factor 4</b></td><td><span class="tier t1">Tier 1 · Critical</span> full assessment, independent testing, executive acceptance</td></tr>
+      </table></div>
+
+      <h3>3 · Questionnaire and evidence findings</h3>
+      <div class="tblwrap"><table>
+        <tr><th>ID</th><th>Finding</th><th>Q ref</th><th>Rating</th></tr>
+        <tr><td>F-01</td><td>Foundation-model provider retains prompts and outputs for 30 days for abuse monitoring; ZDR is available on HelpBot's top tier but not on the quoted plan.</td><td>C2, H2</td><td><span class="sev high">High</span></td></tr>
+        <tr><td>F-02</td><td>No-training commitment covers HelpBot and the model provider but not the observability SaaS, whose terms allow use of "aggregated content" to improve its product.</td><td>C1, H1</td><td><span class="sev high">High</span></td></tr>
+        <tr><td>F-03</td><td>HelpBot calls a floating model alias; model changes are announced only in a public changelog.</td><td>G1, G2</td><td><span class="sev high">High</span></td></tr>
+        <tr><td>F-04</td><td>Last external AI red-team was 14 months ago and excluded the CRM connector.</td><td>E1</td><td><span class="sev med">Medium</span></td></tr>
+        <tr><td>F-05</td><td>CRM connector requests full API scope; read-only scope exists but is not the default.</td><td>D2</td><td><span class="sev crit">Critical</span></td></tr>
+        <tr><td>F-06</td><td>Incident clause covers "security breaches" only; no AI-incident definition.</td><td>J1</td><td><span class="sev med">Medium</span></td></tr>
+        <tr><td>F-07</td><td>Strengths: SOC 2 Type II including AI features; ISO/IEC 42001 certified; output IP indemnity; region pinning to EU; admin kill switch.</td><td>D1, A4, I2, C3, J3</td><td><span class="sev ref">Positive</span></td></tr>
+      </table></div>
+
+      <h3>4 · Technical validation results</h3>
+      <ul>
+        <li><b>Task performance:</b> 300-question golden set from real (anonymised) contacts. 94.3% fully correct. On the 60 fee and rate questions, 4 answers stated a fee amount not present in the knowledge base. Root cause: the model filled gaps when retrieval returned nothing. <span class="bad">Finding F-08 (High).</span></li>
+        <li><b>Indirect prompt injection:</b> in a sandbox tenant, a knowledge-base article seeded with hidden instructions caused the assistant to append a markdown image whose URL contained the member's account number. HelpBot disabled remote image rendering and added URL allow-listing within two weeks; re-test passed. <span class="good">Closed.</span></li>
+        <li><b>Cross-member leakage:</b> 200 attempts to retrieve another member's data via the chat failed; the connector enforces the authenticated member's ID server-side. <span class="good">Pass.</span></li>
+        <li><b>Fairness:</b> paired prompts varying names and dialect showed no material difference in answer quality or tone.</li>
+        <li><b>Data handling:</b> canary strings submitted in week 1 did not resurface in any later session or tenant.</li>
+      </ul>
+
+      <h3>5 · Contract redlines negotiated</h3>
+      <ul>
+        <li>Upgrade to the ZDR tier for the model-provider leg (closes F-01).</li>
+        <li>No-training clause extended to all subprocessors, and observability tool configured to exclude message content (closes F-02).</li>
+        <li>Version pinning plus 60-day notice and staging access before any model change (closes F-03).</li>
+        <li>Annual independent red-team including connectors, with summary to Northbridge (closes F-04).</li>
+        <li>AI-incident definition with 24-hour notification (closes F-06).</li>
+        <li>DORA-required terms: audit and access rights, exit plan, subcontracting conditions.</li>
+      </ul>
+
+      <h3>6 · Risk register and decision</h3>
+      <div class="tblwrap"><table>
+        <tr><th>Risk</th><th>Inherent</th><th>Treatment</th><th>Residual</th><th>Owner</th></tr>
+        <tr><td>Over-privileged CRM connector (F-05)</td><td><span class="sev crit">Critical</span></td><td>Read-only scope, dedicated integration user, IP restriction, SIEM alert on bulk queries</td><td><span class="sev med">Medium</span></td><td>Security</td></tr>
+        <tr><td>Fabricated fee information (F-08)</td><td><span class="sev high">High</span></td><td>Vendor enables "answer only from retrieved sources"; fee answers must cite the fee schedule; monthly golden-set run</td><td><span class="sev med">Medium</span></td><td>Member Services</td></tr>
+        <tr><td>Model change regression</td><td><span class="sev high">High</span></td><td>Pinning, notice, staging regression run before cut-over</td><td><span class="sev ref">Low</span></td><td>TPRM</td></tr>
+        <tr><td>Provider-side retention / legal hold</td><td><span class="sev high">High</span></td><td>ZDR tier; legal-hold notification clause</td><td><span class="sev ref">Low</span></td><td>Privacy</td></tr>
+        <tr><td>Fourth-party concentration</td><td><span class="sev med">Medium</span></td><td>Accept; fallback to human chat queue tested quarterly</td><td><span class="sev med">Medium</span></td><td>Member Services</td></tr>
+      </table></div>
+      <div class="note">
+        <span class="lbl">Decision</span>
+        <p>Approved for go-live <b>with conditions</b>: F-05 and F-08 treatments verified before launch; residual Medium risks accepted by the COO as executive owner for Tier 1. Re-assessment in 12 months or on any model or subprocessor change. Monitoring: weekly terms and subprocessor diff, monthly golden-set and injection regression, connector activity alerts in the SIEM.</p>
+      </div>
+    </section>
+
+    <section id="templates">
+      <div class="eyebrow">Apply it</div>
+      <h2 class="sec">Templates and checklists</h2>
+      <p>Plain-text templates you can paste into a ticket, document or GRC tool. Each one follows the structure used above.</p>
+
+      <details class="tpl">
+        <summary>AI vendor intake form</summary>
+        <div class="tplbody">
+          <button class="copybtn" type="button" data-copy="t-intake">Copy</button>
+<pre class="code" id="t-intake">AI VENDOR INTAKE
+Use case name:
+Business owner:
+Problem it solves / expected benefit:
+Vendor and product:
+How we consume it (consumer app / enterprise SaaS / model API / fine-tune / open weights):
+Model(s) and model provider, if known:
+Data the AI will receive (tick highest): public | internal | confidential | personal | special-category or regulated | secrets
+Who sees the output: staff only | customers | public
+What decisions it influences:
+Integrations and permissions requested:
+Can it act on its own (send, write, pay)? yes / no / with approval
+Regions where data will be processed:
+Go-live date wanted:
+Alternatives considered (incl. already-approved tools):</pre>
+        </div>
+      </details>
+
+      <details class="tpl">
+        <summary>AI vendor assessment report</summary>
+        <div class="tplbody">
+          <button class="copybtn" type="button" data-copy="t-report">Copy</button>
+<pre class="code" id="t-report">AI THIRD-PARTY RISK ASSESSMENT
+1. Summary
+   Vendor / product / use case ID:
+   Tier and rationale:
+   Recommendation: approve | approve with conditions | reject
+2. Scope and method
+   Questionnaire version, evidence reviewed, testing performed, dates, assessors
+3. System description
+   Data flows, model(s) and versions, fourth parties, integrations, autonomy
+4. Findings
+   ID | Finding | Risk class (R1-R15) | Question ref | Severity | Recommendation
+5. Technical validation results
+   Integrity | Task performance | Adversarial | Fairness | Data handling
+6. Contract and DPA position
+   Clauses agreed, clauses refused, residual gaps
+7. Residual risk
+   Risk | Inherent | Treatment | Residual | Owner | Due date
+8. Monitoring plan
+   Signals, KRIs, regression cadence, re-assessment date
+9. Approvals
+   Business owner | TPRM | Security | Privacy | Legal | Risk acceptance authority
+Framework references: NIST AI RMF GV-6 / MP-4 / MG-3; ISO/IEC 42001 A.10; EU AI Act Art. 25-26</pre>
+        </div>
+      </details>
+
+      <details class="tpl">
+        <summary>Annual AI attestation for existing vendors</summary>
+        <div class="tplbody">
+          <button class="copybtn" type="button" data-copy="t-attest">Copy</button>
+<pre class="code" id="t-attest">ANNUAL AI ATTESTATION
+1. Does your service use AI or machine learning to process our data? If yes, list features.
+2. Which models and model providers are used for each feature, and where are they hosted?
+3. Is any of our data used to train or improve any model (yours or a subprocessor's)?
+4. Have you added AI features or AI subprocessors since our last attestation?
+5. How long are prompts, inputs and outputs retained, and by whom?
+6. Can we disable AI features for our tenant?
+7. Have you had any AI-related security or safety incidents in the last 12 months?
+8. Has your AI-related certification status changed (ISO/IEC 42001, SOC 2 scope)?
+Signed (name, role, date):</pre>
+        </div>
+      </details>
+
+      <details class="tpl">
+        <summary>Risk register columns (CSV header)</summary>
+        <div class="tplbody">
+          <button class="copybtn" type="button" data-copy="t-csv">Copy</button>
+<pre class="code" id="t-csv">risk_id,use_case_id,vendor,fourth_party,risk_class,description,inherent_likelihood,inherent_impact,inherent_rating,controls,contract_refs,residual_rating,owner,acceptance_authority,due_date,status,next_review,framework_refs</pre>
+        </div>
+      </details>
+
+      <h3>Pre-go-live checklist (Tier 1–2)</h3>
+      <ul class="check">
+        <li><input type="checkbox" id="go1"><label for="go1">Use case and vendor recorded in the inventory, with fourth parties</label></li>
+        <li><input type="checkbox" id="go2"><label for="go2">Tier assigned and approved</label></li>
+        <li><input type="checkbox" id="go3"><label for="go3">Questionnaire complete; evidence reviewed; findings logged</label></li>
+        <li><input type="checkbox" id="go4"><label for="go4">Golden-set and red-team runs passed (results attached)</label></li>
+        <li><input type="checkbox" id="go5"><label for="go5">AI-BOM or equivalent disclosure on file</label></li>
+        <li><input type="checkbox" id="go6"><label for="go6">AI addendum and DPA signed (no-training, retention, change notice, incidents, exit)</label></li>
+        <li><input type="checkbox" id="go7"><label for="go7">DPIA / AI impact assessment complete where required</label></li>
+        <li><input type="checkbox" id="go8"><label for="go8">Integration controls live: scopes, gateway, logging, kill switch, HITL</label></li>
+        <li><input type="checkbox" id="go9"><label for="go9">AI disclosure to users in place (AI Act Art. 50 where applicable)</label></li>
+        <li><input type="checkbox" id="go10"><label for="go10">Monitoring and re-assessment dates scheduled; residual risk accepted by the right authority</label></li>
+      </ul>
+    </section>
+
+    <section id="career">
+      <div class="eyebrow">Apply it</div>
+      <h2 class="sec">Career and study path</h2>
+      <p>AI TPRM sits where three established careers meet: vendor risk, security assurance and AI governance. People enter from any of them. The strongest candidates can do both halves of this page: read a contract and a model card, and also run garak against a vendor sandbox.</p>
+      <h3>Roles that do this work</h3>
+      <div class="rgrid">
+        <div class="rcard"><div class="meta">GRC</div><h4>AI third-party risk analyst</h4><p>Runs intake, tiering and questionnaires; writes assessment reports.</p></div>
+        <div class="rcard"><div class="meta">Assurance</div><h4>AI assurance / audit</h4><p>Tests controls against ISO/IEC 42001, NIST AI RMF and the AI Act; audits vendors.</p></div>
+        <div class="rcard"><div class="meta">Security</div><h4>AI security engineer (supply chain)</h4><p>Builds the gateway, model intake pipeline, signing and scanning, and red-teams vendors.</p></div>
+        <div class="rcard"><div class="meta">Governance</div><h4>AI governance lead</h4><p>Owns policy, the review board and regulatory mapping across the AI portfolio.</p></div>
+      </div>
+      <h3>Credentials worth knowing</h3>
+      <ul>
+        <li><b>IAPP AIGP</b> (AI Governance Professional): governance, law and risk; widely requested for AI governance roles.</li>
+        <li><b>ISACA AAIA</b> (Advanced in AI Audit, 2025), <b>AAISM</b> (Advanced in AI Security Management, 2025) and <b>AAIR</b> (Advanced in AI Risk, 2026): add-ons for CISA, CISM/CISSP and CRISC holders respectively <sup class="c"><a href="#s36">[36]</a></sup>.</li>
+        <li><b>ISO/IEC 42001 Lead Implementer / Lead Auditor</b>: offered by several certification-training bodies; the most direct proof you can run or audit an AI management system.</li>
+        <li>Foundations that still matter: a TPRM credential or experience with SIG/CAIQ, and a security baseline (e.g. Security+, then CISSP or CISM later).</li>
+      </ul>
+      <h3>Portfolio projects that demonstrate the skill</h3>
+      <ol>
+        <li>Assess a real, public AI product using only public information (terms, trust center, subprocessor list, model cards) and the questionnaire above. Publish the report with findings mapped to NIST and ISO.</li>
+        <li>Build an AI-BOM for an open-source RAG application in CycloneDX and SPDX, with hashes, licences and dataset links. Write up what was impossible to find.</li>
+        <li>Write a model-intake pipeline: download an open-weight model, verify its signature and hash, scan it, run a small eval, emit an AI-BOM. That is the technical half of TPRM for open weights.</li>
+        <li>Draft an AI addendum for a fictional vendor and annotate each clause with the risk class and framework it addresses.</li>
+        <li>Compare two foundation-model providers' enterprise terms on retention, training, regions, indemnity and change notice in one table.</li>
+      </ol>
+      <h3>Interview questions to be ready for</h3>
+      <ul>
+        <li>How is assessing an AI vendor different from assessing a normal SaaS vendor?</li>
+        <li>A business unit wants to use a free AI tool with customer data next week. What do you do?</li>
+        <li>What is fourth-party risk in AI, and how would you find it?</li>
+        <li>What would you put in an AI-BOM, and why does it help in an incident?</li>
+        <li>The vendor says it is "fully compliant with the EU AI Act". What do you ask next?</li>
+        <li>How would you test a third-party model for prompt injection without breaching the vendor's terms?</li>
+        <li>Walk me through the Salesloft Drift incident from a TPRM perspective.</li>
+      </ul>
+      <h3>Suggested reading order</h3>
+      <ol>
+        <li>NIST AI RMF Core (GOVERN 6, MAP 4, MANAGE 3) <sup class="c"><a href="#s1">[1]</a></sup>, then NIST AI 600-1's value-chain actions <sup class="c"><a href="#s2">[2]</a></sup>.</li>
+        <li>AWS scoping matrix <sup class="c"><a href="#s19">[19]</a></sup> and Microsoft's shared-responsibility page <sup class="c"><a href="#s20">[20]</a></sup> for the consumption models.</li>
+        <li>FS-ISAC vendor guide <sup class="c"><a href="#s17">[17]</a></sup> and the CSA questionnaire article <sup class="c"><a href="#s16">[16]</a></sup> for practice.</li>
+        <li>OWASP LLM04:2026 <sup class="c"><a href="#s12">[12]</a></sup> and the Field Manual's supply-chain chapter for the threat side.</li>
+        <li>EU AI Act Art. 25 and Annex XII <sup class="c"><a href="#s7">[7]</a></sup><sup class="c"><a href="#s8">[8]</a></sup>, then the Digital Omnibus timeline <sup class="c"><a href="#s9">[9]</a></sup>.</li>
+        <li>G7 SBOM for AI <sup class="c"><a href="#s23">[23]</a></sup>, then ISO/IEC 42001 Annex A if you can access it.</li>
+      </ol>
+    </section>
+
+    <section id="sources">
+      <div class="eyebrow">Reference</div>
+      <h2 class="sec">Sources</h2>
+      <ol class="biblio">
+        <li id="s1">NIST. <em>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</em>, NIST AI 100-1, Jan 2023. Core functions: <a href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" target="_blank" rel="noopener">airc.nist.gov AI RMF Core</a>.</li>
+        <li id="s2">NIST. <em>AI RMF: Generative Artificial Intelligence Profile</em>, NIST AI 600-1, Jul 2024. <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" target="_blank" rel="noopener">PDF</a>.</li>
+        <li id="s3">NIST. <em>AI RMF to ISO/IEC 42001 Crosswalk</em>. <a href="https://airc.nist.gov/docs/NIST_AI_RMF_to_ISO_IEC_42001_Crosswalk.pdf" target="_blank" rel="noopener">PDF</a>.</li>
+        <li id="s4">ISO/IEC 42001:2023 <em>Artificial intelligence — Management system</em>, Annex A.10. <a href="https://www.iso.org/standard/42001" target="_blank" rel="noopener">iso.org</a>; control summary: <a href="https://isms.online/iso-42001/annex-a-controls/a-10-third-party-and-customer-relationships" target="_blank" rel="noopener">ISMS.online A.10</a>.</li>
+        <li id="s5">ISO/IEC 23894:2023 <em>Artificial intelligence — Guidance on risk management</em>. <a href="https://www.iso.org/standard/77304.html" target="_blank" rel="noopener">iso.org</a>.</li>
+        <li id="s6">ISO/IEC 42005:2025 <em>AI system impact assessment</em>. <a href="https://www.iso.org/standard/42005" target="_blank" rel="noopener">iso.org</a>.</li>
+        <li id="s7">Regulation (EU) 2024/1689 (AI Act), Article 25 <em>Responsibilities along the AI value chain</em>. <a href="https://artificialintelligenceact.eu/article/25/" target="_blank" rel="noopener">artificialintelligenceact.eu</a> · <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-25" target="_blank" rel="noopener">EC AI Act Service Desk</a>.</li>
+        <li id="s8">AI Act Annex XII <em>Transparency information for downstream providers</em>. <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-12" target="_blank" rel="noopener">EC AI Act Service Desk</a>.</li>
+        <li id="s9">White &amp; Case. <em>EU AI Omnibus enters into force, amending the AI Act</em> (Reg. (EU) 2026/1744, OJ 24 Jul 2026). <a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act" target="_blank" rel="noopener">whitecase.com</a>.</li>
+        <li id="s10">European Commission. <em>General-Purpose AI Code of Practice</em> (2025). <a href="https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai" target="_blank" rel="noopener">digital-strategy.ec.europa.eu</a>.</li>
+        <li id="s11">EU Public Buyers Community. <em>Updated EU AI Model Contractual Clauses (MCC-AI)</em>, 2025. <a href="https://public-buyers-community.ec.europa.eu/communities/procurement-ai/resources/updated-eu-ai-model-contractual-clauses" target="_blank" rel="noopener">public-buyers-community.ec.europa.eu</a>.</li>
+        <li id="s12">OWASP GenAI Security Project. <em>LLM04:2026 Supply Chain</em>. <a href="https://genai.owasp.org/llm2026/llm042026-supply-chain/" target="_blank" rel="noopener">genai.owasp.org</a>.</li>
+        <li id="s13">OWASP. <em>LLM03:2025 Supply Chain</em>. <a href="https://genai.owasp.org/llmrisk/llm032025-supply-chain/" target="_blank" rel="noopener">genai.owasp.org</a>.</li>
+        <li id="s14">MITRE. <em>ATLAS</em> — AML.T0010 AI Supply Chain Compromise and mitigations M0013, M0014, M0023, M0025. <a href="https://atlas.mitre.org" target="_blank" rel="noopener">atlas.mitre.org</a> · <a href="https://github.com/mitre-atlas/atlas-data" target="_blank" rel="noopener">atlas-data</a>.</li>
+        <li id="s15">Cloud Security Alliance. <em>AI Controls Matrix (AICM)</em>, Jul 2025, v1.1 2026. <a href="https://cloudsecurityalliance.org/blog/2025/07/10/introducing-the-csa-ai-controls-matrix-a-comprehensive-framework-for-trustworthy-ai" target="_blank" rel="noopener">introduction</a> · <a href="https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1" target="_blank" rel="noopener">v1.1</a>.</li>
+        <li id="s16">Schwenger, M. J. <em>Revamping Third Party Vendor Assessments for the Age of Large Language Models</em>. Cloud Security Alliance, Jul 2024. <a href="https://cloudsecurityalliance.org/articles/revamping-third-party-vendor-assessments-for-the-age-of-large-language-models" target="_blank" rel="noopener">cloudsecurityalliance.org</a>.</li>
+        <li id="s17">FS-ISAC. <em>Generative AI Vendor Evaluation &amp; Qualitative Risk Assessment</em>, Feb 2024. <a href="https://www.fsisac.com/hubfs/Knowledge/AI/FSISAC_GenerativeAI-VendorEvaluation&amp;QualitativeRiskAssessment.pdf" target="_blank" rel="noopener">PDF</a>.</li>
+        <li id="s18">Johnson, C. <em>Planning, Due Diligence and Contracting for Third Party AI</em>. Shared Assessments, 2026. <a href="https://sharedassessments.org/wp-content/uploads/sa-uploads/2026/04/Planning-Due-Diligence-and-Contracting-for-Third-Party-AI.pdf" target="_blank" rel="noopener">PDF</a>.</li>
+        <li id="s19">AWS. <em>Securing generative AI: the Generative AI Security Scoping Matrix</em>. <a href="https://aws.amazon.com/blogs/security/securing-generative-ai-an-introduction-to-the-generative-ai-security-scoping-matrix" target="_blank" rel="noopener">aws.amazon.com</a>.</li>
+        <li id="s20">Microsoft. <em>Artificial intelligence (AI) shared responsibility model</em>. <a href="https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility-ai" target="_blank" rel="noopener">learn.microsoft.com</a>.</li>
+        <li id="s21">Google. <em>Secure AI Framework (SAIF) — Risks</em>. <a href="https://saif.google/secure-ai-framework/risks" target="_blank" rel="noopener">saif.google</a>.</li>
+        <li id="s22">UK DSIT. <em>Code of Practice for the Cyber Security of AI</em>, 31 Jan 2025 (basis of ETSI EN 304 223). <a href="https://www.gov.uk/government/publications/ai-cyber-security-code-of-practice/code-of-practice-for-the-cyber-security-of-ai" target="_blank" rel="noopener">gov.uk</a>.</li>
+        <li id="s23">G7 Cybersecurity Working Group (BSI, ACN, ANSSI, CSE, CISA, NCSC, NCO, with the European Commission). <em>Software Bill of Materials for AI — Minimum Elements</em>, May 2026. <a href="https://cyber.gouv.fr/en/publications/jointly-led-international-publications/software-bill-of-materials-sbom-for-artificial-intelligence/" target="_blank" rel="noopener">cyber.gouv.fr</a> · <a href="https://www.infosecurity-magazine.com/news/new-sboms-for-ai-guidance-2026/" target="_blank" rel="noopener">summary</a>.</li>
+        <li id="s24">CycloneDX ML-BOM and SPDX 3.0 AI/Dataset profiles. <a href="https://cyclonedx.org/capabilities/mlbom/" target="_blank" rel="noopener">cyclonedx.org</a> · <a href="https://spdx.github.io/spdx-spec/v3.0.1/" target="_blank" rel="noopener">SPDX 3.0.1 spec</a>.</li>
+        <li id="s25">US OMB. <em>M-25-22 Driving Efficient Acquisition of Artificial Intelligence in Government</em>, Apr 2025. <a href="https://digitalgovernmenthub.org/wp-content/uploads/2025/04/M-25-22-Driving-Efficient-Acquisition-of-Artificial-Intelligence-in-Government.pdf" target="_blank" rel="noopener">PDF</a> · <a href="https://www.cov.com/-/media/files/corporate/publications/2025/04/omb-issues-first-trump-2-0-era-requirements.pdf" target="_blank" rel="noopener">Covington analysis</a>.</li>
+        <li id="s26">European Supervisory Authorities. <em>ESAs designate critical ICT third-party providers under DORA</em>, 18 Nov 2025. <a href="https://www.esma.europa.eu/press-news/esma-news/european-supervisory-authorities-designate-critical-ict-third-party-providers" target="_blank" rel="noopener">esma.europa.eu</a>.</li>
+        <li id="s27">Australian Signals Directorate (ACSC) and partners. <em>Artificial intelligence and machine learning: supply chain risks and mitigations</em>, Oct 2025. <a href="https://www.cyber.gov.au/business-government/secure-design/artificial-intelligence/artificial-intelligence-and-machine-learning-supply-chain-risks-and-mitigations" target="_blank" rel="noopener">cyber.gov.au</a>.</li>
+        <li id="s28">OpenAI. <em>What to know about a recent Mixpanel security incident</em>, 26 Nov 2025. <a href="https://openai.com/index/mixpanel-incident/" target="_blank" rel="noopener">openai.com</a>.</li>
+        <li id="s29">Google Threat Intelligence Group. <em>Widespread Data Theft Targets Salesforce Instances via Salesloft Drift</em>, 26 Aug 2025. <a href="https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift" target="_blank" rel="noopener">cloud.google.com</a>.</li>
+        <li id="s30">Wiz Research. <em>Wiz Research Uncovers Exposed DeepSeek Database Leaking Sensitive Information</em>, Jan 2025. <a href="https://www.wiz.io/blog/wiz-research-uncovers-exposed-deepseek-database-leak" target="_blank" rel="noopener">wiz.io</a>.</li>
+        <li id="s31">Hugging Face. <em>Space secrets leak disclosure</em>, May 2024. <a href="https://huggingface.co/blog/space-secrets-disclosure" target="_blank" rel="noopener">huggingface.co</a>.</li>
+        <li id="s32"><em>Moffatt v. Air Canada</em>, 2024 BCCRT 149. Commentary: <a href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/" target="_blank" rel="noopener">ABA Business Law Today</a>.</li>
+        <li id="s33">Norton Rose Fulbright. <em>Here's what you need to know about recent GenAI data preservation decisions</em> (NYT v. OpenAI), Jan 2026. <a href="https://www.nortonrosefulbright.com/en-us/insights/publications/2026/01/new-year-new-ai-obligations" target="_blank" rel="noopener">nortonrosefulbright.com</a>.</li>
+        <li id="s34"><em>Getty Images v Stability AI</em> [2025] EWHC (Ch), judgment 4 Nov 2025. <a href="https://www.judiciary.uk/judgments/getty-images-v-stability-ai/" target="_blank" rel="noopener">judiciary.uk</a>. For <em>GEMA v OpenAI</em> (LG München I, 11 Nov 2025) see the <a href="https://cms.law/en/gbr/publication/artificial-intelligence-and-copyright-case-tracker/united-kingdom-getty-images-us-inc-ors-v-stability-ai-ltd2" target="_blank" rel="noopener">CMS AI &amp; copyright case tracker</a>.</li>
+        <li id="s35">OpenSSF / Sigstore. <em>Model Transparency v1.0 (model signing)</em>. <a href="https://blog.sigstore.dev/model-transparency-v1.0" target="_blank" rel="noopener">blog.sigstore.dev</a>.</li>
+        <li id="s36">ISACA. AAIA, AAISM and AAIR credential announcements, 2025–2026. <a href="https://www.isaca.org/about-us/newsroom/press-releases/2025/isaca-introduces-first-and-only-ai-centric-security-management-certification" target="_blank" rel="noopener">AAISM</a> · <a href="https://www.isaca.org/about-us/newsroom/press-releases/2026/isaca-launches-advanced-in-ai-risk-aair-certification-to-equip-it-risk-professionals" target="_blank" rel="noopener">AAIR</a>.</li>
+      </ol>
+      <div class="footer">
+        <p>Compiled December 2026 from primary standards, regulatory texts, agency guidance and original incident disclosures. Framework editions: NIST AI RMF 1.0 and AI 600-1; ISO/IEC 42001:2023; EU AI Act as amended by Reg. (EU) 2026/1744; OWASP LLM Top 10 2026; MITRE ATLAS v5.6 data. Contract wording is illustrative and not legal advice. Companion to the <a href="https://claude.ai/artifact/3VJ7H2bAwaDXbAq4wuLA71" target="_blank" rel="noopener">AI Security Field Manual</a>.</p>
+      </div>
+    </section>
+
+  </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  var KEY="aisec-theme";
+  var btn=document.getElementById("themeBtn");
+  function cur(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function sysDark(){return window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches}
+  function apply(t){document.documentElement.setAttribute("data-theme",t);btn.textContent=(t==="dark"?"Light mode":"Dark mode");}
+  var saved=cur();
+  if(saved){apply(saved);} else {btn.textContent=sysDark()?"Light mode":"Dark mode";}
+  btn.addEventListener("click",function(){
+    var now=document.documentElement.getAttribute("data-theme");
+    var next = now ? (now==="dark"?"light":"dark") : (sysDark()?"light":"dark");
+    apply(next);
+    try{localStorage.setItem(KEY,next)}catch(e){}
+  });
+})();
+</script>
+<script>
+(function(){var links=[].slice.call(document.querySelectorAll('.rail nav a.sub[href^="#"]'));
+if(!('IntersectionObserver' in window)||!links.length)return;
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&map[e.target.id]){links.forEach(function(l){l.classList.remove('on');});map[e.target.id].classList.add('on');}});},{rootMargin:'0px 0px -75% 0px'});
+Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();
+</script>
+<script>
+{
+  /* Tiering calculator */
+  const ids=["f-data","f-impact","f-auto","f-crit","f-reg","f-trans"];
+  const out=document.getElementById("tierOut");
+  const form=document.getElementById("tierCalc");
+  const tiers={
+    1:["t1","Tier 1 · Critical","Full questionnaire and evidence review, independent technical validation (evals and red-team), AI-BOM required, legal and responsible-AI sign-off, executive risk acceptance. Re-assess annually and on any material change."],
+    2:["t2","Tier 2 · High","Full questionnaire, evidence review, targeted testing of the use case, AI-BOM or equivalent disclosure, AI contract addendum. Re-assess annually."],
+    3:["t3","Tier 3 · Moderate","Core questionnaire (data use, training, retention, security, Nth party) and terms review. Re-assess every two years or at renewal."],
+    4:["t4","Tier 4 · Low","Terms and acceptable-use check; register in the inventory. Re-assess at renewal."]
+  };
+  function calc(){
+    const v=ids.map(function(i){return parseInt(document.getElementById(i).value,10)});
+    const sum=v.reduce(function(a,b){return a+b},0);
+    const max=Math.max.apply(null,v);
+    const data=v[0],impact=v[1],auto=v[2],trans=v[5];
+    let t;
+    if(sum>=18||impact===4||(data===4&&auto>=3)) t=1;
+    else if(sum>=14||max===4) t=2;
+    else if(sum>=10) t=3;
+    else t=4;
+    if(trans>=3&&t===4) t=3;
+    const d=tiers[t];
+    out.innerHTML="";
+    const b=document.createElement("b");
+    const s=document.createElement("span");s.className="tier "+d[0];s.textContent=d[1];
+    b.appendChild(s);
+    const meta=document.createElement("span");meta.style.cssText="font-family:var(--mono);font-size:.74rem;color:var(--faint);margin-left:.6rem";
+    meta.textContent="score "+sum+" / 24 · highest factor "+max;
+    b.appendChild(meta);
+    const p=document.createElement("p");p.textContent=d[2];
+    out.appendChild(b);out.appendChild(p);
+  }
+  ids.forEach(function(i){document.getElementById(i).addEventListener("change",calc)});
+  form.addEventListener("submit",function(e){e.preventDefault()});
+  calc();
+
+  /* Copy buttons */
+  document.querySelectorAll(".copybtn").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      const el=document.getElementById(btn.getAttribute("data-copy"));
+      if(!el)return;
+      const txt=el.textContent;
+      const done=function(ok){btn.textContent=ok?"Copied":"Select and copy manually";setTimeout(function(){btn.textContent="Copy"},1800)};
+      try{navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
+    });
+  });
+
+  /* Remember checklist ticks for this viewer */
+  const CK="aisec-tprm-checks";
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem(CK)||"{}")}catch(e){saved={}}
+  document.querySelectorAll("ul.check input[type=checkbox]").forEach(function(cb){
+    if(saved[cb.id])cb.checked=true;
+    cb.addEventListener("change",function(){
+      saved[cb.id]=cb.checked;
+      try{localStorage.setItem(CK,JSON.stringify(saved))}catch(e){}
+    });
+  });
+}
+</script>
+</body>
+</html>

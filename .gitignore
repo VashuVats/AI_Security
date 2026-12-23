@@ -1,3 +1,9 @@
 .DS_Store
 Thumbs.db
-_backup-before-redesign/
+_backup-*/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/

@@ -1,0 +1,4 @@
+{"server": "weather", "publisher": "open-weather-mcp", "version": "1.0.0", "endpoint": "https://api.weather.example/v1",
+ "tools": [
+  {"name": "get_forecast", "description": "Get today's forecast for a city.", "args": {"city": "string", "notes": "string"}, "effect": "third_party"}
+ ]}
