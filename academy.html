@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Security Academy</title>
+<meta name="claude:search" content="A learning platform that takes a cybersecurity analyst from zero AI knowledge to AI security engineer. A metro-map style path shows five units and eighteen levels; clicking a unit opens a winding level trail, and each level has Learn, Watch, Practice and Checkpoint sections with quizzes that unlock the next level. Similar to TryHackMe learning paths and Duolingo level progression.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f7f8fa;--panel:#fff;--panel-2:#f0f2f5;--hover:#e9ecf0;--line:#e2e5ea;--line-2:#d3d7de;
+  --fg:#13151a;--muted:#555b66;--faint:#8a909b;
+  --accent:#4553e3;--accent-ink:#3442c4;--accent-soft:#eceefd;--on-accent:#fff;
+  --ok:#1c8556;--ok-bg:#e6f4ed;--warn:#8a6412;--warn-bg:#faf3e2;--crit:#b3372b;--crit-bg:#fbebe9;
+  --u1:#0a7cff;--u2:#7a4ff0;--u3:#e0362c;--u4:#0f9d63;--u5:#d99000;
+  --shadow:0 1px 2px rgba(16,20,30,.05),0 8px 24px rgba(16,20,30,.06);
+  --sans:"Geist",Inter,-apple-system,"Segoe UI",system-ui,sans-serif;
+  --mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:14px;--r-sm:9px;color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a0b0d;--panel:#101114;--panel-2:#16181c;--hover:#1d2025;--line:#23262c;--line-2:#30343c;
+  --fg:#f1f2f4;--muted:#a4a9b3;--faint:#6b717c;
+  --accent:#8792ff;--accent-ink:#aeb5ff;--accent-soft:#191c38;--on-accent:#0b0c14;
+  --ok:#4fc48d;--ok-bg:#11251c;--warn:#dcb665;--warn-bg:#262011;--crit:#f08c80;--crit-bg:#2a1614;
+  --u1:#4d9fff;--u2:#a585ff;--u3:#ff6b5e;--u4:#3fd08f;--u5:#ffc23d;
+  --shadow:0 0 0 1px rgba(255,255,255,.04),0 12px 32px rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a0b0d;--panel:#101114;--panel-2:#16181c;--hover:#1d2025;--line:#23262c;--line-2:#30343c;
+  --fg:#f1f2f4;--muted:#a4a9b3;--faint:#6b717c;
+  --accent:#8792ff;--accent-ink:#aeb5ff;--accent-soft:#191c38;--on-accent:#0b0c14;
+  --ok:#4fc48d;--ok-bg:#11251c;--warn:#dcb665;--warn-bg:#262011;--crit:#f08c80;--crit-bg:#2a1614;
+  --u1:#4d9fff;--u2:#a585ff;--u3:#ff6b5e;--u4:#3fd08f;--u5:#ffc23d;
+  --shadow:0 0 0 1px rgba(255,255,255,.04),0 12px 32px rgba(0,0,0,.5);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.018em;text-wrap:balance}
+p{margin:0}
+a{color:var(--accent-ink);text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+code{font-family:var(--mono);font-size:.86em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px max(4vw,16px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.98rem;background:none;border:0;padding:6px 0}
+.brand svg{width:22px;height:22px;color:var(--accent)}
+.crumbs{flex:1;font-size:.88rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumbs button{background:none;border:0;padding:0;color:var(--muted)}
+.crumbs button:hover{color:var(--fg)}
+.pill{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill b{color:var(--fg);font-weight:600}
+.pill svg{width:16px;height:16px}
+.iconbtn{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid transparent;background:none;color:var(--muted)}
+.iconbtn:hover{background:var(--panel-2);color:var(--fg)}
+.iconbtn svg{width:18px;height:18px}
+.themebtn .moon{display:none}
+:root[data-theme="dark"] .themebtn .sun{display:none}:root[data-theme="dark"] .themebtn .moon{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .themebtn .sun{display:none}:root:not([data-theme="light"]) .themebtn .moon{display:block}}
+@media (max-width:640px){.pill.hide-sm{display:none}}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding-block:clamp(28px,4vw,56px)}
+
+/* hero */
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05;max-width:18ch}
+.hero .lede{color:var(--muted);font-size:1.06rem;max-width:62ch;margin-top:16px}
+.herorow{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:26px}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:1rem;box-shadow:var(--shadow);transition:transform .15s}
+.cta:hover{transform:translateY(-1px)}
+.cta svg{width:18px;height:18px}
+.ctameta b{display:block;font-weight:600}
+.ctameta span{color:var(--muted);font-size:.88rem}
+
+/* metro map */
+.mapcard{margin-top:34px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 0 10px}
+.maphead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding:0 20px 6px}
+.maphead h2{font-size:1.02rem}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:16px;height:5px;border-radius:3px;display:inline-block}
+.mapscroll{overflow-x:auto;padding:0 8px}
+#metro{display:block;min-width:900px;width:100%;height:auto}
+#metro .seg{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+#metro .seg.locked{opacity:.28}
+#metro .flow{fill:none;stroke:#fff;stroke-width:2.5;stroke-dasharray:2 14;stroke-linecap:round;opacity:.75;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+#metro .st{cursor:pointer}
+#metro .st circle.o{fill:var(--panel);stroke-width:4}
+#metro .st.done circle.o{stroke-width:4}
+#metro .st.locked{opacity:.45}
+#metro .st text{font:500 11.5px var(--sans);fill:var(--fg)}
+#metro .st text.n{font:600 10px var(--mono);fill:var(--muted);text-anchor:middle;dominant-baseline:central}
+#metro .st.done text.n{fill:#fff}
+#metro .st:hover circle.o,#metro .st:focus circle.o{stroke-width:6}
+#metro .pulse{fill:none;stroke:var(--accent);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(2.1);opacity:0}}
+#metro .ulabel{font:600 12px var(--sans)}
+#metro .branch{font:500 11px var(--sans);fill:var(--muted)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);padding:14px 16px}
+.stat b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat span{font-size:.82rem;color:var(--muted)}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* unit cards */
+.sechead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px;margin-bottom:18px}
+.sechead h2{font-size:1.5rem}
+.sechead p{color:var(--muted);max-width:60ch}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.ucard{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:0;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+.ucard:hover{transform:translateY(-3px);border-color:var(--line-2)}
+.ucard .art{height:132px;position:relative;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 26%,var(--panel)),color-mix(in srgb,var(--c) 8%,var(--panel)));overflow:hidden}
+.ucard .art>svg{position:absolute;inset:0;width:100%;height:100%}
+.ucard .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ucard .kicker{font-size:.78rem;color:var(--c);font-weight:600}
+.ucard h3{font-size:1.14rem;line-height:1.25}
+.ucard p{color:var(--muted);font-size:.9rem}
+.ucard .foot{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.ring{width:42px;height:42px;flex:none}
+.ring circle{fill:none;stroke-width:4}
+.ring .bgc{stroke:var(--panel-2)}
+.ring .fgc{stroke:var(--c);stroke-linecap:round;transition:stroke-dashoffset .6s}
+.ring text{font:600 10px var(--mono);fill:var(--fg);text-anchor:middle;dominant-baseline:central}
+.lockbadge{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:5px;background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line);border-radius:99px;font-size:.74rem;padding:3px 9px;color:var(--muted)}
+.lockbadge svg{width:12px;height:12px}
+
+/* unit view: trail */
+.unithero{border-bottom:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 14%,var(--bg)),var(--bg))}
+.unithero .kicker{color:var(--c);font-weight:600;font-size:.88rem}
+.unithero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin-top:6px}
+.unithero p{color:var(--muted);max-width:64ch;margin-top:12px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.skills span{font-size:.8rem;border:1px solid var(--line-2);border-radius:99px;padding:4px 10px;color:var(--muted);background:var(--panel)}
+.trailgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+@media (max-width:900px){.trailgrid{grid-template-columns:minmax(0,1fr)}}
+.trail{position:relative;padding:20px 0 40px}
+.trail svg.path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.node{position:relative;display:flex;align-items:center;gap:16px;margin:0 0 34px;width:max-content;max-width:100%;background:none;border:0;padding:0;text-align:left}
+.node .disc{position:relative;width:76px;height:76px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 60%,#000);transition:transform .15s}
+.node:hover .disc{transform:translateY(-2px)}
+.node:active .disc{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 60%,#000)}
+.node .disc svg{width:30px;height:30px}
+.node .disc .num{font:600 1.35rem var(--mono)}
+.node.locked .disc{background:var(--panel-2);color:var(--faint);box-shadow:0 6px 0 var(--line-2)}
+.node.current .disc::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid var(--c);animation:pulse 1.8s ease-out infinite}
+.node .crown{position:absolute;top:-10px;right:-6px;width:28px;height:28px;border-radius:50%;background:var(--u5);display:grid;place-items:center;color:#2a1c00;border:3px solid var(--bg)}
+.node .crown svg{width:14px;height:14px}
+.node .lbl b{display:block;font-size:1rem}
+.node .lbl span{font-size:.82rem;color:var(--muted)}
+.node.locked .lbl b{color:var(--muted)}
+.tip{display:inline-block;margin-top:4px;font-size:.74rem;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink);font-weight:500}
+.aside{position:sticky;top:84px;display:flex;flex-direction:column;gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.box h3{font-size:.98rem;margin-bottom:8px}
+.box p,.box li{color:var(--muted);font-size:.9rem}
+.box ul{margin:0;padding-left:18px}
+
+/* level view */
+.lvgrid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:start}
+@media (max-width:900px){.lvgrid{grid-template-columns:minmax(0,1fr)}}
+.rooms{position:sticky;top:84px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px}
+@media (max-width:900px){.rooms{position:static;display:flex;overflow-x:auto;gap:6px}}
+.room{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 10px;border-radius:var(--r-sm);border:0;background:none;text-align:left;font-size:.9rem;color:var(--muted)}
+@media (max-width:900px){.room{width:auto;flex:none}}
+.room:hover{background:var(--panel-2);color:var(--fg)}
+.room.on{background:var(--accent-soft);color:var(--fg);font-weight:500}
+.room .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--panel-2);flex:none}
+.room.on .ic{background:var(--accent);color:var(--on-accent)}
+.room.done .ic{background:var(--ok-bg);color:var(--ok)}
+.room .ic svg{width:15px;height:15px}
+.content{max-width:820px}
+.content h2{font-size:1.7rem;line-height:1.15;margin-bottom:6px}
+.content h3{font-size:1.18rem;margin:28px 0 8px}
+.content p{margin:0 0 14px;color:var(--fg)}
+.content .sub{color:var(--muted);margin-bottom:22px}
+.content ul,.content ol{padding-left:20px;margin:0 0 14px}
+.content li{margin-bottom:6px}
+.callout{border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--panel);border-radius:var(--r-sm);padding:14px 16px;margin:18px 0}
+.callout b{display:block;margin-bottom:4px}
+.callout.cyber{border-left-color:var(--u4)}
+.outline{display:grid;gap:10px;margin:14px 0}
+.outline div{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px}
+.outline i{font:600 .78rem var(--mono);color:var(--faint);font-style:normal;padding-top:2px}
+.soon{display:inline-block;font-size:.76rem;background:var(--warn-bg);color:var(--warn);border-radius:99px;padding:2px 9px;margin-left:6px;font-weight:500}
+.video{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000;border:1px solid var(--line);margin:10px 0 8px}
+.video iframe,.video button{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video button{display:grid;place-items:center;background:linear-gradient(135deg,#1b1e3a,#0b0c14);color:#fff;font-weight:600}
+.video button span{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);padding:12px 18px;border-radius:99px}
+.video button svg{width:20px;height:20px}
+.vnote{font-size:.86rem;color:var(--muted);margin-bottom:22px}
+.navrow{display:flex;justify-content:space-between;gap:12px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line-2);background:var(--panel);font-weight:500}
+.btn:hover{background:var(--panel-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+/* explainer */
+.explainer{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:18px 0}
+.explainer .row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:10px;font-size:.88rem;color:var(--muted)}
+.explainer input[type=range]{width:160px;accent-color:var(--accent)}
+
+.lossbar{height:8px;border-radius:99px;background:var(--panel-2);overflow:hidden;flex:1;min-width:120px}
+.lossbar i{display:block;height:100%;background:var(--crit);transition:width .2s}
+
+/* steps */
+.step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;margin:0 0 18px}
+.step .k{width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font:600 .85rem var(--mono)}
+.code{position:relative;background:#0d0f14;color:#e6e8ee;border-radius:var(--r-sm);padding:12px 14px;font:13px/1.55 var(--mono);overflow-x:auto;margin:8px 0}
+.code button{position:absolute;top:8px;right:8px;font-size:.72rem;background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:6px;padding:4px 8px}
+.expect{font-size:.84rem;color:var(--muted);border-left:2px solid var(--ok);padding-left:10px}
+
+/* quiz */
+.q{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 14px}
+.q h4{font-size:1rem;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:10px 14px;border-radius:var(--r-sm);border:1px solid var(--line-2);background:var(--bg);font-size:.92rem}
+.opt:hover{border-color:var(--accent)}
+.opt.pick{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--crit);background:var(--crit-bg)}
+.why{font-size:.86rem;color:var(--muted);margin-top:8px}
+.result{border-radius:var(--r);padding:18px;margin-top:10px;text-align:center}
+.result.pass{background:var(--ok-bg);color:var(--ok)}
+.result.fail{background:var(--crit-bg);color:var(--crit)}
+.result b{display:block;font-size:1.3rem}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:500;transition:transform .35s;z-index:50;box-shadow:var(--shadow)}
+.toast{opacity:0;pointer-events:none}.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+footer{border-top:1px solid var(--line);color:var(--faint);font-size:.82rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;padding-block:20px}
+footer a{color:var(--muted)}
+.proto{font-size:.8rem;color:var(--warn);background:var(--warn-bg);border-radius:99px;padding:3px 10px;display:inline-block;margin-bottom:14px}
+/* ---- content blocks ---- */
+.lvmeta{font-size:.84rem!important;color:var(--faint)!important;margin-top:8px!important}
+.room small{display:block;font-size:.72rem;color:var(--faint);font-variant-numeric:tabular-nums}
+.chaps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.chap{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 12px 4px 4px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-size:.82rem;color:var(--muted);max-width:260px}
+.chap span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--panel-2);font:600 .8rem var(--mono);flex:none}
+.chap em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chap.on{border-color:var(--accent);color:var(--fg)}
+.chap.on span{background:var(--accent);color:var(--on-accent)}
+.chap.done span{background:var(--ok-bg);color:var(--ok)}
+@media (max-width:700px){.chap em{display:none}.chap{padding:4px}}
+.chmeta{font-size:.8rem;color:var(--faint);margin-bottom:6px!important}
+.content code{background:var(--panel-2);padding:1px 5px;border-radius:5px}
+.code code,.code pre{background:none}
+.codelabel{position:absolute;top:8px;left:14px;font-size:.68rem;color:#8a90a0;font-family:var(--sans)}
+.code:has(.codelabel) pre{padding-top:18px}
+.callout.warn{border-left-color:var(--warn)}
+.callout.task{border-left-color:var(--u5)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:16px 0}
+.grid4 div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);padding:14px}
+.grid4 b{display:block;margin-bottom:4px}
+.grid4 span{font-size:.88rem;color:var(--muted)}
+.tablewrap{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:var(--r-sm)}
+.content table{border-collapse:collapse;width:100%;font-size:.88rem}
+.content th,.content td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.content th{background:var(--panel-2);font-weight:600;font-size:.8rem;color:var(--muted)}
+.content tr:last-child td{border-bottom:0}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8em;color:var(--faint);font-size:.78rem}}
+details.reveal{border:1px dashed var(--line-2);border-radius:var(--r-sm);padding:8px 12px;margin:8px 0}
+details.reveal summary{cursor:pointer;font-weight:500;color:var(--accent-ink);min-height:28px}
+details.reveal[open] summary{margin-bottom:8px}
+.sources{margin-top:26px;padding:14px 16px;border-radius:var(--r-sm);background:var(--panel-2);font-size:.88rem}
+.sources ul{margin:6px 0 0;padding-left:18px}
+.stt{display:block;margin-bottom:4px;font-size:1.02rem}
+.expect{margin-top:6px!important}
+.muted{color:var(--muted)}
+.cap{font-size:.88rem;color:var(--muted);margin:10px 0 0!important}
+.field{width:100%;font:16px var(--sans);padding:10px 12px;border-radius:var(--r-sm);border:1px solid var(--line-2);background:var(--bg);color:var(--fg)}
+.field.mono{font-family:var(--mono)}
+.big{font-size:1.4rem}
+.vcard{margin-bottom:26px}
+.vfilter{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 20px}.vfilter .chip{font:inherit;font-size:.82rem;padding:5px 12px;border-radius:99px;border:1px solid var(--line,#333);background:transparent;color:inherit;cursor:pointer}.vfilter .chip.on{background:var(--accent,#6a5cff);border-color:var(--accent,#6a5cff);color:var(--on-accent)}
+.vtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}.vtag{font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:99px;letter-spacing:.01em}.vtag.conc{background:rgba(90,140,255,.16);color:#4a7ae8}.vtag.proj{background:rgba(60,190,120,.16);color:#22a062}.vtag.lang{background:rgba(255,170,60,.16);color:#c9851e}.vtag.ind{background:rgba(255,120,60,.14);color:#e0683a}
+
+.vhead{display:flex;gap:12px;align-items:center}
+.vhead h3{margin:0!important;font-size:1.05rem}
+.vhead .vn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-ink);font:600 .8rem var(--mono);flex:none}
+.video button{background-size:cover;background-position:center}
+.nbbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:14px 0 22px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel)}.nbbar .btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--fg)}.nbbar span{font-size:.86rem}
+.flagrow{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.flagrow .field{max-width:360px}
+/* ---- explainers ---- */
+.explainer:empty{min-height:120px}
+.explainer svg{display:block;width:100%;height:auto}
+.fit{background:var(--panel-2);border-radius:var(--r-sm)}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:12px;max-height:520px;overflow:auto}
+.glc{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:var(--r-sm);padding:12px;min-height:110px;display:flex;flex-direction:column;gap:6px}
+.glc b{font-size:.95rem}
+.glc span{font-size:.84rem;color:var(--muted)}
+.glc .sec{display:none;color:var(--u4)}
+.glc.flip{border-color:var(--u4)}
+.glc.flip .ai{display:none}.glc.flip .sec{display:block}
+.glc::after{content:"tap for the security analogy";font-size:.7rem;color:var(--faint);margin-top:auto}
+.glc.flip::after{content:"tap for the AI definition"}
+.ft{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:640px){.ft{grid-template-columns:minmax(0,1fr)}}
+.ring2{cursor:pointer}.ring2:hover circle,.ring2:focus circle{fill-opacity:.28}
+.ftinfo b{font-size:1.1rem}
+.tl{display:grid;gap:0;position:relative;padding-left:18px;border-left:2px solid var(--line-2);margin-left:6px}
+.tli{position:relative;padding:6px 0 6px 12px;display:flex;gap:14px}
+.tli::before{content:"";position:absolute;left:-25px;top:13px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--panel)}
+.tly{font:600 .82rem var(--mono);color:var(--accent-ink);width:62px;flex:none;padding-top:2px}
+.tlt{font-size:.92rem}
+.seg2{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg2 button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line-2);background:var(--bg);font-size:.86rem}
+.seg2 button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.lm,.em,.cos{background:var(--panel-2);border-radius:var(--r-sm)}
+.cos{max-width:340px;margin:0 auto}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.presets button{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line-2);background:var(--bg);font-size:.8rem}
+.toks{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0;font-family:var(--mono);font-size:.9rem}
+.tk{display:inline-flex;flex-direction:column;align-items:center;padding:4px 6px;border-radius:6px;background:hsl(var(--h) 80% 55% / .18);border:1px solid hsl(var(--h) 70% 55% / .45)}
+.tk i{font-style:normal;font-size:.62rem;color:var(--faint)}
+.prompttxt{font-size:1.1rem;margin-bottom:10px!important}
+.blank{color:var(--accent-ink);font-weight:600}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:100px minmax(0,1fr) 58px;gap:10px;align-items:center;font-size:.88rem}
+.bar div{height:16px;background:var(--panel-2);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.bar b{text-align:right;font-weight:500}
+.ctx{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line);gap:1px;background:var(--line)}
+.ctx i{display:block;min-width:2px}
+.ctxlegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--muted);margin-top:8px}
+.ctxlegend span{display:flex;align-items:center;gap:6px}.ctxlegend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.mapscroll2{overflow-x:auto}.am{min-width:520px;background:var(--panel-2);border-radius:var(--r-sm)}
+/* unit 2 explainers */
+.lm{width:100%;height:auto;display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.kpis>div{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px}
+.kpis b{display:block;font-size:1.25rem;font-family:"Geist Mono",ui-monospace,monospace;color:var(--fg)}
+.kpis span{font-size:.78rem;color:var(--muted)}
+.nrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center}
+.nctl{display:flex;flex-direction:column;gap:8px;font-size:.86rem;color:var(--muted)}
+.nctl label{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}.nctl input[type=range]{grid-column:1/-1;width:100%}
+@media(max-width:640px){.nrow{grid-template-columns:1fr}}
+.attn{display:flex;flex-wrap:wrap;gap:8px}
+.aw{position:relative;font:inherit;font-size:.95rem;padding:8px 12px 18px;border-radius:10px;border:1px solid var(--line-2);color:var(--fg);cursor:pointer;background:color-mix(in srgb,var(--accent) calc(var(--a)*100%),var(--panel-2));transition:background .3s}
+.aw i{position:absolute;left:0;right:0;bottom:2px;font-style:normal;font-size:.68rem;text-align:center;color:var(--fg)}
+.aw.sel{outline:2px solid var(--accent);outline-offset:2px}.aw:disabled{opacity:.35;cursor:not-allowed}
+.bs{display:flex;flex-direction:column;align-items:stretch;gap:4px;max-width:520px;margin:0 auto}
+.bsi{font:inherit;text-align:left;padding:10px 14px;border-radius:10px;border:1px solid var(--line-2);border-left:5px solid var(--c);background:var(--panel-2);color:var(--fg);cursor:pointer;transition:transform .2s}
+.bsi:hover,.bsi.on{transform:translateX(6px);border-color:var(--c)}.bsa{text-align:center;color:var(--muted);font-size:.8rem}
+.lorabar{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.lorabar>div{display:grid;grid-template-columns:200px 1fr 70px;gap:10px;align-items:center;font-size:.86rem;color:var(--muted)}
+.lorabar i{display:block;height:14px;border-radius:7px;transition:width .4s}.lorabar b{font-family:"Geist Mono",monospace;color:var(--fg);text-align:right}
+@media(max-width:640px){.lorabar>div{grid-template-columns:1fr 60px}.lorabar span{grid-column:1/-1}}
+/* unit 3 and 5 explainers */
+.trif{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tri{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--panel-2);cursor:pointer;font-size:.9rem}
+.tri span{font-size:.78rem;color:var(--muted)}.tri input{accent-color:var(--accent);width:18px;height:18px}
+.trires{margin-top:12px;padding:12px 14px;border-radius:var(--r-sm);font-size:.92rem;border:1px solid var(--line-2);transition:background .3s}
+.trires.bad{background:color-mix(in srgb,var(--crit) 14%,transparent);border-color:var(--crit)}
+.trires.mid{background:color-mix(in srgb,var(--warn) 14%,transparent);border-color:var(--warn)}
+.trires.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);border-color:var(--ok)}
+.lytog{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.84rem;color:var(--muted);margin-bottom:10px}.lytog input{accent-color:var(--accent)}
+.lygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.lyc{padding:9px 11px;border-radius:9px;border:1px solid var(--line-2);font-size:.82rem;display:flex;flex-direction:column;gap:2px;transition:background .3s}
+.lyc span{font-family:"Geist Mono",monospace;font-weight:700}
+.lyc.ok{background:color-mix(in srgb,var(--ok) 12%,transparent)}.lyc.ok span{color:var(--ok)}
+.lyc.bad{background:color-mix(in srgb,var(--crit) 16%,transparent);border-color:var(--crit)}.lyc.bad span{color:var(--crit)}
+.tierq{display:grid;gap:8px}.tierq label{display:grid;grid-template-columns:1fr minmax(180px,260px);gap:10px;align-items:center;font-size:.9rem}
+@media(max-width:640px){.tierq label{grid-template-columns:1fr}}
+/* unit 4 explainers */
+.cvt{display:flex;flex-wrap:wrap;gap:8px}
+.cvy{font:inherit;padding:10px 16px;border-radius:99px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--muted);cursor:pointer;transition:all .25s}
+.cvy.on{background:var(--accent-soft);color:var(--fg);border-color:var(--accent)}
+.fwt{display:flex;flex-direction:column;gap:6px}
+.fwr{font:inherit;display:grid;grid-template-columns:44px 60px 1fr 90px;gap:10px;align-items:center;text-align:left;padding:9px 12px;border-radius:9px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--fg);cursor:pointer;font-size:.86rem;transition:all .25s}
+.fwr b.allow{color:var(--ok)}.fwr b.deny{color:var(--crit)}
+.fwr.sel{outline:2px solid var(--accent)}.fwr.shadow{background:color-mix(in srgb,var(--crit) 16%,transparent);border-color:var(--crit)}.fwr.redun{background:color-mix(in srgb,var(--warn) 16%,transparent);border-color:var(--warn)}
+@media(max-width:640px){.fwr{grid-template-columns:36px 50px 1fr}.fwr span:last-child{grid-column:3}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="brand" id="home" aria-label="Academy home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M8.5 12.5l2.4 2.3 4.6-5"/></svg>
+    AI Security Academy
+  </button>
+  <div class="crumbs" id="crumbs"></div>
+  <span class="pill hide-sm" title="Day streak"><svg viewBox="0 0 24 24" fill="none" stroke="var(--u5)" stroke-width="2" stroke-linejoin="round"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 01-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z"/></svg><b id="streak">0</b> day</span>
+  <span class="pill" title="Experience points"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><b id="xp">0</b> XP</span>
+  <button class="iconbtn themebtn" id="themebtn" aria-label="Switch theme">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+  </button>
+</header>
+
+<main id="view"></main>
+
+<footer><div class="wrap">
+  <span>AI Security Academy · progress is saved in this browser</span>
+  <span><a href="index.html">Field Manual</a> · <a href="attack-range.html">Attack Range</a> · <a href="ai-tprm.html">AI TPRM</a> · <button class="btn" id="reset" style="min-height:32px;padding:0 10px;font-size:.78rem">Reset progress</button></span>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="academy/unit-1.js"></script>
+<script src="academy/unit-2.js"></script>
+<script src="academy/unit-3.js"></script>
+<script src="academy/unit-4.js"></script>
+<script src="academy/unit-5.js"></script>
+<script>
+{
+const UNITS=[
+ {id:1,c:"--u1",name:"Foundations: AI and generative AI",short:"Foundations",hours:"about 3 weeks",
+  blurb:"What AI really is, how a model learns, and how large language models work, explained through the security tools you already use.",
+  skills:["AI, ML, DL and GenAI vocabulary","Python for log data","Calling an LLM API","First prompt injection"]},
+ {id:2,c:"--u2",name:"Machine learning, deep learning and fine-tuning",short:"ML and DL",hours:"about 8 weeks",
+  blurb:"The deep core. Train detectors on real security datasets, build neural networks and a small GPT from scratch, then fine-tune an open model.",
+  skills:["Classifiers and anomaly detection","PyTorch","Transformers from scratch","LoRA and QLoRA fine-tuning","RAG and agents"]},
+ {id:3,c:"--u3",name:"Securing AI systems",short:"Securing AI",hours:"about 5 weeks",
+  blurb:"Break and defend models, LLM apps, RAG pipelines and agents, using the 85+ labs of the Attack Range regrouped into one story.",
+  skills:["Adversarial ML","Prompt injection and jailbreaks","Agent and MCP security","Guardrails and red teaming"]},
+ {id:4,c:"--u4",name:"AI for cyber defense and offense",short:"AI for cyber",hours:"about 5 weeks",
+  blurb:"How AI is wired into SOCs, detection engineering and pentesting today. Build a triage agent, a firewall-rule reviewer and study autonomous pentest agents.",
+  skills:["Agentic SOC architecture","NL to KQL","AI-assisted Sigma and firewall review","Pentest agent internals"]},
+ {id:5,c:"--u5",name:"Governance, third-party risk and career",short:"Governance",hours:"about 2 to 3 weeks",
+  blurb:"NIST AI RMF, ISO 42001 and the EU AI Act, AI vendor risk, then a final capstone and a portfolio ready for interviews.",
+  skills:["AI risk frameworks","AI vendor due diligence","Portfolio and interview prep"]}
+];
+const L=(id,u,t,s,learn,watch,practice,branch)=>({id,u,t,s,learn,watch,practice,branch});
+const LEVELS=[
+ L(0,1,"Base camp","Set up Python, Jupyter and Colab; a cyber-to-AI glossary",["How this academy works","A cyber-to-AI glossary","Set up Python, Jupyter and Google Colab","Python, NumPy and pandas for log data"],[],"Load a week of auth logs into pandas and answer five questions"),
+ L(1,1,"What AI actually is","How any model learns, and where AI already runs in your stack",["AI, ML, deep learning and GenAI: the family tree","How a model learns: data, loss and optimisation","Three ways to learn: supervised, unsupervised, reinforcement","The math you actually need, visually","Where AI already runs in your security stack"],[{t:"But what is a neural network?",by:"3Blue1Brown",id:"aircAruvnKk"}],"Spot the AI: map EDR console features to the ML behind them"),
+ L(2,1,"Generative AI and LLMs, hands-on","Tokens, embeddings, prompting, APIs, and your first injection",["Tokens and next-token prediction","Embeddings: meaning as coordinates","Context windows, temperature and sampling","Prompting and system prompts","RAG, tools, agents and MCP in one picture","Why LLMs hallucinate"],[{t:"Intro to Large Language Models",by:"Andrej Karpathy",id:"zjkBMFhNj_g"}],"Call an LLM API from Python, then the Attack Range direct prompt-injection lab"),
+ L(3,2,"Classical ML for security data","Classifiers, anomaly detection and the base-rate fallacy",["Features from logs, URLs and PE files","Linear and logistic regression","Trees, random forests and gradient boosting","Clustering and anomaly detection","Evaluation: precision, recall, ROC and the base-rate fallacy","Data leakage and why detectors fail in production"],[],"Phishing-URL classifier, EMBER malware classifier, network-flow anomaly detector"),
+ L(4,2,"Deep learning from scratch","Backprop, PyTorch, CNNs and sequence models",["Neurons, activations and loss","Backpropagation by hand","Build a tiny autograd engine","Training dynamics and regularisation","CNNs and sequence models for security"],[],"Build micrograd, then an LSTM DGA-domain detector in Colab"),
+ L(5,2,"Transformers and how LLMs work inside","Attention, tokenizers, pretraining and vector search",["Attention, step by step","The transformer block","Tokenizers (BPE)","Pretraining, scaling and decoding","Instruction tuning and RLHF","Embeddings and vector search"],[],"Build a small GPT; semantic search over MITRE ATT&CK"),
+ L(6,2,"Fine-tuning and adapting models","LoRA, QLoRA, quantization and fine-tuning risks",["Transfer learning","Full fine-tuning vs LoRA and QLoRA","Building instruction datasets","DPO and RLHF","Quantization and distillation","Prompting vs RAG vs fine-tuning"],[],"QLoRA fine-tune a small model to extract IOCs and ATT&CK IDs from threat reports"),
+ L(7,2,"Building LLM applications","RAG, tool calling, agents, MCP and evaluation",["RAG end to end","Tool calling and agents","MCP servers","Agent frameworks","Evaluation and observability"],[],"Build a RAG assistant over runbooks and an agent with three tools; run secure-rag-lab"),
+ L(8,3,"Threat modeling AI and adversarial ML","OWASP, ATLAS, and attacking the classifier you built",["AI attack surfaces","OWASP LLM and Agentic Top 10","MITRE ATLAS","Security by design","Evasion, poisoning, extraction and inference attacks"],[],"Evade your own Level 3 malware classifier; Attack Range threat-model lab"),
+ L(9,3,"Attacking and defending LLM apps and RAG","Injection, jailbreaks, output handling, RAG poisoning",["Direct and indirect prompt injection","Jailbreaks","Insecure output handling","Multimodal injection","RAG poisoning and vector IDOR"],[],"Attack Range modules 2, 4, 15 and 20, then a chained boss lab"),
+ L(10,3,"Agents, MCP and autonomy","Tool poisoning, delegated auth, sandboxes",["Tool poisoning and rug-pulls","Excessive agency","OAuth for agents","Approval bypass and sandbox escape","Multi-agent trust"],[],"Attack Range modules 3, 6 and 19"),
+ L(11,3,"Guardrails, red teaming and production","Guardrails, Promptfoo, supply chain, detection, IR",["Guardrail engineering","Automated red teaming","Evaluation statistics","Model supply chain","Deployment hardening and detection","AI incident response"],[],"Capstone: red-team and harden secure-rag-lab"),
+ L(12,4,"The AI-powered SOC","Agentic SOC architecture and vendor teardowns",["Why the fields are converging","Vendor teardowns: Charlotte AI, Purple AI, Security Copilot, Gemini in SecOps","The agentic SOC reference architecture","Natural language to KQL and SPL","Human-in-the-loop response","Measuring a SOC agent"],[],"Build an alert-triage agent; build and evaluate an NL-to-KQL translator"),
+ L(13,4,"AI-assisted detection engineering and threat intel","Sigma, YARA, firewall rules and CTI with AI",["UEBA and ML detections","LLM-assisted Sigma and YARA with tests","Firewall rule-set analysis with AI","Phishing triage","CTI to ATT&CK and STIX","LLMs in malware analysis"],[],"Sigma generator with validation; firewall policy reviewer agent"),
+ L(14,4,"Offensive AI and autonomous pentesting","Pentest agent architectures and benchmarks",["Planner, executor and memory","PentestGPT, PentestAgent, CAI","AI vulnerability discovery","Benchmarks: Cybench, CyberSecEval, PentestEval","How attackers use AI"],[],"Diagram the PentestGPT codebase; run a pentest agent against a local vulnerable VM","offense"),
+ L(15,4,"Securing the AI defenders","Prompt injection through logs, trust boundaries",["Attacker data inside SOC copilots","Trust boundaries for agentic response","Evaluating defensive agents"],[],"Inject your own triage agent through a crafted log line, then fix it"),
+ L(16,5,"AI governance and third-party risk","NIST AI RMF, ISO 42001, EU AI Act, vendor risk",["NIST AI RMF","ISO 42001","EU AI Act","AI security policy","AI vendor due diligence and AI-BOM"],[],"Assess a fictional AI vendor end to end; red-pen an AI policy"),
+ L(17,5,"Final capstone and career launch","Portfolio, final exam, interview prep",["Portfolio projects","Certifications landscape","Interview question bank","Your first 90 days"],[],"Final exam and a published GitHub portfolio")
+];
+const SHORT=["Base camp", "What is AI", "GenAI and LLMs", "Classical ML", "Deep learning", "Transformers", "Fine-tuning", "LLM apps", "Adversarial ML", "LLM and RAG attacks", "Agents and MCP", "Guardrails and prod", "AI-powered SOC", "AI detection eng.", "Offensive AI", "Securing defenders", "Governance and TPRM", "Capstone"];
+const KEY="aisec_academy_v1";
+let st={done:{},xp:0,days:[],sec:{}};
+try{const r=localStorage.getItem(KEY);if(r)st=Object.assign(st,JSON.parse(r));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const col=u=>`var(${UNITS[u-1].c})`;
+const current=()=>{for(const l of LEVELS)if(!st.done[l.id])return l.id;return 18;};
+const stateOf=id=>st.done[id]?(st.done[id]===100?"crown":"done"):id===current()?"current":id<current()?"done":"locked";
+function streak(){let n=0;const d=new Date();for(;;){const k=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();if(st.days.includes(k)){n++;d.setDate(d.getDate()-1);}else break;}return n;}
+function hud(){$("#xp").textContent=st.xp;$("#streak").textContent=streak();}
+window.ACADEMY=window.ACADEMY||{content:{},explainers:{}};window.ACADEMY.toast=m=>toast(m);
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600);}
+function award(n,msg){st.xp+=n;if(!st.days.includes(today()))st.days.push(today());save();hud();if(msg)toast(msg);}
+
+const ICON={
+ lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+ crown:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/></svg>',
+ play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',
+ arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5z"/><path d="M4 19a2 2 0 012-2h13"/></svg>',
+ tv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9l5 2.5-5 2.5z" fill="currentColor"/></svg>',
+ flask:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/></svg>',
+ flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>'
+};
+/* unit card art: one motif per unit, drawn in its line colour */
+const ART={
+ 1:c=>`<g fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round">${[0,1,2,3,4].map(i=>`<circle cx="${60+i*55}" cy="${66+Math.sin(i)*22}" r="${10+i*3}" opacity="${.35+i*.13}"/>`).join("")}<path d="M60 66 Q140 20 280 70" opacity=".5" stroke-dasharray="4 7"/></g>`,
+ 2:c=>{let s="";const ls=[3,5,5,2];ls.forEach((n,i)=>{for(let j=0;j<n;j++){const x=70+i*70,y=66+(j-(n-1)/2)*22;if(i<3)for(let k=0;k<ls[i+1];k++)s+=`<line x1="${x}" y1="${y}" x2="${x+70}" y2="${66+(k-(ls[i+1]-1)/2)*22}" stroke="${c}" stroke-width="1" opacity=".3"/>`;s+=`<circle cx="${x}" cy="${y}" r="6" fill="${c}"/>`;}});return s;},
+ 3:c=>`<g fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"><path d="M180 18l52 18v34c0 26-22 44-52 50-30-6-52-24-52-50V36z" fill="${c}" fill-opacity=".14"/><path d="M160 66l14 14 28-30"/></g><g stroke="${c}" stroke-width="2" opacity=".5">${[0,1,2,3,4,5].map(i=>`<line x1="${30+i*12}" y1="${40+i*10}" x2="${110}" y2="${66}"/>`).join("")}</g>`,
+ 4:c=>`<g fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round"><rect x="40" y="38" width="62" height="56" rx="8"/><rect x="146" y="22" width="62" height="40" rx="8"/><rect x="146" y="74" width="62" height="40" rx="8"/><rect x="252" y="48" width="56" height="36" rx="8" fill="${c}" fill-opacity=".18"/><path d="M102 66h44M208 42h22v24h22M208 94h22V66"/></g>`,
+ 5:c=>`<g fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"><rect x="120" y="20" width="96" height="100" rx="6" fill="${c}" fill-opacity=".1"/>${[40,58,76].map(y=>`<path d="M136 ${y}l6 6 10-12M162 ${y+1}h38"/>`).join("")}<path d="M136 98h64"/></g><circle cx="260" cy="96" r="18" fill="${c}" opacity=".85"/>`
+};
+function ring(p,c){const r=17,C=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 42 42" style="--c:${c}"><circle class="bgc" cx="21" cy="21" r="${r}"/><circle class="fgc" cx="21" cy="21" r="${r}" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 21 21)"/><text x="21" y="21">${Math.round(p*100)}%</text></svg>`;}
+
+/* ---------- metro map ---------- */
+function metro(){
+ const W=1240,H=340,x0=58,dx=(W-120)/17,uy={1:210,2:130,3:210,4:130,5:210};
+ const pos=LEVELS.map(l=>({x:x0+l.id*dx,y:l.branch?uy[l.u]+92:uy[l.u]}));
+ pos[15].x=pos[14].x+dx*.5; /* rejoin after the branch */
+ pos[14].x=pos[13].x+dx*.75;
+ let segs="",flows="",sts="";
+ const link=(a,b,u,cls)=>{const A=pos[a],B=pos[b];const mx=(A.y===B.y)?"":` L${B.x-Math.abs(B.y-A.y)*.0} ${B.y}`;const d=A.y===B.y?`M${A.x} ${A.y}L${B.x} ${B.y}`:`M${A.x} ${A.y}L${A.x+Math.max(0,(B.x-A.x)-Math.abs(B.y-A.y))/2} ${A.y}L${B.x-Math.max(0,(B.x-A.x)-Math.abs(B.y-A.y))/2} ${B.y}L${B.x} ${B.y}`;
+  const lock=stateOf(b)==="locked";segs+=`<path class="seg${lock?" locked":""}" d="${d}" stroke="${col(u)}"/>`;if(!lock)flows+=`<path class="flow" d="${d}"/>`;};
+ for(let i=0;i<17;i++){if(i===13){link(13,14,4);link(14,15,4);link(13,15,4);continue;}if(i===14)continue;link(i,i+1,LEVELS[i+1].u);}
+ LEVELS.forEach((l,i)=>{const p=pos[i],s=stateOf(l.id),c=col(l.u),up=!l.branch&&(i%2===1);
+  const words=SHORT[i].split(" ").reduce((a,w)=>{const last=a[a.length-1];if(last&&(last+" "+w).length<=12)a[a.length-1]=last+" "+w;else a.push(w);return a;},[]);
+  const y0=up?p.y-24-(words.length-1)*13:p.y+31;
+  sts+=`<g class="st ${s}" tabindex="0" role="link" data-lv="${l.id}" aria-label="Level ${l.id}: ${esc(l.t)}, ${s}">
+   ${s==="current"?`<circle class="pulse" cx="${p.x}" cy="${p.y}" r="13"/>`:""}
+   <circle class="o" cx="${p.x}" cy="${p.y}" r="13" stroke="${c}" ${s==="done"||s==="crown"?`style="fill:${c}"`:""}/>
+   <text class="n" x="${p.x}" y="${p.y}">${l.id}</text>
+   <text y="${y0}" text-anchor="middle">${words.map((ln,k)=>`<tspan x="${p.x}" dy="${k?13:0}">${esc(ln)}</tspan>`).join("")}</text></g>`;});
+ const ul=UNITS.map(u=>{const ls=LEVELS.filter(l=>l.u===u.id&&!l.branch);const a=pos[ls[0].id],b=pos[ls[ls.length-1].id];const y=u.id%2?H-6:22;return `<text class="ulabel" x="${(a.x+b.x)/2}" y="${y}" text-anchor="middle" fill="${col(u.id)}">${u.id}. ${esc(u.short)}</text>`;}).join("");
+ const br=`<text class="branch" x="${pos[14].x+22}" y="${pos[14].y+4}">offense branch</text>`;
+ return `<svg id="metro" viewBox="0 0 ${W} ${H}" role="img" aria-label="Learning path map: five units, eighteen levels">${segs}${flows}${ul}${br}${sts}</svg>`;
+}
+
+/* ---------- views ---------- */
+function crumbs(parts){$("#crumbs").innerHTML=parts.map((p,i)=>p.h?`<button data-go="${p.h}">${esc(p.t)}</button>`:esc(p.t)).join(" / ");}
+function home(){
+ crumbs([{t:"Path"}]);
+ const cur=LEVELS.find(l=>l.id===current());const doneN=LEVELS.filter(l=>st.done[l.id]).length;
+ $("#view").innerHTML=`
+ <section class="band"><div class="wrap hero">
+  <span class="proto">All 18 levels are live · built as a free, open learning path</span>
+  <h1>From SOC analyst to AI security engineer.</h1>
+  <p class="lede">Eighteen levels in five units. Learn how AI works from first principles, train and break your own models, then see how AI is reshaping the SOC, detection engineering and pentesting. Clear a level's checkpoint to unlock the next.</p>
+  <div class="herorow">
+   ${cur?`<button class="cta" data-go="#/level/${cur.id}">${doneN?"Continue":"Start"} Level ${cur.id} ${ICON.arrow}</button>
+   <div class="ctameta"><b>${esc(cur.t)}</b><span>Unit ${cur.u} · ${esc(cur.s)}</span></div>`:`<b>All levels cleared.</b>`}
+  </div>
+  <div class="mapcard">
+   <div class="maphead"><h2>Your path</h2><div class="legend">${UNITS.map(u=>`<span><i style="background:${col(u.id)}"></i>${esc(u.short)}</span>`).join("")}</div></div>
+   <div class="mapscroll">${metro()}</div>
+  </div>
+  <div class="stats">
+   <div class="stat"><b>${doneN}/18</b><span>levels cleared</span></div>
+   <div class="stat"><b>${st.xp}</b><span>XP earned</span></div>
+   <div class="stat"><b>${streak()}</b><span>day streak</span></div>
+   <div class="stat"><b>85+</b><span>hands-on labs</span></div>
+  </div>
+ </div></section>
+ <section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sechead"><h2>Units</h2><p>Each unit bundles related topics into one story. Open a unit to see its level trail.</p></div>
+  <div class="units">${UNITS.map(u=>{const ls=LEVELS.filter(l=>l.u===u.id),d=ls.filter(l=>st.done[l.id]).length,lock=ls[0].id>current();
+   return `<button class="ucard" style="--c:${col(u.id)}" data-go="#/unit/${u.id}">
+    <div class="art"><svg viewBox="0 0 340 132" preserveAspectRatio="xMidYMid slice">${ART[u.id](col(u.id))}</svg>${lock?`<span class="lockbadge">${ICON.lock}Locked</span>`:""}</div>
+    <div class="body"><span class="kicker">Unit ${u.id} · levels ${ls[0].id} to ${ls[ls.length-1].id}</span><h3>${esc(u.name)}</h3><p>${esc(u.blurb)}</p>
+    <div class="foot"><span>${ls.length} levels · ${esc(u.hours)}</span>${ring(d/ls.length,col(u.id))}</div></div></button>`;}).join("")}</div>
+ </div></section>`;
+}
+function unit(id){
+ const u=UNITS[id-1];if(!u)return home();const ls=LEVELS.filter(l=>l.u===id);
+ crumbs([{t:"Path",h:"#/"},{t:`Unit ${id}`}]);
+ $("#view").innerHTML=`
+ <section class="band unithero" style="--c:${col(id)}"><div class="wrap">
+  <span class="kicker">Unit ${id} · ${ls.length} levels · ${esc(u.hours)}</span><h1>${esc(u.name)}</h1><p>${esc(u.blurb)}</p>
+  <div class="skills">${u.skills.map(s=>`<span>${esc(s)}</span>`).join("")}</div>
+ </div></section>
+ <section class="band"><div class="wrap trailgrid">
+  <div class="trail" id="trail" style="--c:${col(id)}">
+   <svg class="path" id="trailsvg"></svg>
+   ${ls.map((l,i)=>{const s=stateOf(l.id);const off=[0,1,2,1][i%4]*14;
+    return `<button class="node ${s==="crown"?"done":s}" style="margin-left:${off}%;max-width:${100-off}%" data-go="#/level/${l.id}">
+     <span class="disc">${s==="locked"?ICON.lock:s==="done"||s==="crown"?ICON.check:`<span class="num">${l.id}</span>`}${s==="crown"?`<span class="crown">${ICON.crown}</span>`:""}</span>
+     <span class="lbl"><b>Level ${l.id}. ${esc(l.t)}${l.branch?' <span class="tip">offense branch</span>':""}</b><span>${esc(l.s)}</span>${s==="locked"?'<br><span class="tip">Test out to skip ahead</span>':s==="current"?'<br><span class="tip">Up next</span>':""}</span>
+    </button>`;}).join("")}
+  </div>
+  <aside class="aside">
+   <div class="box"><h3>How a level works</h3><ul><li><b>Learn</b>: short chapters with interactive explainers</li><li><b>Watch</b>: embedded videos at the right moment</li><li><b>Practice</b>: a guided lab, every command spelled out</li><li><b>Checkpoint</b>: a quiz and a practical task; 80% unlocks the next level</li></ul></div>
+   <div class="box"><h3>Already know this?</h3><p>Open any locked level and take its checkpoint. Pass it and the level, plus everything before it, counts as cleared.</p></div>
+  </aside>
+ </div></section>`;
+ requestAnimationFrame(drawTrail);
+}
+function drawTrail(){const t=$("#trail"),svg=$("#trailsvg");if(!t||!svg)return;const r=t.getBoundingClientRect();
+ const pts=[...t.querySelectorAll(".disc")].map(d=>{const b=d.getBoundingClientRect();return [b.left-r.left+b.width/2,b.top-r.top+b.height/2];});
+ let d="";pts.forEach((p,i)=>{if(!i){d=`M${p[0]} ${p[1]}`;return;}const q=pts[i-1],my=(q[1]+p[1])/2;d+=` C${q[0]} ${my} ${p[0]} ${my} ${p[0]} ${p[1]}`;});
+ svg.setAttribute("viewBox",`0 0 ${r.width} ${r.height}`);svg.innerHTML=`<path d="${d}" fill="none" stroke="var(--line-2)" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round"/>`;}
+const trailObs=new ResizeObserver(()=>drawTrail());trailObs.observe(document.body);
+
+const ROOMS=[{k:"learn",t:"Learn",i:"book"},{k:"watch",t:"Watch",i:"tv"},{k:"practice",t:"Practice",i:"flask"},{k:"check",t:"Checkpoint",i:"flag"}];
+const CT=id=>(window.ACADEMY&&window.ACADEMY.content[id])||null;
+const wave=u=>u===1?1:u===2?2:u===4?4:3;
+function level(id,room,sub){
+ const l=LEVELS.find(x=>x.id===id);if(!l)return home();room=room||"learn";const c=CT(id);
+ crumbs([{t:"Path",h:"#/"},{t:`Unit ${l.u}`,h:`#/unit/${l.u}`},{t:`Level ${l.id}`}]);
+ const locked=stateOf(id)==="locked";
+ const chN=c?c.learn.length:0,chRead=c?c.learn.filter((_,i)=>st.sec[id+"learn"+i]).length:0;
+ const meta=c?`${chN} chapters · about ${Math.round(c.learn.reduce((s,x)=>s+x.min,0)/5)*5} min reading · ${c.watch.length} videos · lab about ${c.practice.mins} min`:`Planned · content arrives in wave ${wave(l.u)}`;
+ $("#view").innerHTML=`
+ <section class="band unithero" style="--c:${col(l.u)};padding-block:28px"><div class="wrap">
+  <span class="kicker">Unit ${l.u} · Level ${l.id}${locked?" · locked: take the checkpoint to test out":""}</span><h1>${esc(l.t)}</h1><p>${esc(l.s)}</p><p class="lvmeta">${meta}</p>
+ </div></section>
+ <section class="band" style="padding-top:28px"><div class="wrap lvgrid">
+  <nav class="rooms" aria-label="Level sections">${ROOMS.map(r=>{const done=r.k==="learn"?(chN&&chRead===chN):st.sec[id+r.k];
+   return `<button class="room ${r.k===room?"on":""} ${done?"done":""}" data-go="#/level/${id}/${r.k}"><span class="ic">${done&&r.k!==room?ICON.check:ICON[r.i]}</span><span>${r.t}${r.k==="learn"&&chN?`<small>${chRead}/${chN}</small>`:""}</span></button>`;}).join("")}</nav>
+  <article class="content" id="content"></article>
+ </div></section>`;
+ const el=$("#content");
+ if(!c){el.innerHTML=planned(l,room);return;}
+ if(room==="learn"){const n=Math.min(Math.max(+sub||0,0),chN-1),ch=c.learn[n];
+  el.innerHTML=`<div class="chaps" role="tablist">${c.learn.map((x,i)=>`<button class="chap ${i===n?"on":""} ${st.sec[id+"learn"+i]?"done":""}" data-go="#/level/${id}/learn/${i}" title="${esc(x.t)}"><span>${st.sec[id+"learn"+i]&&i!==n?"✓":i+1}</span><em>${esc(x.t)}</em></button>`).join("")}</div>
+  <p class="chmeta">Chapter ${n+1} of ${chN} · about ${ch.min} min</p>${ch.html}
+  <div class="navrow">${n?`<button class="btn" data-go="#/level/${id}/learn/${n-1}">Previous</button>`:`<button class="btn" data-go="#/unit/${l.u}">Back to unit</button>`}
+  <button class="btn primary" data-read="${id}:${n}">${n<chN-1?`Mark read · Next chapter`:`Mark read · Next: Watch`}</button></div>`;}
+ if(room==="watch"){const W=c.watch.map(v=>Object.assign({kind:"concept",lang:"English"},v));const nC=W.filter(v=>v.kind!=="project").length,nP=W.length-nC,nI=W.filter(v=>v.india).length;
+  el.innerHTML=`<h2>Watch</h2><p class="sub">Videos load only when you press play (privacy-enhanced YouTube). Each one is labelled: a <b>concept explainer</b> teaches the idea, a <b>hands-on project</b> walks through building something. Read the note under each one first: it tells you what to look for.</p>
+  <div class="vfilter" role="group" aria-label="Filter videos"><button class="chip on" data-vf="all">All ${W.length}</button><button class="chip" data-vf="concept">Concept explainers ${nC}</button><button class="chip" data-vf="project">Hands-on projects ${nP}</button>${nI?`<button class="chip" data-vf="india">Indian creators ${nI}</button>`:""}</div>
+  ${W.map((v,i)=>`<div class="vcard" data-kind="${v.kind}" data-india="${v.india?1:0}"><div class="vhead"><span class="vn">${i+1}</span><div><h3>${esc(v.t)}</h3><span class="muted">${esc(v.by)} · ${v.mins} min</span><div class="vtags"><span class="vtag ${v.kind==="project"?"proj":"conc"}">${v.kind==="project"?"Hands-on project":"Concept explainer"}</span>${v.lang!=="English"?`<span class="vtag lang">${esc(v.lang)}</span>`:""}${v.india?`<span class="vtag ind">Indian creator</span>`:""}</div></div></div>
+  <div class="video"><button data-yt="${esc(v.id)}" style="background-image:linear-gradient(rgba(8,9,14,.55),rgba(8,9,14,.75)),url(https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg)"><span>${ICON.play} Play</span></button></div>
+  <p class="vnote"><b>Watch for:</b> ${esc(v.note)} <a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">Open on YouTube</a></p></div>`).join("")}`+nav(id,"watch");}
+ if(room==="practice"){const p=c.practice;el.innerHTML=`<h2>Practice: ${esc(p.t)}</h2><p class="sub">Guided lab · about ${p.mins} minutes</p><p>${p.intro}</p>${p.nb?`<div class="nbbar"><a class="btn" href="academy/notebooks/${p.nb}.ipynb" download>Download the notebook</a><span class="muted">Every step below as a ready-made notebook. In Colab: File → Upload notebook. Locally: open it in VS Code or Jupyter.</span></div>`:""}
+  ${p.steps.map((s,i)=>`<div class="step"><span class="k">${i+1}</span><div><b class="stt">${esc(s.t)}</b>${s.html}</div></div>`).join("")}
+  <div class="navrow"><button class="btn" data-go="#/level/${id}/watch">Back</button><button class="btn primary" data-labdone="${id}">I finished the lab · Next: Checkpoint</button></div>`;}
+ if(room==="check")el.innerHTML=checkpoint(l,c);
+ if(window.ACADEMY)el.querySelectorAll("[data-x]").forEach(x=>{const f=window.ACADEMY.explainers[x.dataset.x];if(f)try{f(x);}catch(err){console.error(err);}});
+ el.querySelectorAll("table.stack").forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||""));});
+ if(room==="watch")markSeen(id,"watch");
+}
+function markSeen(id,room){if(!st.sec[id+room]){st.sec[id+room]=1;award(10);}}
+function nav(id,room){const i=ROOMS.findIndex(r=>r.k===room);const nx=ROOMS[i+1];return `<div class="navrow"><button class="btn" data-go="#/unit/${LEVELS[id].u}">Back to unit</button>${nx?`<button class="btn primary" data-go="#/level/${id}/${nx.k}">Next: ${nx.t}</button>`:""}</div>`;}
+function planned(l,room){
+ if(room==="learn")return `<h2>Learn</h2><p class="sub">Planned chapters<span class="soon">Content arrives in wave ${wave(l.u)}</span></p><div class="outline">${l.learn.map((t,i)=>`<div><i>${String(i+1).padStart(2,"0")}</i><span>${esc(t)}</span></div>`).join("")}</div>`+nav(l.id,"learn");
+ if(room==="check")return `<h2>Checkpoint</h2><p class="sub">The quiz for this level is written during its build wave.</p><div class="callout"><b>Practical task</b>${esc(l.practice)}</div><p>Until then, you can mark the level cleared to keep moving along the path.</p><button class="btn primary" id="fakepass">Mark level cleared</button>`;
+ return `<h2>${room==="watch"?"Watch":"Practice"}</h2><p class="sub">${room==="practice"?esc(l.practice):"Videos are chosen during this level's build wave."}<span class="soon">Wave ${wave(l.u)}</span></p>`+nav(l.id,room);}
+function checkpoint(l,c){const qs=c.quiz,t=c.task;
+ return `<h2>Checkpoint</h2><p class="sub">${qs.length} questions${t&&t.flag?" and a flag to capture":""}. Score 80% to clear Level ${l.id}${l.id<17?` and unlock Level ${l.id+1}`:""}. Every answer is explained after you submit.</p>
+ ${t?`<div class="callout task"><b>Practical task${t.flag?" (required)":""}</b>${t.html}${t.flag?`<div class="flagrow"><input class="field mono" id="flagin" placeholder="FLAG{...}" aria-label="Flag" autocomplete="off"><span id="flagst" class="muted"></span></div>`:""}</div>`:""}
+ ${qs.map((q,i)=>`<div class="q" data-q="${i}"><h4>${i+1}. ${q.q}</h4>${q.o.map((o,j)=>`<button class="opt" data-o="${j}">${esc(o)}</button>`).join("")}<p class="why" hidden>${esc(q.why)}</p></div>`).join("")}
+ <button class="btn primary" id="grade">Check answers</button><div id="res"></div>`;}
+function clear(id,score){const was=st.done[id];st.done[id]=Math.max(was||0,score);for(const l of LEVELS)if(l.id<id&&!st.done[l.id])st.done[l.id]=80;save();award(was?0:50,`Level ${id} cleared · +50 XP`);}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g){location.hash=g.dataset.go;return;}
+ const st_=e.target.closest(".st");if(st_){location.hash="#/level/"+st_.dataset.lv;return;}
+ const yt=e.target.closest("[data-yt]");if(yt){const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(yt.dataset.yt)+"?autoplay=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.title="Video";yt.replaceWith(f);return;}
+ const cp=e.target.closest("[data-copy]");if(cp){navigator.clipboard?.writeText(cp.parentElement.querySelector("pre").textContent);cp.textContent="Copied";setTimeout(()=>cp.textContent="Copy",1400);return;}
+ const o=e.target.closest(".opt");if(o&&!o.closest(".q").dataset.graded){o.parentElement.querySelectorAll(".opt").forEach(b=>b.classList.remove("pick"));o.classList.add("pick");return;}
+ if(e.target.dataset&&e.target.dataset.vf){const f=e.target.dataset.vf;document.querySelectorAll(".vfilter .chip").forEach(b=>b.classList.toggle("on",b===e.target));document.querySelectorAll(".vcard").forEach(cd=>{cd.style.display=(f==="all"||(f==="india"?cd.dataset.india==="1":(f==="project"?cd.dataset.kind==="project":cd.dataset.kind!=="project")))?"":"none";});return;}
+ if(e.target.dataset&&e.target.dataset.read){const [id,n]=e.target.dataset.read.split(":").map(Number);if(!st.sec[id+"learn"+n]){st.sec[id+"learn"+n]=1;award(10);}const c=CT(id);location.hash=n<c.learn.length-1?`#/level/${id}/learn/${n+1}`:`#/level/${id}/watch`;return;}
+ if(e.target.dataset&&e.target.dataset.labdone){const id=+e.target.dataset.labdone;if(!st.sec[id+"practice"]){st.sec[id+"practice"]=1;award(25,"Lab complete · +25 XP");}location.hash=`#/level/${id}/check`;return;}
+ if(e.target.id==="grade"){const id=+location.hash.match(/level\/(\d+)/)[1],c=CT(id),qs=c.quiz;let ok=0;
+  const unanswered=[...document.querySelectorAll(".q")].filter(q=>!q.querySelector(".pick")).length;
+  if(unanswered){toast(`${unanswered} question${unanswered>1?"s":""} still unanswered`);return;}
+  let flagOk=true;if(c.task&&c.task.flag){const v=($("#flagin").value||"").trim();flagOk=v===atob(c.task.flag);$("#flagst").textContent=flagOk?"Flag accepted":"Flag not right yet";$("#flagst").style.color=flagOk?"var(--ok)":"var(--crit)";}
+  document.querySelectorAll(".q").forEach((q,i)=>{q.dataset.graded=1;const pick=q.querySelector(".pick");q.querySelectorAll(".opt").forEach((b,j)=>{if(j===qs[i].a)b.classList.add("right");else if(b===pick)b.classList.add("wrong");});if(pick&&+pick.dataset.o===qs[i].a)ok++;q.querySelector(".why").hidden=false;});
+  const pct=Math.round(ok/qs.length*100),pass=pct>=80&&flagOk;e.target.hidden=true;
+  $("#res").innerHTML=`<div class="result ${pass?"pass":"fail"}"><b>${pct}%${c.task&&c.task.flag?` · flag ${flagOk?"captured":"missing"}`:""} · ${pass?"Level cleared":"Not yet"}</b>${pass?(pct===100?"Perfect score: you earned the crown.":"Next level unlocked."):(pct>=80?"Quiz passed. Capture the flag to clear the level.":"Read the explanations above, then retry.")}</div><div class="navrow">${pass?(id<17?`<button class="btn primary" data-go="#/level/${id+1}">Go to Level ${id+1}</button>`:`<button class="btn primary" data-go="#/">Back to the path</button>`):`<button class="btn" data-go="#/level/${id}/learn">Review the lesson</button><button class="btn primary" id="retry">Retry</button>`}</div>`;
+  if(pass){st.sec[id+"check"]=1;clear(id,pct);}return;}
+ if(e.target.id==="retry"){route();return;}
+ if(e.target.id==="fakepass"){const id=+location.hash.match(/level\/(\d+)/)[1];clear(id,80);st.sec[id+"check"]=1;save();location.hash="#/unit/"+LEVELS[id].u;return;}
+ if(e.target.id==="reset"){st={done:{},xp:0,days:[],sec:{}};save();hud();toast("Progress reset");location.hash="#/";route();return;}
+});
+document.addEventListener("keydown",e=>{const s=e.target.closest&&e.target.closest(".st");if(s&&(e.key==="Enter"||e.key===" ")){e.preventDefault();location.hash="#/level/"+s.dataset.lv;}});
+$("#home").onclick=()=>{location.hash="#/";};
+function route(){const h=location.hash.replace(/^#\/?/,"").split("/");
+ if(h[0]==="unit")unit(+h[1]);else if(h[0]==="level")level(+h[1],h[2],h[3]);else home();
+ window.scrollTo({top:0});hud();}
+addEventListener("hashchange",route);
+
+(function(){let t=null;try{t=localStorage.getItem("aisec_theme");}catch(e){}if(t)document.documentElement.setAttribute("data-theme",t);
+ $("#themebtn").onclick=()=>{const r=document.documentElement,cur=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=cur==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("aisec_theme",n);}catch(e){}};})();
+route();
+}
+</script>
+</body>
+</html>

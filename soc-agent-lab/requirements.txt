@@ -1,0 +1,5 @@
+pydantic>=2
+pyyaml>=6
+pytest>=8
+# Optional: Ollama for a real analyst model (LLM_PROVIDER=ollama OLLAMA_MODEL=llama3.2)
+# Optional: pySigma + pySigma-backend-kusto / -splunk to convert validated rules to KQL / SPL

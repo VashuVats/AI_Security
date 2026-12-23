@@ -1,0 +1,8 @@
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2
+pytest>=8
+# optional
+# httpx            # FastAPI TestClient
+# llm-guard        # swap in model-based scanners (see README)
+# openfga-sdk      # ReBAC instead of SQLite ACL tables

@@ -1,0 +1,9 @@
+{"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell -nop -w hidden -enc SQBFAFgA", "ParentImage": "C:\\Program Files\\Microsoft Office\\WINWORD.EXE", "malicious": true}
+{"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell -NoProfile -EncodedCommand JABjAGwA", "ParentImage": "C:\\Program Files\\Microsoft Office\\EXCEL.EXE", "malicious": true}
+{"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell -e JABzAD0A", "ParentImage": "C:\\Windows\\explorer.exe", "malicious": true}
+{"Image": "C:\\Program Files\\PowerShell\\7\\pwsh.exe", "CommandLine": "pwsh -ec SQBFAFgA", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "malicious": true}
+{"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell -File C:\\ci\\build.ps1 -Configuration Release", "ParentImage": "C:\\jenkins\\jenkins-agent.exe", "malicious": false}
+{"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell -ExecutionPolicy Bypass -File C:\\Program Files\\Intune\\detect.ps1", "ParentImage": "C:\\Program Files\\Microsoft Intune Management Extension\\AgentExecutor.exe", "malicious": false}
+{"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell Get-Process | Sort-Object CPU", "ParentImage": "C:\\Windows\\explorer.exe", "malicious": false}
+{"Image": "C:\\Windows\\System32\\cmd.exe", "CommandLine": "cmd /c echo -enc test > notes.txt", "ParentImage": "C:\\Windows\\explorer.exe", "malicious": false}
+{"Image": "C:\\Program Files\\Git\\bin\\git.exe", "CommandLine": "git commit -m 'encode -e flag docs'", "ParentImage": "C:\\Windows\\explorer.exe", "malicious": false}

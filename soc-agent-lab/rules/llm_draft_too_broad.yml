@@ -1,0 +1,9 @@
+title: Suspicious PowerShell (LLM draft v1)
+status: experimental
+description: First draft from an LLM. Looks reasonable; alerts on every build script.
+logsource: {category: process_creation, product: windows}
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+  condition: selection
+level: medium
