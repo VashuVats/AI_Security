@@ -1,0 +1,2 @@
+pytest>=8
+# Standard library only otherwise. Optional for the exercises: presidio-analyzer, detect-secrets, datasketch, cleanlab

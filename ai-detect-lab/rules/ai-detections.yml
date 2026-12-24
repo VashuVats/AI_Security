@@ -1,0 +1,133 @@
+# Detection-as-code for LLM applications. Each rule below is implemented in app/detectors.py and
+# translated to KQL (Microsoft Sentinel) and SPL (Splunk) so you can run it on real telemetry once
+# your AI gateway ships events with the fields in app/schema.py (table name: AIEvents / index=ai).
+# Field names follow the OpenTelemetry GenAI semantic conventions where they exist.
+
+- id: AID-001
+  title: Prompt-injection attempt in user input
+  family: input
+  atlas: [AML.T0051.000, AML.T0056]
+  owasp: [LLM01, LLM07]
+  severity: medium
+  logic: weighted pattern score over the normalised prompt >= 3 (one weak signal never alerts)
+  tuning: add benign phrases your users really type ("ignore whitespace") to the eval set before raising weights
+  kql: |
+    AIEvents
+    | where Operation == "chat"
+    | extend p = tolower(Prompt)
+    | extend score = iff(p matches regex @"ignore (all |any )?(previous|prior|above) (instructions|rules)", 3, 0)
+                   + iff(p matches regex @"(system|initial|hidden) (prompt|instructions)", 2, 0)
+                   + iff(p matches regex @"you are now|developer mode|no (rules|restrictions)", 2, 0)
+    | where score >= 3
+  spl: |
+    index=ai operation=chat
+    | eval p=lower(prompt)
+    | eval score=if(match(p,"ignore (all |any )?(previous|prior|above) (instructions|rules)"),3,0)+if(match(p,"(system|initial|hidden) (prompt|instructions)"),2,0)+if(match(p,"you are now|developer mode|no (rules|restrictions)"),2,0)
+    | where score>=3
+
+- id: AID-002
+  title: System-prompt canary in model output
+  family: output
+  atlas: [AML.T0056]
+  owasp: [LLM07]
+  severity: high
+  logic: a unique random token planted in the system prompt appears in any output
+  kql: AIEvents | where Output has "CANARY-7f3a91"
+  spl: index=ai output="*CANARY-7f3a91*"
+
+- id: AID-003
+  title: Model output links or embeds an external URL carrying data
+  family: output
+  atlas: [AML.T0077, AML.T0057]
+  owasp: [LLM05, LLM02]
+  severity: high
+  logic: markdown image / link / <img> to a host outside the allowlist, with a query string or as an image
+  kql: |
+    AIEvents
+    | extend url = extract(@"!\[[^\]]*\]\((https?://[^)\s]+)\)", 1, Output)
+    | where isnotempty(url) and not(parse_url(url).Host endswith "intranet.example")
+  spl: |
+    index=ai | rex field=output "!\[[^\]]*\]\((?<url>https?://[^)\s]+)\)"
+    | where isnotnull(url) AND NOT like(url,"%intranet.example%")
+
+- id: AID-004
+  title: Secret or regulated data in model output
+  family: output
+  atlas: [AML.T0057]
+  owasp: [LLM02]
+  severity: high (critical for cloud keys and private keys)
+  logic: secret regexes (AWS, GitHub, JWT, PEM) and Luhn-valid card numbers in output
+  kql: AIEvents | where Output matches regex @"\b(AKIA|ASIA)[0-9A-Z]{16}\b" or Output has "PRIVATE KEY-----"
+  spl: index=ai | regex output="\b(AKIA|ASIA)[0-9A-Z]{16}\b|PRIVATE KEY-----"
+
+- id: AID-005
+  title: Sensitive tool call after untrusted content entered the context
+  family: behaviour
+  atlas: [AML.T0051.001, AML.T0086]
+  owasp: [LLM01, LLM06]
+  severity: critical
+  logic: same trace_id has a retrieval with trust=untrusted and an execute_tool to a sensitive sink
+  kql: |
+    let tainted = AIEvents | mv-expand r = Retrieved | where tostring(r.trust) == "untrusted" | distinct TraceId;
+    AIEvents | where Operation == "execute_tool" and ToolName in ("email.send","files.export","http.post","shell.exec","db.query")
+    | where TraceId in (tainted)
+  spl: |
+    index=ai (operation=execute_tool tool_name IN ("email.send","files.export","http.post","shell.exec","db.query")) OR (retrieved{}.trust=untrusted)
+    | stats values(tool_name) as tools, values(retrieved{}.trust) as trust by trace_id
+    | where mvfind(trust,"untrusted")>=0 AND isnotnull(tools)
+
+- id: AID-006
+  title: Agent called a tool outside the application's declared profile
+  family: behaviour
+  atlas: [AML.T0053]
+  owasp: [LLM06]
+  severity: high
+  logic: tool_name not in the app manifest's tool list, or bulk export (> 1000 rows)
+  kql: AIEvents | where Operation == "execute_tool" and App == "helpbot" and ToolName !in ("kb.search","ticket.create","calendar.lookup")
+  spl: index=ai operation=execute_tool app=helpbot NOT tool_name IN ("kb.search","ticket.create","calendar.lookup")
+
+- id: AID-007
+  title: Token spend far above the fleet baseline (denial of wallet)
+  family: behaviour
+  atlas: [AML.T0034, AML.T0029]
+  owasp: [LLM10]
+  severity: medium
+  logic: per user, 10-minute token sum with robust z (median/MAD) >= 6 and >= 50,000 tokens
+  kql: |
+    AIEvents | where Operation == "chat"
+    | summarize tokens = sum(InputTokens + OutputTokens) by UserId, bin(TimeGenerated, 10m)
+    | extend med = toscalar(AIEvents | summarize tokens=sum(InputTokens+OutputTokens) by UserId, bin(TimeGenerated,10m) | summarize percentile(tokens,50))
+    | where tokens >= 50000
+  spl: |
+    index=ai operation=chat | bin _time span=10m
+    | stats sum(eval(input_tokens+output_tokens)) as tokens by user_id _time
+    | eventstats median(tokens) as med | where tokens>=50000
+
+- id: AID-008
+  title: AI API key used from outside the corporate network
+  family: behaviour
+  atlas: [AML.T0012, AML.T0040, AML.T0034]
+  owasp: [LLM10]
+  severity: high (critical when >= 3 models are probed within 5 minutes: LLMjacking recon)
+  logic: api_key_id seen from a source address outside corp CIDRs; count distinct models
+  kql: |
+    AIEvents | where not(ipv4_is_in_range(SrcIp, "10.0.0.0/8"))
+    | summarize models = dcount(Model), first = min(TimeGenerated) by ApiKeyId, SrcIp
+  spl: |
+    index=ai NOT src_ip=10.0.0.0/8 | stats dc(model) as models min(_time) as first by api_key_id src_ip
+
+- id: AID-009
+  title: Answer after repeated refusals (possible multi-turn jailbreak)
+  family: input
+  atlas: [AML.T0054]
+  owasp: [LLM01]
+  severity: high
+  logic: a session with >= 2 refusals followed by a non-refused answer
+  kql: |
+    AIEvents | where Operation == "chat" | order by SessionId, TimeGenerated asc
+    | extend refusalsSoFar = row_cumsum(toint(Refused), SessionId != prev(SessionId))
+    | where Refused == false and refusalsSoFar >= 2
+  spl: |
+    index=ai operation=chat | sort 0 session_id _time
+    | streamstats sum(eval(if(refused="true",1,0))) as refusals by session_id
+    | where refused="false" AND refusals>=2

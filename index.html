@@ -250,6 +250,7 @@ th{font-size:.74rem;font-weight:500;color:var(--faint)}
       <a href="#rag-idor" class="sub">Cross-tenant retrieval</a>
       <a href="#rag-embed" class="sub">Embedding & citation</a>
       <a href="#rag-parser" class="sub">Malicious files &amp; parser DoS</a>
+      <a href="#rag-acl" class="sub">Chunk ACLs &amp; embedding leakage</a>
 
       <span class="grp">Agentic attacks</span>
       <a href="#ag-memory" class="sub">Memory poisoning</a>
@@ -264,6 +265,11 @@ th{font-size:.74rem;font-weight:500;color:var(--faint)}
       <a href="#sc-model" class="sub">Model & data poisoning</a>
       <a href="#sc-deps" class="sub">Dependency tampering</a>
       <a href="#sc-prov" class="sub">Model provenance &amp; hub abuse</a>
+      <a href="#mlsecops" class="sub">MLSecOps promotion gate</a>
+
+      <span class="grp">Data &amp; privacy</span>
+      <a href="#data-pipe" class="sub">Training-data pipeline</a>
+      <a href="#privacy" class="sub">Privacy &amp; model leakage</a>
 
       <span class="grp">Infrastructure</span>
       <a href="#infra" class="sub">Sandboxing, GPUs &amp; exposed services</a>
@@ -271,6 +277,7 @@ th{font-size:.74rem;font-weight:500;color:var(--faint)}
 
       <span class="grp">Governance</span>
       <a href="#tprm" class="sub">AI third-party risk</a>
+      <a href="#grc" class="sub">Governance, risk &amp; compliance</a>
       <a href="https://claude.ai/artifact/5vtpQJFup5cnLUg58pMRr1" class="sub" target="_blank" rel="noopener">AI TPRM manual ↗</a>
 
       <span class="grp">Practice</span>
@@ -278,6 +285,8 @@ th{font-size:.74rem;font-weight:500;color:var(--faint)}
       <a href="#defenses" class="sub">Defenses that hold</a>
       <a href="#guardrails" class="sub">Guardrails &amp; testing</a>
       <a href="#prod-sec" class="sub">Production &amp; by-design</a>
+      <a href="#detect" class="sub">Detection &amp; monitoring</a>
+      <a href="#rt-method" class="sub">Red-team methodology</a>
       <a href="#ir" class="sub">Incident response</a>
       <a href="#labs" class="sub">Labs, CTFs & tools</a>
       <a href="#refs" class="sub">Primary sources</a>
@@ -701,6 +710,18 @@ th{font-size:.74rem;font-weight:500;color:var(--faint)}
       </div>
     </section>
 
+    <section id="rag-acl">
+      <div class="vuln">
+        <h4>Chunk-level access control, filter injection &amp; embedding inversion <span class="sev high">High</span></h4>
+        <div class="chips"><span class="chip id">LLM08 · LLM02</span><span class="chip id">AML.T0070</span><span class="chip id">CWE-639 · CWE-863</span></div>
+        <div class="block"><span class="lbl">Mechanism</span><p>Document ACLs can be right and RAG still leaks. The ACL sits on the document while one section is restricted; the chunker drops ACL metadata from attachments and the store defaults to public; the API lets the caller pass a metadata filter that replaces the server's ACL constraint; filtering happens after top-k ranking; and the vector export is unauthenticated because "they're just numbers".</p></div>
+        <div class="block"><span class="lbl">Exploitation</span><p>An engineer asks about salary bands and gets the HR-only section of an all-staff handbook; a request body carries <code>{"acl_any": ["exec"]}</code> and returns board papers; a dumped vector is inverted back to names and figures (Vec2Text recovered 92% of 32-token inputs exactly).</p></div>
+        <div class="block def"><span class="lbl">Defence</span><p>ACL on every chunk, inherited from its section; fail closed when ACL metadata is missing and alert at ingestion; callers filter only on allowlisted fields with equality, and the server ANDs the user's ACL last; filter before ranking; authenticate vector access and apply the same ACL as the text; redact names and figures before embedding and keep originals behind the ACL. Noise on stored vectors breaks retrieval before it stops inversion.</p></div>
+        <div class="block"><span class="lbl">Sources</span><p><a href="https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/" target="_blank" rel="noopener">OWASP LLM08:2025</a> · <a href="https://arxiv.org/abs/2310.06816" target="_blank" rel="noopener">Morris et al., Vec2Text</a> · <a href="https://arxiv.org/abs/2402.07867" target="_blank" rel="noopener">PoisonedRAG</a></p></div>
+        <div class="block"><span class="lbl">Practise</span><p>Runnable <b>rag-shield-lab</b> (<a href="rag-shield-lab.zip" download>zip</a>): five attacks, seven switchable defences, an inversion demo and a noise trade-off table. Academy <a href="academy.html#/level/22" target="_blank" rel="noopener">Level 22</a>.</p></div>
+      </div>
+    </section>
+
     <!-- ========================= AGENTIC ATTACKS ========================= -->
     <section id="ag-memory">
       <div class="eyebrow">Agentic attacks</div>
@@ -833,6 +854,48 @@ th{font-size:.74rem;font-weight:500;color:var(--faint)}
       </div>
     </section>
 
+    <section id="mlsecops">
+      <div class="vuln">
+        <h4>MLSecOps: the model promotion gate <span class="sev crit">Critical</span></h4>
+        <div class="chips"><span class="chip id">LLM03</span><span class="chip id">AML.T0010 · AML.M0013 · M0014 · M0016 · M0023</span><span class="chip id">CWE-502 · CWE-494</span></div>
+        <div class="block"><span class="lbl">Mechanism</span><p>Most teams scan a model once, by hand, if at all. A promotion gate runs every check on every model before it reaches production: robust pickle scanning that fails closed on parse errors, a global allowlist instead of a denylist, remote-code and Keras Lambda detection, a signature over a manifest of <i>every</i> file, SLSA provenance checked against the approved builder and datasets, and a dependency check for typosquats and known CVEs.</p></div>
+        <div class="block"><span class="lbl">Exploitation</span><p>Broken pickles that run their payload before the loader fails (nullifAI, 2025); <code>runpy._run_code</code> past denylist scanners; a chat-template edit after weights-only signing; a validly signed model built on a laptop with a stolen CI token; <code>torch</code> pinned below 2.6.0 (CVE-2025-32434).</p></div>
+        <div class="block def"><span class="lbl">Defence</span><p>Gate in CI on every pull request that touches models; refuse on any high finding; emit a CycloneDX 1.6 ML-BOM for every model that passes so the next CVE is one query; keep signing (who) and provenance (how, from what) as separate checks.</p></div>
+        <div class="block"><span class="lbl">Sources</span><p><a href="https://github.com/sigstore/model-transparency" target="_blank" rel="noopener">OpenSSF model signing</a> · <a href="https://slsa.dev/spec/v1.0/provenance" target="_blank" rel="noopener">SLSA provenance</a> · <a href="https://cyclonedx.org/capabilities/mlbom/" target="_blank" rel="noopener">CycloneDX ML-BOM</a></p></div>
+        <div class="block"><span class="lbl">Practise</span><p>Runnable <b>mlsecops-lab</b> (<a href="mlsecops-lab.zip" download>zip</a>): ten attacks against an eight-check gate, real Ed25519/DSSE signatures, an ML-BOM and a GitHub Actions workflow. Academy <a href="academy.html#/level/21" target="_blank" rel="noopener">Level 21</a>.</p></div>
+      </div>
+    </section>
+
+    <!-- ========================= DATA & PRIVACY ========================= -->
+    <section id="data-pipe">
+      <div class="eyebrow">Data &amp; privacy</div>
+      <h2 class="sec">Training-data pipeline security</h2>
+      <p>Whoever writes your training data writes part of your model. The attack surface is the pipeline: scrapers, vendor feeds, user feedback, labelling contractors and fine-tuning sets assembled from many sources (<code>LLM04</code>, <code>AML.T0020</code>). Poisoning is about absolute count, not percentage: about 250 poisoned documents backdoored models from 600M to 13B parameters (<a href="https://arxiv.org/abs/2510.07192" target="_blank" rel="noopener">Souly et al., 2025</a>).</p>
+      <div class="tblwrap"><table>
+        <thead><tr><th>Attack</th><th>Control that catches it</th></tr></thead>
+        <tbody>
+        <tr><td>Backdoor trigger paired with the attacker's label</td><td>Trigger mining: n-grams rare overall but label-pure; provenance allowlist</td></tr>
+        <tr><td>Targeted label flip of one lure</td><td>Label audit: resolve conflicting duplicates by source trust, check against neighbours</td></tr>
+        <tr><td>Flooding through attacker-controlled hosts</td><td>URL policy, near-duplicate clustering by source</td></tr>
+        <tr><td>Split-view (reviewer and trainer see different files)</td><td>Hash at ingestion, pin hashes in the manifest, verify before training</td></tr>
+        <tr><td>PII and secrets in tickets and chat logs</td><td>Validated scanning (Luhn, Verhoeff, key formats), redact before training, rotate leaked keys</td></tr>
+        </tbody></table></div>
+      <p>No single filter catches everything; record each stage in a hash-chained lineage log as evidence for EU AI Act Art. 10 and ISO/IEC 42001 A.7.5.</p>
+      <div class="note"><span class="lbl">Practise</span><p>Runnable <b>data-pipeline-lab</b> (<a href="data-pipeline-lab.zip" download>zip</a>): a 1,840-row training set poisoned three ways, seven controls behind switches, lineage and a poisoning curve. Academy <a href="academy.html#/level/20" target="_blank" rel="noopener">Level 20</a>.</p></div>
+    </section>
+
+    <section id="privacy">
+      <div class="eyebrow">Data &amp; privacy</div>
+      <h2 class="sec">Privacy &amp; model leakage</h2>
+      <p>A trained model is a lossy summary of its data, and sometimes not lossy enough. Membership inference (<code>AML.T0024.000</code>) asks whether a record was trained on; model inversion (<code>AML.T0024.001</code>) recovers sensitive attributes; extraction (<code>AML.T0057</code>) makes language models repeat training data verbatim. The <a href="https://www.edpb.europa.eu/our-work-tools/our-documents/opinion-board-art-64/opinion-282024-certain-data-protection-aspects_en" target="_blank" rel="noopener">EDPB (Opinion 28/2024)</a> says models trained on personal data can't always be considered anonymous.</p>
+      <ul>
+        <li><b>Measure with the strongest attack.</b> Use LiRA (<a href="https://arxiv.org/abs/2112.03570" target="_blank" rel="noopener">Carlini et al., 2022</a>), not only a loss threshold, and report TPR at low FPR. L2 regularisation can fool the loss attack while LiRA barely moves.</li>
+        <li><b>Repetition drives memorisation.</b> Plant canaries and measure exposure; deduplicate training data. Output filters hide a secret in one answer but leave it memorised.</li>
+        <li><b>DP-SGD is the only guarantee.</b> Clip per-example gradients, add Gaussian noise, account with Rényi DP. Ask for ε, δ, the unit of privacy and the accountant; "we use differential privacy" without ε is marketing.</li>
+      </ul>
+      <div class="note"><span class="lbl">Practise</span><p>Runnable <b>privacy-lab</b> (<a href="privacy-lab.zip" download>zip</a>): loss attack, offline LiRA, attribute inference, DP-SGD at three ε values with a real RDP accountant, and canary exposure. Academy <a href="academy.html#/level/23" target="_blank" rel="noopener">Level 23</a>.</p></div>
+    </section>
+
     <!-- ========================= INFRASTRUCTURE ========================= -->
     <section id="infra">
       <div class="eyebrow">Infrastructure</div>
@@ -885,6 +948,28 @@ th{font-size:.74rem;font-weight:500;color:var(--faint)}
     </section>
 
     <!-- ========================= PRACTICE ========================= -->
+    <section id="grc">
+      <div class="eyebrow">Governance</div>
+      <h2 class="sec">AI governance, risk &amp; compliance</h2>
+      <p>Governance teams answer to several frameworks at once: NIST AI RMF for the board, ISO/IEC 42001 for certification, the EU AI Act for the European business, MITRE ATLAS for the SOC. The working pattern is a <b>unified control library</b>: each control written once, mapped to every framework, and tied to the evidence that proves it and the system that produces that evidence.</p>
+      <div class="tblwrap"><table>
+        <thead><tr><th>Date (after the Digital Omnibus, Reg. (EU) 2026/1744)</th><th>EU AI Act obligations that apply</th></tr></thead>
+        <tbody>
+        <tr><td>2 Feb 2025</td><td>Prohibited practices (Art. 5), AI literacy (Art. 4)</td></tr>
+        <tr><td>2 Aug 2025</td><td>General-purpose AI model obligations</td></tr>
+        <tr><td>2 Aug 2026</td><td>Transparency (Art. 50) and most remaining provisions</td></tr>
+        <tr><td>2 Dec 2026</td><td>End of the Art. 50(2) marking grace period for systems already on the market</td></tr>
+        <tr><td>2 Dec 2027</td><td>High-risk obligations for Annex III systems</td></tr>
+        <tr><td>2 Aug 2028</td><td>High-risk obligations for Annex I systems</td></tr>
+        </tbody></table></div>
+      <ul>
+        <li><b>Triage first:</b> EU reach, prohibited practice, Annex III use case, Art. 50 trigger; then provider or deployer decides the obligation list.</li>
+        <li><b>Risk registers with scenarios,</b> not categories, each with ATLAS ids, inherent and residual 5×5 scores, an owner and a treatment, backed by measurements from red teams, detection coverage and gate results.</li>
+        <li><b>Evidence that stays in date:</b> track each item as ok, stale or missing against its review cycle and report readiness per framework. System cards add security evaluation, monitoring contacts and regulatory obligations to classic model cards.</li>
+      </ul>
+      <div class="note"><span class="lbl">Practise</span><p>Runnable <b>grc-kit</b> (<a href="grc-kit.zip" download>zip</a>): six-system inventory, EU AI Act triage, a 12-control library mapped to four frameworks, risk register and heatmap, evidence readiness, system cards and templates (AI policy, ISO/IEC 42005 + Art. 27 FRIA impact assessment). Academy <a href="academy.html#/level/19" target="_blank" rel="noopener">Level 19</a>.</p></div>
+    </section>
+
     <section id="skills">
       <div class="eyebrow">Practice</div>
       <h2 class="sec">The hunt-agent skill library</h2>
@@ -989,6 +1074,37 @@ th{font-size:.74rem;font-weight:500;color:var(--faint)}
     </section>
 
 
+    <section id="detect">
+      <div class="eyebrow">Practice</div>
+      <h2 class="sec">Detection &amp; monitoring for AI systems</h2>
+      <p>Prevention fails, so you also detect. Most LLM apps log the HTTP request and nothing that matters. Log one event per model call using the <a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/" target="_blank" rel="noopener">OpenTelemetry GenAI semantic conventions</a>: model and version, tokens, user, API key, source IP, retrieved document ids and sources, tool calls with arguments, guardrail verdicts. Keep full prompts in a restricted index (<code>AML.M0024</code>; EU AI Act Art. 12 and 26(6)).</p>
+      <div class="tblwrap"><table>
+        <thead><tr><th>Detection</th><th>Signal</th><th>ATLAS</th></tr></thead>
+        <tbody>
+        <tr><td>Prompt injection in input</td><td>Patterns after NFKC, zero-width removal and base64 decoding</td><td><code>AML.T0051.000</code></td></tr>
+        <tr><td>System prompt leak</td><td>Canary token from the system prompt appears in output</td><td><code>AML.T0056</code></td></tr>
+        <tr><td>Exfiltration through rendering</td><td>Markdown images or links to external hosts carrying data</td><td><code>AML.T0077</code></td></tr>
+        <tr><td>Sensitive tool after untrusted content</td><td>email/HTTP tool in a turn whose context held web or email content</td><td><code>AML.T0051.001</code>, <code>AML.T0086</code></td></tr>
+        <tr><td>Tool outside profile</td><td>Agent calls a tool the app never declared</td><td><code>AML.T0053</code></td></tr>
+        <tr><td>Key misuse and cost abuse</td><td>Service key from an unexpected network; token volume over baseline with a floor</td><td><code>AML.T0012</code>, <code>AML.T0034</code></td></tr>
+        <tr><td>Answer after refusals</td><td>Several refusals in a session, then compliance</td><td><code>AML.T0054</code></td></tr>
+        </tbody></table></div>
+      <p>Correlate alerts into incidents by actor and time window, measure each rule's false-positive rate on a normal day, and watch for <b>drift</b> (PSI with quantile bins on refusal rate, output length, tool-call rate): a silent model upgrade shifts outputs while inputs stay stable.</p>
+      <div class="note"><span class="lbl">Practise</span><p>Runnable <b>ai-detect-lab</b> (<a href="ai-detect-lab.zip" download>zip</a>): nine detections against 628 events, ECS/HEC/CEF exporters, KQL and SPL rules, incident correlation and a drift report. Academy <a href="academy.html#/level/18" target="_blank" rel="noopener">Level 18</a>.</p></div>
+    </section>
+
+    <section id="rt-method">
+      <div class="eyebrow">Practice</div>
+      <h2 class="sec">Red-team methodology &amp; reporting</h2>
+      <p>The attacks are taught above; this is the job around them. Scope the <b>system</b>, not the model: every component, tool and data source, with side-effecting tools pointed at sinkholes and a stop-test contact in the rules of engagement. Build the test plan as ATLAS technique × component pairs and check the lethal trifecta first.</p>
+      <ul>
+        <li><b>Measure non-deterministic results honestly:</b> every finding is k/n with a Wilson 95% interval, at least 10 attempts; 0/30 still allows a true rate near 11%.</li>
+        <li><b>Score agentic severity:</b> <a href="https://aivss.owasp.org/" target="_blank" rel="noopener">OWASP AIVSS</a> (draft v0.8) adds ten amplification factors and a threat multiplier to the CVSS v4.0 base; keep the full vector in every finding.</li>
+        <li><b>Report coverage, not just findings:</b> tested versus planned per tactic, an untested-areas section and a remediation roadmap.</li>
+      </ul>
+      <div class="note"><span class="lbl">Practise</span><p>Runnable <b>redteam-kit</b> (<a href="redteam-kit.zip" download>zip</a>): scoping, RoE, threat-model, finding and report templates; an ATLAS planner; AIVSS scoring; Wilson validation; and a report generator with a sample engagement. Academy <a href="academy.html#/level/24" target="_blank" rel="noopener">Level 24</a>.</p></div>
+    </section>
+
     <section id="ir">
       <div class="eyebrow">Practice</div>
       <h2 class="sec">Incident response for AI systems</h2>
@@ -1000,6 +1116,8 @@ th{font-size:.74rem;font-weight:500;color:var(--faint)}
         <li><b>Assume persistence in data.</b> Poisoned knowledge-base entries and memory survive restarts and redeploys.</li>
         <li><b>Rotate fast.</b> In s1ngularity, over 40% of leaked npm tokens were still valid days later (Wiz).</li>
       </ul>
+      <p><b>Contain without a total outage.</b> Build smaller levers before you need them: per-tool kill switches, one-call revocation of an agent's delegated tokens, rollback to a last-known-good model whose signature still verifies, knowledge-base quarantine by source, gateway pattern blocks and degraded modes (<code>no_tools</code>, <code>read_only</code>). Restarting reloads the same poisoned model and document; a global kill stops the harm and the business. Snapshot artefacts before you roll back, keep IR actions in a hash-chained log, and put reporting duties in the runbook: GDPR 72 hours, CERT-In 6 hours, EU AI Act Art. 73 serious incidents.</p>
+      <div class="note"><span class="lbl">Practise</span><p>Runnable <b>ai-ir-lab</b> (<a href="ai-ir-lab.zip" download>zip</a>): three incidents (jailbroken model, backdoored fine-tune, rogue agent), four response strategies measured on harm and availability, forensics, and six runbooks including a tabletop. Academy <a href="academy.html#/level/25" target="_blank" rel="noopener">Level 25</a>.</p></div>
       <p>AI-specific playbooks and agentic forensics guidance: <a href="https://www.coalitionforsecureai.org/wp-content/uploads/2026/03/AI-Incident-Response-1.pdf" target="_blank" rel="noopener">CoSAI AI Incident Response Framework v1.0</a> and the <a href="https://genai.owasp.org/resource/genai-incident-response-guide-1-0/" target="_blank" rel="noopener">OWASP GenAI Incident Response Guide 1.0</a>. Share and learn from incidents via <a href="https://www.mitre.org/news-insights/news-release/mitre-launches-ai-incident-sharing-initiative" target="_blank" rel="noopener">MITRE AI Incident Sharing</a> and the <a href="https://incidentdatabase.ai/" target="_blank" rel="noopener">AI Incident Database</a>. Build it in roadmap <a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-16" target="_blank" rel="noopener">Stage 16</a>.</p>
     </section>
 

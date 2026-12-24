@@ -1,0 +1,4 @@
+pytest>=8
+# Standard library only otherwise. Optional extras for the exercises:
+#   opentelemetry-sdk opentelemetry-exporter-otlp   (emit the same events as real OTel spans)
+#   scikit-learn                                     (swap the heuristic injection scorer for a trained classifier)
