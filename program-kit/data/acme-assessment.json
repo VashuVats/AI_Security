@@ -1,0 +1,7 @@
+{"org": "Acme Fintech", "target": 3,
+ "answers": {"governance": 2, "inventory": 1, "secure_design": 1, "testing": 1,
+             "detection_response": 0, "supply_chain": 2, "data_privacy": 2, "people": 1},
+ "evidence": {"governance": "AI policy v1 approved March; CISO is owner; no KPIs yet",
+              "inventory": "spreadsheet of 14 projects; shadow use unknown",
+              "testing": "one external red team on the support bot in 2025",
+              "detection_response": "model calls not logged beyond HTTP access logs"}}

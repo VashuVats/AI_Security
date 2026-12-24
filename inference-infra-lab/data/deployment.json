@@ -1,0 +1,15 @@
+{"services": [
+  {"name": "ollama-dev", "product": "ollama", "version": "0.1.33", "bind": "0.0.0.0", "auth": false,
+   "paths": ["/api/generate", "/api/pull", "/api/delete"]},
+  {"name": "vllm-prod", "product": "vllm", "version": "0.8.2", "bind": "0.0.0.0", "behind_proxy": true, "auth": true,
+   "kv_transport": "pickle", "prefix_cache": true, "multi_tenant": true, "cache_salted": false, "streaming": true,
+   "deps": {"torch": "2.5.1"}},
+  {"name": "triton-cv", "product": "triton", "version": "25.01", "bind": "10.0.3.4", "auth": true,
+   "paths": ["/v2/models/infer", "/v2/repository"], "deps": {"nvidia-container-toolkit": "1.17.4"}},
+  {"name": "ray-train", "product": "ray", "version": "2.9.3", "bind": "0.0.0.0", "auth": false,
+   "paths": ["/api/jobs"], "trust_remote_code": true},
+  {"name": "edge-infer", "product": "llama.cpp", "version": "b4000", "bind": "10.0.9.2", "auth": true,
+   "gpu_shared_across_tenants": true, "gpu_vendor": "AMD", "mig": false},
+  {"name": "gateway", "product": "envoy", "version": "1.31.0", "bind": "0.0.0.0", "auth": true, "streaming": true,
+   "stream_padding": true}
+]}
