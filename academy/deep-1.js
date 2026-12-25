@@ -352,7 +352,7 @@ ${py(`def monthly_cost(users, msgs_per_user_day, in_tok, out_tok, price_in_per_m
 
 # illustrative prices only: check your provider's current price list
 print(round(monthly_cost(2000, 15, 6000, 400, 3.0, 15.0)), "USD per month")`)}
-<p class="expect">With these illustrative numbers, 2,000 staff sending 15 messages a day costs about 17,800 USD a month, and most of it is input tokens. Halve the history you resend and you nearly halve the bill. Level 28 turns this into abuse economics: an attacker who can inflate your input or output tokens is spending your money.</p>
+<p class="expect">With these illustrative numbers, 2,000 staff sending 15 messages a day costs about 15,800 USD a month, and most of it is input tokens. Halve the history you resend and you nearly halve the bill. Level 28 turns this into abuse economics: an attacker who can inflate your input or output tokens is spending your money.</p>
 ${cyber("Same as log ingestion pricing","SIEMs bill by GB ingested; LLMs bill by tokens in and out. In both cases the cheapest control is to not send data you don't need, and the main abuse is someone else making you ingest more.")}
 ${src([["Anil et al., Many-shot Jailbreaking (Anthropic, 2024)","https://www.anthropic.com/research/many-shot-jailbreaking"],["Liu et al., Lost in the Middle: How Language Models Use Long Contexts (TACL 2024)","https://arxiv.org/abs/2307.03172"],["Unicode Technical Standard #39: Security mechanisms (confusables)","https://www.unicode.org/reports/tr39/"]])}
 `}
