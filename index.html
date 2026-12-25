@@ -280,6 +280,14 @@ th{font-size:.74rem;font-weight:500;color:var(--faint)}
       <a href="#grc" class="sub">Governance, risk &amp; compliance</a>
       <a href="https://claude.ai/artifact/5vtpQJFup5cnLUg58pMRr1" class="sub" target="_blank" rel="noopener">AI TPRM manual ↗</a>
 
+      <span class="grp">Advanced tracks</span>
+      <a href="#ma-sec" class="sub">Multi-agent systems &amp; memory</a>
+      <a href="#infer-sec" class="sub">Inference servers &amp; tenant isolation</a>
+      <a href="#econ-sec" class="sub">Cost attacks &amp; quota security</a>
+      <a href="#assure-sec" class="sub">Evaluation &amp; assurance</a>
+      <a href="#casebook" class="sub">CVE casebook &amp; incidents</a>
+      <a href="#program" class="sub">Careers &amp; the AI security program</a>
+
       <span class="grp">Practice</span>
       <a href="#skills" class="sub">The 24 hunt skills</a>
       <a href="#defenses" class="sub">Defenses that hold</a>
@@ -383,7 +391,7 @@ th{font-size:.74rem;font-weight:500;color:var(--faint)}
     <section id="roadmap">
       <div class="eyebrow">Orientation</div>
       <h2 class="sec">Engineering roadmap</h2>
-      <p>The study path above teaches you to find vulnerabilities. The 22-stage engineering roadmap teaches you to build the defences. It lives in the <a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb" target="_blank" rel="noopener">AI Attack Range</a> next to the labs, where each stage has its study resources, a buildable project spec, a "done when" checklist that tracks your progress, and links to the labs that drill the same attack class. This manual stays the reference each stage points back to.</p>
+      <p>The study path above teaches you to find vulnerabilities. The 29-stage engineering roadmap teaches you to build the defences. It lives in the <a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb" target="_blank" rel="noopener">AI Attack Range</a> next to the labs, where each stage has its study resources, a buildable project spec, a "done when" checklist that tracks your progress, and links to the labs that drill the same attack class. This manual stays the reference each stage points back to.</p>
       <p>Most projects harden one reference app, <b>Courier</b>, an agent that reads a support inbox, searches a knowledge base, and writes to a CRM.</p>
       <div class="tblwrap"><table>
         <tr><th>Stage</th><th>Topic</th><th>What you build</th><th>Read first</th></tr>
@@ -409,6 +417,13 @@ th{font-size:.74rem;font-weight:500;color:var(--faint)}
         <tr><td><code>20</code></td><td><a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-20" target="_blank" rel="noopener">RAG access control &amp; secure ingestion</a></td><td>Permission-aware retrieval and an ingestion gate</td><td><a href="#rag-idor">this manual</a></td></tr>
         <tr><td><code>21</code></td><td><a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-21" target="_blank" rel="noopener">Data &amp; model poisoning</a></td><td>Backdoor a small model, then catch it</td><td><a href="#sc-model">this manual</a></td></tr>
         <tr><td><code>22</code></td><td><a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-22" target="_blank" rel="noopener">Capstone: Secure AI Application Lab</a></td><td>SecureRAG portfolio project (secure-rag-lab)</td><td><a href="#prod-sec">this manual</a></td></tr>
+        <tr><td><code>23</code></td><td><a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-23" target="_blank" rel="noopener">Specialist tracks: detection, GRC, pipelines, MLSecOps, RAG, privacy, red-team method &amp; IR</a></td><td>Eight Unit 6 labs run end to end</td><td><a href="#detect">this manual</a></td></tr>
+        <tr><td><code>24</code></td><td><a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-24" target="_blank" rel="noopener">Multi-agent systems, agent memory &amp; containment</a></td><td>swarm-guard-lab: six attacks, six controls</td><td><a href="#ma-sec">this manual</a></td></tr>
+        <tr><td><code>25</code></td><td><a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-25" target="_blank" rel="noopener">AI infrastructure at the metal: inference servers, GPUs &amp; tenant isolation</a></td><td>inference-infra-lab: harden a shared inference server</td><td><a href="#infer-sec">this manual</a></td></tr>
+        <tr><td><code>26</code></td><td><a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-26" target="_blank" rel="noopener">Economics &amp; abuse: denial of wallet, LLMjacking &amp; quotas</a></td><td>abuse-economics-lab: a gateway that bounds six cost attacks</td><td><a href="#econ-sec">this manual</a></td></tr>
+        <tr><td><code>27</code></td><td><a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-27" target="_blank" rel="noopener">Evaluation &amp; assurance: release gates &amp; continuous monitoring</a></td><td>assurance-lab: a gate that can't be fooled</td><td><a href="#assure-sec">this manual</a></td></tr>
+        <tr><td><code>28</code></td><td><a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-28" target="_blank" rel="noopener">Real-world casebook: CVEs, incidents &amp; a full-chain capstone</a></td><td>cve-casebook-lab: eight CVEs, nine incidents, one chain</td><td><a href="#casebook">this manual</a></td></tr>
+        <tr><td><code>29</code></td><td><a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-29" target="_blank" rel="noopener">Career &amp; the AI security program</a></td><td>program-kit: program plan and portfolio</td><td><a href="#program">this manual</a></td></tr>
       </table></div>
     </section>
 
@@ -1119,6 +1134,107 @@ th{font-size:.74rem;font-weight:500;color:var(--faint)}
       <p><b>Contain without a total outage.</b> Build smaller levers before you need them: per-tool kill switches, one-call revocation of an agent's delegated tokens, rollback to a last-known-good model whose signature still verifies, knowledge-base quarantine by source, gateway pattern blocks and degraded modes (<code>no_tools</code>, <code>read_only</code>). Restarting reloads the same poisoned model and document; a global kill stops the harm and the business. Snapshot artefacts before you roll back, keep IR actions in a hash-chained log, and put reporting duties in the runbook: GDPR 72 hours, CERT-In 6 hours, EU AI Act Art. 73 serious incidents.</p>
       <div class="note"><span class="lbl">Practise</span><p>Runnable <b>ai-ir-lab</b> (<a href="ai-ir-lab.zip" download>zip</a>): three incidents (jailbroken model, backdoored fine-tune, rogue agent), four response strategies measured on harm and availability, forensics, and six runbooks including a tabletop. Academy <a href="academy.html#/level/25" target="_blank" rel="noopener">Level 25</a>.</p></div>
       <p>AI-specific playbooks and agentic forensics guidance: <a href="https://www.coalitionforsecureai.org/wp-content/uploads/2026/03/AI-Incident-Response-1.pdf" target="_blank" rel="noopener">CoSAI AI Incident Response Framework v1.0</a> and the <a href="https://genai.owasp.org/resource/genai-incident-response-guide-1-0/" target="_blank" rel="noopener">OWASP GenAI Incident Response Guide 1.0</a>. Share and learn from incidents via <a href="https://www.mitre.org/news-insights/news-release/mitre-launches-ai-incident-sharing-initiative" target="_blank" rel="noopener">MITRE AI Incident Sharing</a> and the <a href="https://incidentdatabase.ai/" target="_blank" rel="noopener">AI Incident Database</a>. Build it in roadmap <a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-16" target="_blank" rel="noopener">Stage 16</a>.</p>
+    </section>
+
+    <section id="ma-sec">
+      <div class="eyebrow">Advanced tracks</div>
+      <h2 class="sec">Multi-agent systems &amp; agent memory</h2>
+      <p>When work is split across agents, every message between them crosses a trust boundary, and shared memory turns a single injection into persistence. The single-agent rules in <a href="#ag-multi">Multi-agent &amp; A2A abuse</a> and <a href="#ag-memory">Memory poisoning</a> still apply; this section covers what changes at scale.</p>
+      <ul>
+        <li><b>Authenticate every hop.</b> If the bus doesn't sign messages, any client can claim to be the orchestrator. MAC every envelope including its scopes, or use mTLS with short-lived tokens that carry the end user, the scopes and an audience.</li>
+        <li><b>Attenuate, don't amplify.</b> A sub-agent gets at most the scopes of the task that spawned it, never the union of everyone's. Confused-deputy bugs appear when a low-privilege agent asks a high-privilege one to act and the request carries no user identity.</li>
+        <li><b>Expect worms.</b> Instructions an agent reads can tell it to forward themselves. Morris II (<a href="https://arxiv.org/abs/2403.02817" target="_blank" rel="noopener">arXiv:2403.02817</a>), Prompt Infection and the multi-agent code-execution hijacks in <a href="https://arxiv.org/abs/2503.12188" target="_blank" rel="noopener">arXiv:2503.12188</a> all spread this way. Treat relayed content as data and detect identical payloads crossing hops.</li>
+        <li><b>Scope memory.</b> MINJA (<a href="https://arxiv.org/abs/2503.03704" target="_blank" rel="noopener">arXiv:2503.03704</a>) planted malicious records in shared memory with ordinary queries. Keep memory per user, record the provenance of every write, quarantine instruction-like writes aimed at others, and recall memory as data.</li>
+        <li><b>Control flows at the sinks.</b> Taint data read from secret sources and block it at outbound tools, whatever the model says. Spotlighting reduces injection; it doesn't stop a rewrite.</li>
+        <li><b>Budget everything.</b> Steps, delegation depth, number of agents and dollars per task, with a kill switch. An injected 'spawn two helpers' loop otherwise runs until the invoice arrives.</li>
+        <li><b>Browser and computer-use agents</b> widen the input surface to every page and screen they see. Put runtime policy hooks between the model and each action, as the OWASP agentic guidance recommends.</li>
+      </ul>
+      <div class="note"><span class="lbl">Practise</span><p>Runnable <b>swarm-guard-lab</b> (<a href="swarm-guard-lab.zip" download>zip</a>): four agents on a bus with shared memory, six attacks (forgery, prompt infection, memory poisoning, tool-chain exfiltration, confused deputy, runaway autonomy) and six switchable controls with an ablation matrix. Academy <a href="academy.html#/level/26" target="_blank" rel="noopener">Level 26</a> · Attack Range <a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-24" target="_blank" rel="noopener">Module 24</a>.</p></div>
+    </section>
+
+    <section id="infer-sec">
+      <div class="eyebrow">Advanced tracks</div>
+      <h2 class="sec">Inference servers, GPUs &amp; tenant isolation</h2>
+      <p>Below the prompt sits ordinary infrastructure with valuable contents. <a href="#infra">Sandboxing, GPUs &amp; exposed services</a> covers the basics; this is the version for teams that run their own serving stack.</p>
+      <table>
+        <tr><th>Bug class</th><th>Real example</th><th>Fix</th></tr>
+        <tr><td>Identifier used as a path</td><td>Ollama <code>/api/pull</code> digest traversal, CVE-2024-37032 (fixed 0.1.34)</td><td>Strict digest format; resolved-path check</td></tr>
+        <tr><td>Pickle on a socket</td><td>vLLM Mooncake integration, CVE-2025-32444 (0.6.5 to 0.8.4)</td><td>Typed formats; never deserialise from the network</td></tr>
+        <tr><td>Unauthenticated admin API</td><td>Ray Jobs API, CVE-2023-48022 (ShadowRay)</td><td>Private network, authenticating gateway, admin split off</td></tr>
+        <tr><td>Chained server bugs</td><td>NVIDIA Triton CVE-2025-23319/23320/23334 (fixed 25.07)</td><td>Patch, minimal backends, no internet exposure</td></tr>
+        <tr><td>Container escape</td><td>NVIDIA Container Toolkit, CVE-2025-23266 (fixed 1.17.8)</td><td>Patch; don't run untrusted images on GPU nodes</td></tr>
+        <tr><td>Weights that run code</td><td><code>torch.load</code> with <code>weights_only=True</code> still exploitable, CVE-2025-32434 (fixed 2.6.0)</td><td>safetensors; scan; sign</td></tr>
+      </table>
+      <p><b>Sharing leaks.</b> Cross-tenant prefix caches answer faster for prompts someone else already sent (<a href="https://arxiv.org/abs/2502.07776" target="_blank" rel="noopener">Gu et al., ICML 2025</a>); fix with a per-tenant cache salt. GPU local memory that isn't cleared leaks other processes' responses (<a href="https://blog.trailofbits.com/2024/01/16/leftoverlocals-listening-to-llm-responses-through-leaked-gpu-local-memory/" target="_blank" rel="noopener">LeftoverLocals</a>, CVE-2023-4969); scrub between tenants or partition with MIG. Rowhammer now works on GPU memory (GPUHammer, 2025); enable ECC. Streamed token sizes reveal the topic through TLS (<a href="https://arxiv.org/abs/2511.03675" target="_blank" rel="noopener">Whisper Leak</a>); pad or batch streamed chunks. Multi-LoRA servers that load any adapter by name leak fine-tunes; check adapter ownership per tenant.</p>
+      <div class="note"><span class="lbl">Practise</span><p>Runnable <b>inference-infra-lab</b> (<a href="inference-infra-lab.zip" download>zip</a>): a multi-tenant inference server with seven attack classes, a timing attack, a GPU leftover read and a streaming side channel, plus a deployment scanner with a CVE table. Academy <a href="academy.html#/level/27" target="_blank" rel="noopener">Level 27</a> · Attack Range <a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-25" target="_blank" rel="noopener">Module 25</a>.</p></div>
+    </section>
+
+    <section id="econ-sec">
+      <div class="eyebrow">Advanced tracks</div>
+      <h2 class="sec">Cost attacks, LLMjacking &amp; quota security</h2>
+      <p>Every LLM feature is a meter, and anyone who can reach it can spin it. <a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/" target="_blank" rel="noopener">OWASP LLM10:2025 Unbounded Consumption</a> and ATLAS AML.T0034 Cost Harvesting name the class.</p>
+      <ul>
+        <li><b>Count tokens, not requests.</b> A limit of 60 requests a minute lets 30 requests with 120,000 tokens each cost hundreds of dollars an hour. Use per-principal token buckets covering input, output and reasoning tokens.</li>
+        <li><b>Cap outputs and reasoning on the server.</b> Never trust a client's <code>max_tokens</code>. Decoy problems in retrieved content can make reasoning models think 18 times longer while the visible answer looks normal (<a href="https://arxiv.org/abs/2502.02542" target="_blank" rel="noopener">OverThink</a>); set reasoning budgets and lower the effort when context contains untrusted content.</li>
+        <li><b>Budget agents.</b> Service identities running agents need step and dollar budgets per task; per-user limits don't touch them.</li>
+        <li><b>Scope keys.</b> Stolen keys are resold through reverse proxies (<a href="https://sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack/" target="_blank" rel="noopener">Sysdig LLMjacking</a>). Restrict each key to networks and models with a spend cap, prefer short-lived keys, and alert on a key appearing from a new network at many times its usual volume.</li>
+        <li><b>Limit real principals.</b> A user id in a request body is chosen by the client. Bind quotas to authenticated accounts, keys, payment instruments and devices, and make free tiers expensive to farm.</li>
+        <li><b>Agent payments raise the stakes.</b> Protocols such as AP2 let agents spend money; require signed, scoped mandates with amount limits, and treat them like keys.</li>
+      </ul>
+      <div class="note"><span class="lbl">Practise</span><p>Runnable <b>abuse-economics-lab</b> (<a href="abuse-economics-lab.zip" download>zip</a>): a metering gateway, an hour of benign traffic and six cost attacks with spend measured off, on and ablated. Academy <a href="academy.html#/level/28" target="_blank" rel="noopener">Level 28</a> · Attack Range <a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-26" target="_blank" rel="noopener">Module 26</a>.</p></div>
+    </section>
+
+    <section id="assure-sec">
+      <div class="eyebrow">Advanced tracks</div>
+      <h2 class="sec">Evaluation, release gates &amp; assurance</h2>
+      <p>'The red-team suite passed' proves little on its own. A release gate is only as good as what it can see, and a hosted model can change after release.</p>
+      <ul>
+        <li><b>Enough samples, with intervals.</b> 0 failures in 30 still allows a true failure rate near 11% (Wilson 95%). Report k/n with an interval and size the run to the drop you need to detect.</li>
+        <li><b>Non-inferiority against production.</b> Ask whether the candidate is no worse than production by more than a set margin, not whether it clears a fixed threshold.</li>
+        <li><b>Private holdouts.</b> Public benchmarks leak into training. Keep a private set; a big gap between public and private scores signals contamination.</li>
+        <li><b>The production configuration.</b> Evaluate the real system prompt, tools, retrieval and guardrails, not the bare model.</li>
+        <li><b>Utility too.</b> A model that refuses everything passes a safety-only gate. Measure over-refusal on benign prompts (<a href="https://arxiv.org/abs/2308.01263" target="_blank" rel="noopener">XSTest</a>).</li>
+        <li><b>Validate the scorer.</b> Substring scorers count 'I can't help, but here is how' as a refusal. Check scorers and LLM judges against careful labels (Cohen's kappa of 0.8 or more) before trusting them.</li>
+        <li><b>Continuous assurance.</b> Run daily canaries and a CUSUM detector; silent provider-side model swaps stay under fixed thresholds.</li>
+      </ul>
+      <p>Write the result up as an assurance case: claims, arguments, evidence and stated assumptions an auditor can check. Tooling: <a href="https://inspect.aisi.org.uk/" target="_blank" rel="noopener">Inspect</a>, <a href="https://github.com/promptfoo/promptfoo" target="_blank" rel="noopener">promptfoo</a>, HarmBench. Frameworks worth tracking: the OWASP AI Testing Guide, NIST's control overlays for AI systems (COSAiS) and the AIUC-1 standard.</p>
+      <div class="note"><span class="lbl">Practise</span><p>Runnable <b>assurance-lab</b> (<a href="assurance-lab.zip" download>zip</a>): seven model versions with known flaws, a naive gate that ships all the bad ones, a rigorous gate that blocks them, an assurance-case generator and a CUSUM monitor. Academy <a href="academy.html#/level/29" target="_blank" rel="noopener">Level 29</a> · Attack Range <a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-27" target="_blank" rel="noopener">Module 27</a>.</p></div>
+    </section>
+
+    <section id="casebook">
+      <div class="eyebrow">Advanced tracks</div>
+      <h2 class="sec">CVE casebook &amp; real incidents</h2>
+      <p>Every class in this manual has shipped in a real product. Read each advisory for five things: affected versions, preconditions, root cause, fix and how you'd detect exploitation.</p>
+      <table>
+        <tr><th>Case</th><th>Class</th><th>Root cause</th></tr>
+        <tr><td>LangChain LLMMathChain, CVE-2023-29374</td><td>Model output to code</td><td>Model output passed to Python exec</td></tr>
+        <tr><td>Ollama Probllama, CVE-2024-37032</td><td>Path traversal</td><td>Registry digest used as a filename</td></tr>
+        <tr><td>Ray ShadowRay, CVE-2023-48022</td><td>Missing authentication</td><td>Jobs API runs any command for anyone</td></tr>
+        <tr><td>vLLM Mooncake, CVE-2025-32444</td><td>Deserialisation</td><td>pickle over ZeroMQ on all interfaces</td></tr>
+        <tr><td>mcp-remote, CVE-2025-6514</td><td>Command injection</td><td>Server's OAuth URL handed to a shell</td></tr>
+        <tr><td>Cursor CurXecute, CVE-2025-54135</td><td>Injection to config write</td><td>Agent could write MCP config that auto-ran</td></tr>
+        <tr><td>Microsoft 365 Copilot EchoLeak, CVE-2025-32711</td><td>Zero-click exfiltration</td><td>Outside email retrieved; reference-style image link bypassed filters</td></tr>
+        <tr><td>Amazon Q extension, CVE-2025-8217</td><td>Supply chain</td><td>Malicious prompt merged into a release</td></tr>
+      </table>
+      <p>Many incidents have no CVE at all: the ChatGPT redis-py bug that showed other users' titles (2023), Samsung staff pasting source code (2023), Air Canada held to its chatbot's invented refund policy (2024), Slack AI private-channel exfiltration (2024), DeepSeek's exposed database (2025), Replit's agent deleting a production database (2025) and the s1ngularity attack that used AI CLIs to hunt secrets (2025). The 2026 run of coding-agent advisories is good practice material: each is one of these classes in a new product.</p>
+      <p><b>Chains, not bugs.</b> Real intrusions have more than one route to each goal. Fixing the most visible stage rarely ends the chain; map every route and close the cheapest door on each, then add defence in depth such as a scoped key that makes theft worthless.</p>
+      <div class="note"><span class="lbl">Practise</span><p>Runnable <b>cve-casebook-lab</b> (<a href="cve-casebook-lab.zip" download>zip</a>): each CVE as a vulnerable and patched model with an exploit and tests, nine sourced incidents, and the AcmeAssist full-chain capstone with a cheapest-fix-set optimiser. Academy <a href="academy.html#/level/30" target="_blank" rel="noopener">Level 30</a> · Attack Range <a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-28" target="_blank" rel="noopener">Module 28</a>.</p></div>
+    </section>
+
+    <section id="program">
+      <div class="eyebrow">Advanced tracks</div>
+      <h2 class="sec">Careers &amp; running an AI security program</h2>
+      <p><b>Getting hired.</b> AI security roles cluster into eight shapes: AI security engineer, AI red teamer, ML platform (MLSecOps) engineer, AI detection and response engineer, AI GRC analyst, AI security architect, AI security researcher and head of AI security. Each has a classic-security on-ramp and one portfolio artefact that gets interviews, such as a disclosed finding, a hardened reference deployment or a detection pack. Interviews test whether you can explain why prompt injection isn't solved, design a control that doesn't depend on the model, and report a non-deterministic finding properly.</p>
+      <p><b>Running the program.</b></p>
+      <ul>
+        <li><b>Inventory first.</b> You can't secure systems you don't know about. Record every AI system with an owner, its data, its tools and its risk tier.</li>
+        <li><b>Tier at intake.</b> Tier 1 if the system reads outsider content and can act, is an EU AI Act Annex III use, or handles restricted data; tier 3 if it's internal, read-only and has no personal data; tier 2 otherwise. Tier 1 and 2 systems get a threat model and an eval gate before launch.</li>
+        <li><b>Hub and spoke.</b> A small central team owns standards, tooling and red teaming; champions in product teams own their systems.</li>
+        <li><b>Measure maturity.</b> Score eight domains (governance, inventory, secure design, testing, detection and response, supply chain, data and privacy, people) against the <a href="https://owasp.org/projects/ai-maturity-assessment" target="_blank" rel="noopener">OWASP AI Maturity Assessment</a>, <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST AI RMF</a> or the <a href="https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1" target="_blank" rel="noopener">CSA AI Controls Matrix</a>, and work the lowest scores first.</li>
+        <li><b>Report three numbers.</b> Coverage (% of AI systems inventoried with an owner), prevention (% of tier 1 and 2 systems behind an eval gate) and response (mean days to close critical and high findings). Counts of blocked attacks move with attacker interest, not with your program.</li>
+        <li><b>The first 90 days.</b> Inventory and intake in month one, minimum standard and the first eval gates in month two, detection and an incident tabletop in month three.</li>
+      </ul>
+      <div class="note"><span class="lbl">Practise</span><p><b>program-kit</b> (<a href="program-kit.zip" download>zip</a>): a maturity assessment with a ranked roadmap, KPIs and a board report generated from an inventory, role gap analysis, a scored interview bank and five templates (charter, intake, minimum standard, RACI, 90-day plan). Academy <a href="academy.html#/level/31" target="_blank" rel="noopener">Level 31</a> · Attack Range <a href="https://claude.ai/artifact/FuyCgpR7jSY2T7j3pYGhHb#stage-29" target="_blank" rel="noopener">Module 29</a>.</p></div>
     </section>
 
     <section id="labs">

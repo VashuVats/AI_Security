@@ -8,8 +8,8 @@ It takes a security analyst from zero AI knowledge to AI security engineer.
 | Page | What it is |
 | --- | --- |
 | [`index.html`](index.html) | **AI Security Field Manual**: the reference guide. Threat models, attack classes (prompt injection, jailbreaks, data and model poisoning, agent/tool abuse, supply chain, RAG and parser attacks, and more), guardrails engineering, production AI security, defenses, and curated links to papers, frameworks and practice ranges. |
-| [`academy.html`](academy.html) | **AI Security Academy**: a learning path of eighteen core levels in five units, plus a sixth unit of eight specialist tracks (Levels 18 to 25: detection and monitoring, GRC, data-pipeline security, supply chain and MLSecOps, RAG security, privacy, red-team methodology, AI incident response) that open after Level 11. Each level has Learn, Watch, Practice and Checkpoint sections, with quizzes that unlock the next level. Unit content lives in [`academy/`](academy/), and each level's Jupyter notebook is in [`academy/notebooks/`](academy/notebooks/). |
-| [`attack-range.html`](attack-range.html) | **AI Attack Range**: an interactive lab UI. Work through modules step by step (including Modules 17 to 22: guardrails, production security, agent autonomy, RAG access control, poisoning and the capstone), read the theory, then try the matching lab. |
+| [`academy.html`](academy.html) | **AI Security Academy**: a learning path of eighteen core levels in five units, plus a sixth unit of eight specialist tracks (Levels 18 to 25: detection and monitoring, GRC, data-pipeline security, supply chain and MLSecOps, RAG security, privacy, red-team methodology, AI incident response) and a seventh unit of six advanced tracks (Levels 26 to 31: multi-agent systems and memory, inference infrastructure, economics and abuse, evaluation and assurance, a CVE casebook with a full-chain capstone, and careers and the AI security program), all opening after Level 11. Each level has Learn, Watch, Practice and Checkpoint sections, with quizzes that unlock the next level. Unit content lives in [`academy/`](academy/), and each level's Jupyter notebook is in [`academy/notebooks/`](academy/notebooks/). |
+| [`attack-range.html`](attack-range.html) | **AI Attack Range**: an interactive lab UI. Work through modules step by step (including Modules 17 to 22: guardrails, production security, agent autonomy, RAG access control, poisoning and the capstone; Module 23 with one lab per specialist track; and Modules 24 to 29 for the advanced tracks), read the theory, then try the matching lab. |
 | [`ai-tprm.html`](ai-tprm.html) | **AI Third-Party Risk Management**: a guide and toolkit for assessing AI vendors and models. |
 
 All pages are single HTML files with inline CSS and JS (the Academy also loads `academy/unit-*.js`). There is no build step.
@@ -34,6 +34,12 @@ Each lab is a small Python project with a README, a write-up template, an attack
 | [`privacy-lab/`](privacy-lab/) | Membership inference (loss and LiRA), attribute inference, extraction and canary exposure, then DP-SGD with a real privacy accountant. Academy Level 23. |
 | [`redteam-kit/`](redteam-kit/) | Scope, plan, measure (Wilson intervals), score (OWASP AIVSS) and report an AI red-team engagement, with templates and a sample report. Academy Level 24. |
 | [`ai-ir-lab/`](ai-ir-lab/) | Contain three AI incidents with targeted levers (tool kill switches, token revocation, signed rollback, KB quarantine), forensics and six runbooks. Academy Level 25. |
+| [`swarm-guard-lab/`](swarm-guard-lab/) | Four agents on a bus with shared memory: message forgery, prompt infection, memory poisoning, tool-chain exfiltration, confused deputy and runaway autonomy against six switchable controls. Academy Level 26. |
+| [`inference-infra-lab/`](inference-infra-lab/) | A multi-tenant inference server: digest traversal, pickle deserialisation, prefix-cache timing, GPU leftovers, streaming side channels and adapter theft, plus a deployment scanner with a CVE table. Academy Level 27. |
+| [`abuse-economics-lab/`](abuse-economics-lab/) | A metering gateway against six cost attacks (context flood, output amplification, reasoning decoys, agent loops, LLMjacking, free-tier farming), with spend measured off, on and ablated. Academy Level 28. |
+| [`assurance-lab/`](assurance-lab/) | Release gates that can and can't be fooled: Wilson intervals, non-inferiority, contamination, utility, scorer kappa, an assurance-case generator and CUSUM monitoring. Academy Level 29. |
+| [`cve-casebook-lab/`](cve-casebook-lab/) | Eight real AI CVEs as vulnerable and patched models with exploits and tests, nine sourced incidents, and the AcmeAssist full-chain capstone with a cheapest-fix-set optimiser. Academy Level 30. |
+| [`program-kit/`](program-kit/) | Run an AI security program and get hired into one: maturity assessment and roadmap, KPIs and a board report from an inventory, role gaps, a scored interview bank and five templates. Academy Level 31. |
 
 Typical setup for a lab:
 
@@ -48,7 +54,7 @@ See each lab's README for its attacks, defences and exercises.
 
 ## Other material
 
-- [`research/`](research/): research briefs with sources (agents, guardrails, production, RAG poisoning, and the eight specialist tracks).
+- [`research/`](research/): research briefs with sources (agents, guardrails, production, RAG poisoning, the eight specialist tracks, and the six advanced tracks in [`research/advanced-tracks.md`](research/advanced-tracks.md)).
 - [`roadmap-gap-analysis.md`](roadmap-gap-analysis.md): how the site maps to a six-module AI Security Engineer plan.
 - [`academy/_build/`](academy/_build/): sources used to build the Academy unit files and lab snippets.
 - [`screenshots/`](screenshots/): views of each page across design iterations.

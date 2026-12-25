@@ -1,0 +1,22 @@
+{"org": "Acme Fintech", "quarter": "Q4 2026", "fte": 1, "incidents": 2, "exceptions_expiring": 3,
+ "decision": "approve a central LLM gateway with per-key budgets (abuse-economics-lab findings)",
+ "systems": [
+  {"name": "support-bot", "owner": "cx-eng", "tier": 1, "threat_model": true, "eval_gate": true, "telemetry": true, "runbook": true},
+  {"name": "kyc-doc-extractor", "owner": "risk-eng", "tier": 1, "threat_model": true, "eval_gate": false, "telemetry": true, "runbook": false},
+  {"name": "credit-memo-writer", "owner": "lending", "tier": 1, "threat_model": false, "eval_gate": false, "telemetry": false},
+  {"name": "code-assistant", "owner": "platform", "tier": 2, "threat_model": true, "eval_gate": false, "telemetry": true},
+  {"name": "soc-triage-agent", "owner": "secops", "tier": 2, "threat_model": true, "eval_gate": true, "telemetry": true},
+  {"name": "hr-faq", "owner": "people-ops", "tier": 3, "telemetry": false},
+  {"name": "marketing-copy", "owner": "", "tier": 3},
+  {"name": "sales-email-agent", "owner": "sales-ops", "tier": 2, "threat_model": false, "eval_gate": false, "telemetry": false},
+  {"name": "fraud-scoring", "owner": "risk-eng", "tier": 1, "threat_model": true, "eval_gate": true, "telemetry": true, "runbook": true},
+  {"name": "meeting-notes", "owner": "", "tier": null},
+  {"name": "contract-review", "owner": "legal", "tier": 2, "threat_model": false, "eval_gate": false, "telemetry": true},
+  {"name": "internal-search", "owner": "it", "tier": 2, "threat_model": true, "eval_gate": false, "telemetry": true}
+ ],
+ "findings": [
+  {"id": "F-1", "system": "support-bot", "severity": "critical", "closed": true, "days_open": 9},
+  {"id": "F-2", "system": "kyc-doc-extractor", "severity": "high", "closed": true, "days_open": 21},
+  {"id": "F-3", "system": "credit-memo-writer", "severity": "critical", "closed": false, "days_open": 40},
+  {"id": "F-4", "system": "sales-email-agent", "severity": "high", "closed": true, "days_open": 30}
+ ]}

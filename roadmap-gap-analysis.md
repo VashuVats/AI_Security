@@ -153,3 +153,19 @@ The two topics that were researched but never built in are now covered everywher
 | `soc-agent-lab/` | L12, L13, L15, Module 16: LLM triage, 4 attacks, scorecard, Sigma gate | 12 |
 
 Each academy level these labs support now ends with a practice step that links its lab, and Level 17 has a portfolio table of all six.
+
+## Update, December 2026: seven more tracks
+
+A second gap review found seven areas still thin. All seven are now built in, in the same style as the specialist tracks:
+
+| Gap | Academy | Attack Range | Field Manual | Runnable lab | Tests |
+|---|---|---|---|---|---|
+| Hands-on labs for the eight Unit 6 tracks | Levels 18–25 link them | Module 23 (8 labs) | existing sections | the eight Unit 6 labs | — |
+| Multi-agent systems and memory | Level 26 | Module 24 (3 labs) | `#ma-sec` | `swarm-guard-lab/` | 22 |
+| Inference servers, GPUs and tenant isolation | Level 27 | Module 25 (3 labs) | `#infer-sec` | `inference-infra-lab/` | 24 |
+| Economics and abuse | Level 28 | Module 26 (3 labs) | `#econ-sec` | `abuse-economics-lab/` | 27 |
+| Evaluation and assurance | Level 29 | Module 27 (2 labs) | `#assure-sec` | `assurance-lab/` | 13 |
+| CVE casebook, incidents and a full-chain capstone | Level 30 | Module 28 (3 labs) | `#casebook` | `cve-casebook-lab/` | 37 |
+| Careers and running an AI security program | Level 31 | Module 29 (2 labs) | `#program` | `program-kit/` | 6 |
+
+Each new Academy level has a Jupyter notebook generated from the tested lab code. Sources are in `research/advanced-tracks.md`.
