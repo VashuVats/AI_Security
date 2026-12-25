@@ -14,6 +14,19 @@ It takes a security analyst from zero AI knowledge to AI security engineer.
 
 All pages are single HTML files with inline CSS and JS (the Academy also loads `academy/unit-*.js`). There is no build step.
 
+### Deep dives
+
+Every module has an in-depth layer on top of the breadth-first material. It is optional and never blocks progress.
+
+| Where | What you get | Files |
+| --- | --- | --- |
+| Academy, all 40 levels | A **Deep dive** room per level: two in-depth chapters with code and worked numbers, a five-phase graded scenario, an eight-question weighted exam, a practical task with a four-level rubric, and instructor notes. Grade = scenario 30% + exam 40% + rubric 30%, banded A to F. | [`academy/deep-core.js`](academy/deep-core.js), [`academy/deep-1.js`](academy/deep-1.js) to [`academy/deep-8.js`](academy/deep-8.js) |
+| Attack Range, all 29 modules | A fifth **Deep dive** step: a scoped engagement (scope, out of scope, objectives), the kill chain with evidence to capture, six graded challenges (bronze, silver, gold; 100 points with time estimates), the defender's view with a verification metric, common mistakes, interview prep and a self-scored write-up rubric. Grade = 60% challenges + 40% rubric. | [`attack-range-deep.js`](attack-range-deep.js) to [`attack-range-deep-4.js`](attack-range-deep-4.js) |
+| All 28 labs and kits | A `DEEP_DIVE.md` in each folder: a realistic engagement, a guided walkthrough with the output you should see, six graded challenges, scoring bands, a write-up rubric and instructor notes. Included in each zip. | `*/DEEP_DIVE.md` |
+| Field Manual, all 66 sections | A collapsible **Deep dive** panel: a worked scenario with what good looks like, an implementation checklist, a way to test it yourself, a self-check with answers, and links into the Academy, Attack Range and labs. | [`index-deep.js`](index-deep.js) to [`index-deep-3.js`](index-deep-3.js) |
+
+Progress and grades are stored in your browser's local storage only.
+
 ## Hands-on labs
 
 Each lab is a small Python project with a README, a write-up template, an attack suite and tests. A zipped copy sits next to each folder for download from the site.
