@@ -3,7 +3,7 @@
 **Hands-on lab for:** Academy Level 28 (Economics and abuse), the Field Manual's *Cost attacks &
 quota security* section, and Attack Range Module 26.
 
-An LLM feature is a meter that anyone who can reach it can spin. OWASP calls it LLM10:2025
+An LLM feature is a meter that anyone who can reach it can spin. OWASP calls it LLM06:2026 (LLM10:2025)
 *Unbounded Consumption* (LLM06 in the 2026 numbering); finance calls it a surprise invoice. This lab
 gives you an LLM API gateway that meters, limits and bills every request, one hour of realistic
 benign traffic, and six ways to run up the bill. You measure the attacker-driven spend with each

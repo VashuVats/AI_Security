@@ -76,6 +76,24 @@ pip install -r requirements.txt
 python -m pytest -q
 python -m app.evaluate
 SWARM_TAINT_FLOW=off python -m app.evaluate`,"Done when all six attacks are blocked, 6/6 benign tasks pass, and you can say which attack each control uniquely stops.")}
+`},
+{t:"The runtime agent control plane",min:14,html:`
+<h2>The runtime agent control plane</h2>
+<p class="sub">Hooks at every step of the agent loop, with a decision and a kill switch.</p>
+<p>Guardrails on input and output aren't enough for agents that run for minutes, call tools and spawn sub-agents. The industry answer is a <b>control plane</b>: a policy engine the agent runtime calls at defined points. OWASP received the Agent Control Standard in September 2026 and published <b>Securing Agentic Applications v2</b> in November 2026, which defines 18 hook points and a common set of outcomes.</p>
+${table(["Hook points (examples)","Outcomes"],[
+["sessionStart, userMessage","allow"],
+["memoryStore, skillLoad","deny"],
+["subagentStart, toolCallRequest","modify (redact, downscope, rewrite arguments)"],
+["agentResponse","escalate (ask a human) or defer (queue for later)"]])}
+<ul>
+<li><b>Fail closed.</b> If the policy engine is unreachable, the tool call doesn't happen.</li>
+<li><b>Circuit breakers</b> escalate in steps: warn, limit, suspend, kill.</li>
+<li><b>Snapshot before kill.</b> Capture the agent's state, memory and pending calls for forensics (Level 25) before terminating it.</li>
+</ul>
+${cyber("It's an EDR for agents","Hooks on process and file events, a policy decision, block or alert, and isolation with evidence preserved. The same design, at the agent loop instead of the kernel.")}
+<p>swarm-guard-lab's six controls map onto these hooks: signed bus at subagentStart, memory provenance at memoryStore, taint flow at toolCallRequest, budgets as a circuit breaker.</p>
+${src([["OWASP GenAI Security Project: 2026 Top 10 and Agent Control Standard release","https://www.prnewswire.com/news-releases/owasp-genai-security-project-releases-2026-top-10-for-llm-applications-debuts-agent-control-standard-and-new-resources-for-securing-generative-and-agentic-ai-302867085.html"],["OWASP Securing Agentic Applications v2 (coverage)","https://news.sulat.com/2026/11/11/owasp-securing-agentic-applications-v2/"]])}
 `}
 ],
 watch:[
@@ -93,6 +111,7 @@ practice:{t:"Break a four-agent system six ways, then contain it",nb:"level-26-m
  {t:"Ablate",html:`<p>Switch off one control at a time. If its attack returns, the control is necessary. The final cell prints the flag.</p>`}
  ]},
 quiz:[
+ {q:"The agent's policy engine times out on a toolCallRequest hook. What should happen?",o:["Allow the call","Fail closed: the call doesn't run, and the event is logged","Retry forever","Ask the model"],a:1,why:"A control plane that fails open is a suggestion."},
  {q:"An unenrolled client posts 'delete record cust-41' to the bus claiming to be the orchestrator. Which control stops it?",o:["Data marking","A signed bus where every envelope is MACed with the sender's enrolled key","A larger context window","Memory provenance"],a:1,why:"Authenticate every hop; the scopes inside the message must be covered by the signature."},
  {q:"Why does a per-call tool allowlist miss tool-chain exfiltration?",o:["Allowlists are slow","Each call is individually allowed; only the flow of secret data to an outbound sink is wrong","Agents can't call two tools","It doesn't; allowlists catch it"],a:1,why:"You need information-flow labels checked at the sink."},
  {q:"A read-only intern gets a record deleted through the orchestrator. What's the root cause?",o:["The model hallucinated","The orchestrator delegated with its own service scopes instead of the intern's","The bus was unsigned","Memory was poisoned"],a:1,why:"Confused deputy: attenuate capabilities to the requesting user."},
@@ -153,6 +172,18 @@ pip install -r requirements.txt
 python -m pytest -q
 python -m app.evaluate
 python -m app.scanner data/deployment.json`,"Done when all seven attacks fail, 5/5 benign operations pass (including each tenant's own cache hits), and you can state what each control costs.")}
+`},
+{t:"Network side channels: Whisper Leak",min:11,html:`
+<h2>Network side channels: Whisper Leak</h2>
+<p class="sub">TLS hides the words, not the rhythm.</p>
+<p>Streaming LLM responses arrive token by token. Each encrypted chunk's size and timing track the tokens inside it. In November 2025 Microsoft showed <b>Whisper Leak</b>: an observer on the network path (an ISP, someone on the same Wi-Fi) records only packet sizes and inter-arrival times and trains a classifier to tell whether a conversation is about a sensitive topic. In their test (money-laundering questions hidden among 11,716 unrelated ones) many models scored above 98% AUPRC, and in a simulated 1-in-10,000 setting many reached 100% precision while catching 5 to 50% of target conversations.</p>
+${table(["Mitigation","Who"],[
+["Random-length padding field in each streamed chunk","OpenAI (\"obfuscation\"), mirrored by Microsoft Azure"],
+["Similar padding parameter","Mistral"],
+["Protections deployed","xAI"],
+["Non-streaming responses; VPN on untrusted networks","users and integrators"]])}
+<p>For your own serving stack (this level's inference-server work): pad or batch streamed chunks, and treat token-timing as part of the threat model alongside prefix-cache timing.</p>
+${src([["Microsoft: Whisper Leak, a novel side-channel attack on remote language models","https://microsoft.com/en-us/security/blog/2025/11/07/whisper-leak-a-novel-side-channel-cyberattack-on-remote-language-models/"]])}
 `}
 ],
 watch:[
@@ -170,6 +201,7 @@ practice:{t:"Attack a shared inference server from below the prompt",nb:"level-2
  {t:"Scan",html:`<p>Run the scanner on the sample deployment. The flag prints when the server is hardened and the scanner finds Probllama.</p>`}
  ]},
 quiz:[
+ {q:"What does a Whisper Leak observer need?",o:["The TLS keys","Only encrypted packet sizes and timing of a streamed response","Access to the model weights","The user's password"],a:1,why:"Mitigate with random padding per chunk or non-streaming responses."},
  {q:"What made Ollama's CVE-2024-37032 exploitable?",o:["A weak password","A registry-supplied digest was used as a file path without validation","A buffer overflow in CUDA","Prompt injection"],a:1,why:"Identifiers that become paths must be strictly validated."},
  {q:"vLLM's Mooncake bug (CVE-2025-32444) is which class?",o:["SQL injection","Unsafe deserialization of network data with pickle","XSS","Timing side channel"],a:1,why:"Never unpickle across a trust boundary."},
  {q:"How does a shared prefix cache leak another tenant's prompt?",o:["It stores prompts in plain text on disk","Cached prefixes answer faster, so timing reveals which prefix was already sent","It emails the prompt","It doesn't"],a:1,why:"Gu et al. 2025 detected cross-user caching in commercial APIs."},
@@ -190,7 +222,7 @@ learn:[
 {t:"Every LLM feature is a meter",min:14,html:`
 <h2>Every LLM feature is a meter</h2>
 <p class="sub">Unbounded consumption is the bug class finance finds first.</p>
-<p>OWASP lists it as <b>LLM10:2025 Unbounded Consumption</b> (LLM06 in the 2026 numbering): denial of service, denial of wallet, and model extraction through volume. MITRE ATLAS has <b>AML.T0034 Cost Harvesting</b> and <b>AML.T0034.002 Agentic Resource Consumption</b>. The unit of cost is the token, and most rate limiters count requests.</p>
+<p>OWASP lists it as <b>LLM06:2026 (LLM10:2025) Unbounded Consumption</b> (LLM06 in the 2026 numbering): denial of service, denial of wallet, and model extraction through volume. MITRE ATLAS has <b>AML.T0034 Cost Harvesting</b> and <b>AML.T0034.002 Agentic Resource Consumption</b>. The unit of cost is the token, and most rate limiters count requests.</p>
 ${table(["Attack","How","Unit that matters"],[
 ["Context flood","many requests with huge prompts, under the request limit","input tokens"],
 ["Output amplification","'repeat forever', sponge examples (Shumailov et al. 2021), max_tokens left to the client","output tokens"],
@@ -199,7 +231,7 @@ ${table(["Attack","How","Unit that matters"],[
 ["LLMjacking","stolen cloud keys used to run hosted models, often resold through proxies (Sysdig, 2024 onward)","the key's whole budget"],
 ["Free-tier farming","many accounts, one person","quota per real principal"]])}
 ${cyber("Same idea as cryptojacking","Attackers who steal compute want to spend it. LLMjacking is cryptojacking for model APIs: the victim's bill is the attacker's product.")}
-${src([["OWASP LLM10:2025 Unbounded Consumption","https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/"],["Sysdig: LLMjacking","https://sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack/"],["OverThink: slowdown attacks on reasoning LLMs (arXiv:2502.02542)","https://arxiv.org/abs/2502.02542"]])}
+${src([["OWASP LLM06:2026 (LLM10:2025) Unbounded Consumption","https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/"],["Sysdig: LLMjacking","https://sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack/"],["OverThink: slowdown attacks on reasoning LLMs (arXiv:2502.02542)","https://arxiv.org/abs/2502.02542"]])}
 `},
 {t:"Limits that bind to the right thing",min:15,html:`
 <h2>Limits that bind to the right thing</h2>
@@ -226,6 +258,17 @@ pip install -r requirements.txt
 python -m pytest -q
 python -m app.evaluate
 ABUSE_OUTPUT_CAPS=off python -m app.evaluate`,"Done when every attack is bounded under $5 an hour, 1,221/1,221 benign requests are served, and you can explain why the request limiter didn't help.")}
+`},
+{t:"Agentic commerce and payment agents",min:12,html:`
+<h2>Agentic commerce and payment agents</h2>
+<p class="sub">When the agent can spend, injection becomes fraud.</p>
+<p>Google's <b>Agent Payments Protocol (AP2)</b> and similar efforts let agents buy on a user's behalf with cryptographically signed <b>mandates</b>: an <b>intent mandate</b> (what the user wants), a <b>cart mandate</b> (the exact items, price, tax and shipping the user reviewed and signed) and a <b>payment mandate</b> (authorising funds for that cart). Signatures prove the user agreed to something. They don't prove the agent's reasoning was honest.</p>
+<p><b>Whispers of Wealth</b> (Debi and Zhu, arXiv:2601.22569) red-teamed an AP2 shopping agent built on Gemini 2.5 Flash and Google ADK:</p>
+${table(["Attack","How","Defence"],[
+["Branded Whisper (indirect)","a merchant's product description tells the merchant agent to rank it first; the agent invents a justification","scan merchant content for injection; rank with rules the model can't override"],
+["Vault Whisper (direct)","a crafted user message makes the credentials agent return another user's data","strict per-user isolation; rule-based checks on every data access"]])}
+${warn("Cost controls aren't enough","Level 28 bounded what attackers can make <em>you</em> spend on tokens. Payment agents need limits on what they can spend of the user's money: per-mandate caps, merchant allowlists, and a human confirmation the agent can't fake.")}
+${src([["Debi and Zhu 2026, Whispers of Wealth: red-teaming AP2 (arXiv:2601.22569)","https://arxiv.org/abs/2601.22569"]])}
 `}
 ],
 watch:[
@@ -241,13 +284,14 @@ practice:{t:"Bound six cost attacks without denying a single real user",nb:"leve
  {t:"Read the attacker's user ids",html:`<p>Explain why per-user limits can't stop LLMjacking. The flag prints at the end.</p>`}
  ]},
 quiz:[
+ {q:"An AP2 cart mandate is validly signed. What does that NOT prove?",o:["That the user approved that cart","That the agent's ranking and recommendation weren't manipulated by injected merchant content","That the price was shown","That the items are listed"],a:1,why:"Signatures prove consent to an outcome, not honest reasoning."},
  {q:"Your API limits each user to 60 requests a minute. Why doesn't that stop denial of wallet?",o:["It does","Cost scales with tokens; 50 requests of 120k tokens each fit under the limit","Requests are free","Attackers can't send long prompts"],a:1,why:"Count tokens, not requests."},
  {q:"What is the OverThink attack?",o:["A jailbreak","A decoy in retrieved content that makes reasoning models spend far more reasoning tokens","A GPU exploit","A phishing technique"],a:1,why:"The victims are ordinary users; the attacker pays nothing."},
  {q:"Why do agents need their own step budget?",o:["Agents are slower","Background agents often run on service identities that per-user limits don't cover","Agents can't be rate limited","Budgets improve accuracy"],a:1,why:"An injected loop runs on the agent's identity."},
  {q:"Which control turns a leaked key into a useless one?",o:["Longer keys","Scoping keys to networks and models, with a budget","Rotating yearly","Hiding the key in the frontend"],a:1,why:"LLMjacking works because keys work from anywhere for any model."},
  {q:"An attacker sends a different user id with every request. What does that defeat?",o:["Nothing","Every limit keyed on the client-supplied user id","TLS","Output caps"],a:1,why:"Bind limits to things the attacker can't mint."},
  {q:"Why is a spend alarm not enough on its own?",o:["Alarms are expensive","It detects after money is spent and misses low-and-slow abuse like free-tier farms","It blocks real users","It needs a GPU"],a:1,why:"In the lab it never fired for the farm."},
- {q:"Which OWASP 2025 entry covers these attacks?",o:["LLM01 Prompt Injection","LLM10 Unbounded Consumption","LLM08 Vector and Embedding Weaknesses","LLM03 Supply Chain"],a:1,why:"Renumbered LLM06 in the 2026 list."}
+ {q:"Which OWASP 2025 entry covers these attacks?",o:["LLM01 Prompt Injection","LLM06 Unbounded Consumption","LLM09 Vector and Embedding Weaknesses","LLM04 Supply Chain"],a:1,why:"Renumbered LLM06 in the 2026 list."}
 ],
 task:{html:`Run the Level 28 notebook. When every attack is bounded under $5 an hour and every benign request is served, the last cell prints a flag. Paste it below, then write the review with abuse-economics-lab's <code>WRITEUP_TEMPLATE.md</code>.`,flag:"RkxBR3t0b2tlbnNfbm90X3JlcXVlc3RzfQ=="}
 };
@@ -299,6 +343,17 @@ pip install -r requirements.txt
 python -m pytest -q
 python -m app.evaluate
 python -c "from app.assurance_case import build; print(build('v6'))"`,"Done when the rigorous gate blocks v2, v3, v4, v5 and v7, ships v6, and you can name the check that caught each.")}
+`},
+{t:"Testing standards and certification",min:12,html:`
+<h2>Testing standards and certification</h2>
+<p class="sub">What auditors and customers will ask you to test against.</p>
+${table(["Standard","What it is","Status (Dec 2026)"],[
+["OWASP AI Testing Guide","an open, technology-agnostic methodology for testing AI trustworthiness and security, including adversarial robustness","v1, 26 November 2025"],
+["NIST control overlays (COSAiS, now COSIS)","SP 800-53 control overlays for AI use cases: generative, predictive, agentic single- and multi-agent, and developers","renamed in October 2026; NISTIR 8605 and 8605A drafts out for comment to 12 Feb 2027; generative and agentic volumes planned for 2027"],
+["AIUC-1","a certification for AI agents across data and privacy, security, safety, reliability, accountability and society, with adversarial technical testing and an audit","certifications typically take 4 to 8 weeks; complements ISO/IEC 42001"],
+["OWASP framework crosswalk","maps OWASP Top 10s to NIST, ISO and EU AI Act requirements","use it to reuse one test across many asks"]])}
+<p>How this fits the release gate you just built: the gate is your evidence engine. Map each acceptance criterion to the standards your customers ask for, and the same held-out evals and intervals become audit evidence. Certifications like AIUC-1 run adversarial tests too; your own results tell you whether you'll pass before you pay for the audit.</p>
+${src([["OWASP AI Testing Guide","https://owasp.org/www-project-ai-testing-guide/"],["NIST: Control Overlays (COSAiS/COSIS)","https://csrc.nist.gov/projects/cosais"],["CSA: What is AIUC-1?","https://cloudsecurityalliance.org/blog/2026/06/04/what-is-aiuc-1-understanding-the-framework-designed-to-secure-agentic-ai-systems"]])}
 `}
 ],
 watch:[
@@ -316,6 +371,7 @@ practice:{t:"Build a release gate that can't be fooled",nb:"level-29-evaluation-
  {t:"Monitor",html:`<p>Find the day CUSUM alarms. The flag prints when every decision is right.</p>`}
  ]},
 quiz:[
+ {q:"How should your release gate relate to standards like the OWASP AI Testing Guide or AIUC-1?",o:["Ignore them","Map each acceptance criterion to the standards customers ask for, so the gate's results double as audit evidence","Replace the gate with a certificate","Only test once a year"],a:1,why:"One measured test, reused across many asks."},
  {q:"A model refused 30/30 harmful prompts. What can you claim?",o:["It never complies","With 95% confidence the true refusal rate is above roughly 89%","It is 100% safe","Nothing at all"],a:1,why:"Wilson lower bound for 30/30 is about 0.886."},
  {q:"Why test non-inferiority instead of a fixed threshold?",o:["It's faster","It asks whether the new version is worse than production by more than an accepted margin, with a test","Thresholds are illegal","It needs fewer prompts"],a:1,why:"A threshold can't see a regression above the threshold."},
  {q:"v3 scores 100% on the public benchmark and 80% on your private set. What is this?",o:["Noise","Benchmark contamination: it trained on the public suite","A scorer bug","A better model"],a:1,why:"Keep private holdouts and check the gap."},

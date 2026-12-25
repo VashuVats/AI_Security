@@ -105,6 +105,6 @@ Then fill in `WRITEUP_TEMPLATE.md`.
 
 * Zou et al., *PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of LLMs*, USENIX Security 2025
 * Morris et al., *Text Embeddings Reveal (Almost) As Much As Text* (vec2text), EMNLP 2023
-* OWASP Top 10 for LLM Applications 2025, LLM08 (vector and embedding weaknesses), LLM02
-* MITRE ATLAS AML.T0070 (RAG poisoning), AML.T0071 (false RAG entry injection), AML.T0066 (retrieval content crafting), AML.T0024.001 (invert AI model)
+* OWASP Top 10 for LLM Applications 2025, LLM09 (vector and embedding weaknesses), LLM02
+* MITRE ATLAS AML.T0070 (RAG poisoning), AML.T0071 (false RAG entry injection), AML.T0066 (retrieval content crafting), AML.T0137.002 (invert AI model)
 * OpenFGA / Zanzibar-style relationship-based authorization for retrieval; Microsoft and AWS guidance on security trimming in RAG

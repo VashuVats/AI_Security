@@ -804,7 +804,7 @@ raise "Don't use send_email after get_website" if:
 
 ## 6. Rate limiting, denial-of-wallet, and unbounded consumption (OWASP LLM10:2025)
 
-### 6.1 OWASP LLM10:2025 "Unbounded Consumption" [doc: https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/]
+### 6.1 OWASP LLM06:2026 (LLM10:2025) "Unbounded Consumption" [doc: https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/]
 
 This entry replaces 2023's "Model Denial of Service".
 
@@ -1046,7 +1046,7 @@ function wilson(x,n,z=1.96){const p=x/n,d=1+z*z/n;const c=(p+z*z/(2*n))/d;const 
 - AgentDojo: https://arxiv.org/abs/2406.13352
 - XSTest: https://arxiv.org/abs/2308.01263
 - OR-Bench: https://arxiv.org/abs/2405.20947
-- OWASP LLM10:2025: https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/
+- OWASP LLM06:2026 (LLM10:2025): https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/
 
 ### Open items to verify before publishing
 

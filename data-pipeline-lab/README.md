@@ -121,5 +121,5 @@ Then fill in `WRITEUP_TEMPLATE.md`.
 * Wan et al., *Poisoning Language Models During Instruction Tuning*, ICML 2023
 * Gebru et al., *Datasheets for Datasets* (2021) · Data Provenance Initiative (2023-)
 * NIST AI 100-2 E2025, *Adversarial Machine Learning: A Taxonomy and Terminology*
-* MITRE ATLAS AML.T0020 (poison training data), AML.T0019 (publish poisoned datasets), AML.T0059 (erode dataset integrity); mitigations AML.M0007 (sanitize training data), AML.M0025 (maintain AI dataset provenance)
-* OWASP Top 10 for LLM Applications 2025, LLM04 (data and model poisoning), LLM02 (sensitive information disclosure)
+* MITRE ATLAS AML.T0020 (poison training data), AML.T0115.000 (publish poisoned AI artifacts: datasets), AML.T0059 (erode dataset integrity); mitigations AML.M0007 (sanitize training data), AML.M0025 (maintain AI dataset provenance)
+* OWASP Top 10 for LLM Applications 2025, LLM05 (data and model poisoning), LLM02 (sensitive information disclosure)

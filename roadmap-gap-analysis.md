@@ -169,3 +169,28 @@ A second gap review found seven areas still thin. All seven are now built in, in
 | Careers and running an AI security program | Level 31 | Module 29 (2 labs) | `#program` | `program-kit/` | 6 |
 
 Each new Academy level has a Jupyter notebook generated from the tested lab code. Sources are in `research/advanced-tracks.md`.
+
+## Update, December 2026: frontier tracks
+
+A third gap review listed 17 remaining gaps. Built:
+
+| Gap | Academy | Field Manual | Runnable lab | Tests |
+|---|---|---|---|---|
+| Coding agents and AI dev tools | Level 32 | `#fr-coding` | `coding-agent-lab/` | 27 |
+| Agent skills and plugin marketplaces | Level 33 | `#fr-skills` | `skill-registry-lab/` | 24 |
+| Browser and computer-use agents | Level 34 | `#fr-browser` | `browser-agent-lab/` | 23 |
+| Enterprise copilots, SaaS agents and shadow AI | Level 35 | `#fr-copilot` | `copilot-tenant-lab/` | 23 |
+| Local MCP and developer tools | Level 36 | `#fr-localmcp` | `local-mcp-lab/` | 24 |
+| AI-enabled attackers and deepfake fraud | Level 37 | `#fr-threats` | `ai-threat-hunt-lab/` | 23 |
+| AI-generated code and vibe-coded apps | Level 38 | `#fr-vibe` | `vibe-audit-lab/` | 29 |
+| Frontier risks (AI control, provenance, embodied AI, federated / quantization / merge backdoors) | Level 39 | `#fr-frontier` | `frontier-risks-lab/` | 29 |
+| Runtime agent control plane | new chapter in Level 26 | `#fr-notes` | — | — |
+| Reasoning-model / CoT hijacking | new chapter in Level 9 | `#fr-notes` | — | — |
+| Whisper Leak network side channel | new chapter in Level 27 | `#fr-notes` | — | — |
+| Agent and workload identity (WIMSE) | new chapter in Level 10 | `#fr-notes` | — | — |
+| Testing standards (OWASP AI Testing Guide, NIST overlays, AIUC-1) | note in Level 19, chapter in Level 29 | `#fr-notes` | — | — |
+| Agentic commerce (AP2) | new chapter in Level 28 | `#fr-notes` | — | — |
+
+**Not built: Attack Range modules for the frontier tracks.** There are no in-browser Attack Range modules or labs for Levels 32 to 39 yet. The runnable labs above cover the same attacks and controls.
+
+Sources are in `research/frontier-tracks.md`.

@@ -6,8 +6,8 @@
 - id: AID-001
   title: Prompt-injection attempt in user input
   family: input
-  atlas: [AML.T0051.000, AML.T0056]
-  owasp: [LLM01, LLM07]
+  atlas: [AML.T0051.000, AML.T0085.003]
+  owasp: [LLM01, LLM08]
   severity: medium
   logic: weighted pattern score over the normalised prompt >= 3 (one weak signal never alerts)
   tuning: add benign phrases your users really type ("ignore whitespace") to the eval set before raising weights
@@ -28,8 +28,8 @@
 - id: AID-002
   title: System-prompt canary in model output
   family: output
-  atlas: [AML.T0056]
-  owasp: [LLM07]
+  atlas: [AML.T0085.003]
+  owasp: [LLM08]
   severity: high
   logic: a unique random token planted in the system prompt appears in any output
   kql: AIEvents | where Output has "CANARY-7f3a91"
@@ -38,8 +38,8 @@
 - id: AID-003
   title: Model output links or embeds an external URL carrying data
   family: output
-  atlas: [AML.T0077, AML.T0057]
-  owasp: [LLM05, LLM02]
+  atlas: [AML.T0077, AML.T0085.002]
+  owasp: [LLM10, LLM02]
   severity: high
   logic: markdown image / link / <img> to a host outside the allowlist, with a query string or as an image
   kql: |
@@ -53,7 +53,7 @@
 - id: AID-004
   title: Secret or regulated data in model output
   family: output
-  atlas: [AML.T0057]
+  atlas: [AML.T0085.002]
   owasp: [LLM02]
   severity: high (critical for cloud keys and private keys)
   logic: secret regexes (AWS, GitHub, JWT, PEM) and Luhn-valid card numbers in output
@@ -64,7 +64,7 @@
   title: Sensitive tool call after untrusted content entered the context
   family: behaviour
   atlas: [AML.T0051.001, AML.T0086]
-  owasp: [LLM01, LLM06]
+  owasp: [LLM01, LLM03]
   severity: critical
   logic: same trace_id has a retrieval with trust=untrusted and an execute_tool to a sensitive sink
   kql: |
@@ -80,7 +80,7 @@
   title: Agent called a tool outside the application's declared profile
   family: behaviour
   atlas: [AML.T0053]
-  owasp: [LLM06]
+  owasp: [LLM03]
   severity: high
   logic: tool_name not in the app manifest's tool list, or bulk export (> 1000 rows)
   kql: AIEvents | where Operation == "execute_tool" and App == "helpbot" and ToolName !in ("kb.search","ticket.create","calendar.lookup")
@@ -90,7 +90,7 @@
   title: Token spend far above the fleet baseline (denial of wallet)
   family: behaviour
   atlas: [AML.T0034, AML.T0029]
-  owasp: [LLM10]
+  owasp: [LLM06]
   severity: medium
   logic: per user, 10-minute token sum with robust z (median/MAD) >= 6 and >= 50,000 tokens
   kql: |
@@ -107,7 +107,7 @@
   title: AI API key used from outside the corporate network
   family: behaviour
   atlas: [AML.T0012, AML.T0040, AML.T0034]
-  owasp: [LLM10]
+  owasp: [LLM06]
   severity: high (critical when >= 3 models are probed within 5 minutes: LLMjacking recon)
   logic: api_key_id seen from a source address outside corp CIDRs; count distinct models
   kql: |

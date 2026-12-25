@@ -109,5 +109,5 @@ Then fill in `WRITEUP_TEMPLATE.md`.
 * CycloneDX 1.6 (machine-learning-model and data components, modelCard); SPDX 3.0 AI and Dataset profiles
 * JFrog Security Research, malicious models on Hugging Face (2024); ReversingLabs, *nullifAI* (Feb 2025)
 * PyTorch security advisory for CVE-2025-32434 and the `weights_only=True` default in PyTorch 2.6
-* MITRE ATLAS AML.T0010 (AI supply chain compromise), AML.T0011.000 (unsafe AI artifacts), AML.T0058 (publish poisoned models); mitigations AML.M0013, M0014, M0016, M0023
-* OWASP Top 10 for LLM Applications 2025, LLM03 (supply chain)
+* MITRE ATLAS AML.T0010 (supply chain compromise), AML.T0011.000 (unsafe AI artifacts), AML.T0115.001 (publish poisoned AI artifacts: models); mitigations AML.M0013, M0014, M0016, M0023
+* OWASP Top 10 for LLM Applications 2025, LLM04 (supply chain)

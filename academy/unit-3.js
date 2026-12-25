@@ -50,23 +50,23 @@ ${src([["Simon Willison: The lethal trifecta for AI agents","https://simonwillis
 {t:"OWASP LLM and Agentic Top 10",min:14,html:`
 <h2>OWASP Top 10 for LLM and agentic applications</h2>
 <p class="sub">The shared vocabulary every AI security review, report and job interview uses.</p>
-<p>The <b>OWASP Top 10 for LLM Applications (2025)</b> is the starting checklist. Learn the ten names well enough to map any finding onto one:</p>
-<div class="tablewrap"><table class="stack"><thead><tr><th>ID</th><th>Risk</th><th>One-line meaning</th></tr></thead><tbody>
-<tr><td>LLM01</td><td>Prompt injection</td><td>Input (direct or via content the model reads) changes the model's behaviour against the developer's intent</td></tr>
-<tr><td>LLM02</td><td>Sensitive information disclosure</td><td>The model reveals personal data, secrets or confidential business data</td></tr>
-<tr><td>LLM03</td><td>Supply chain</td><td>Compromised models, datasets, adapters, libraries or plugins</td></tr>
-<tr><td>LLM04</td><td>Data and model poisoning</td><td>Manipulated training, fine-tuning or embedding data plants bias or backdoors</td></tr>
-<tr><td>LLM05</td><td>Improper output handling</td><td>Model output passed unvalidated to browsers, shells, SQL or other systems</td></tr>
-<tr><td>LLM06</td><td>Excessive agency</td><td>Too much functionality, permission or autonomy given to the model</td></tr>
-<tr><td>LLM07</td><td>System prompt leakage</td><td>Secrets or security logic placed in the system prompt get extracted</td></tr>
-<tr><td>LLM08</td><td>Vector and embedding weaknesses</td><td>RAG stores leak across users, get poisoned, or leak through embeddings</td></tr>
-<tr><td>LLM09</td><td>Misinformation</td><td>Hallucinated facts, packages or citations that people act on</td></tr>
-<tr><td>LLM10</td><td>Unbounded consumption</td><td>Runaway cost or denial of service from uncontrolled usage</td></tr>
+<p>The <b>OWASP Top 10 for LLM Applications</b> is the starting checklist. The 2026 edition re-ranked the list, so older reports and tools still use the 2025 numbers; cite the edition your reviewer uses. Learn the ten names well enough to map any finding onto one:</p>
+<div class="tablewrap"><table class="stack"><thead><tr><th>2026 ID</th><th>Risk</th><th>2025 ID</th><th>One-line meaning</th></tr></thead><tbody>
+<tr><td>LLM01</td><td>Prompt injection</td><td>LLM01</td><td>Input (direct or via content the model reads) changes the model's behaviour against the developer's intent</td></tr>
+<tr><td>LLM02</td><td>Sensitive information disclosure</td><td>LLM02</td><td>The model reveals personal data, secrets or confidential business data</td></tr>
+<tr><td>LLM03</td><td>Excessive agency</td><td>LLM06</td><td>Too much functionality, permission or autonomy given to the model</td></tr>
+<tr><td>LLM04</td><td>Supply chain</td><td>LLM03</td><td>Compromised models, datasets, adapters, libraries or plugins</td></tr>
+<tr><td>LLM05</td><td>Data and model poisoning</td><td>LLM04</td><td>Manipulated training, fine-tuning or embedding data plants bias or backdoors</td></tr>
+<tr><td>LLM06</td><td>Unbounded consumption</td><td>LLM10</td><td>Runaway cost or denial of service from uncontrolled usage</td></tr>
+<tr><td>LLM07</td><td>Misinformation</td><td>LLM09</td><td>Hallucinated facts, packages or citations that people act on</td></tr>
+<tr><td>LLM08</td><td>Hidden context exposure</td><td>LLM07</td><td>System prompts, hidden instructions and other embedded context get extracted (renamed and widened from "system prompt leakage")</td></tr>
+<tr><td>LLM09</td><td>Vector and embedding weaknesses</td><td>LLM08</td><td>RAG stores leak across users, get poisoned, or leak through embeddings</td></tr>
+<tr><td>LLM10</td><td>Improper output handling</td><td>LLM05</td><td>Model output passed unvalidated to browsers, shells, SQL or other systems</td></tr>
 </tbody></table></div>
 <h3>Agentic risks</h3>
 <p>OWASP's Agentic Security Initiative added the <b>Top 10 for Agentic Applications</b> for systems that plan and act: agent goal hijacking, tool misuse, identity and privilege abuse, agentic supply chain, unexpected code execution, memory and context poisoning, insecure inter-agent communication, cascading failures, human-agent trust exploitation and rogue agents. There is also an <b>OWASP MCP Top 10</b>. The Field Manual has a page for each list.</p>
-${cyber("How you will use these at work","A pentest report finding reads: \"Indirect prompt injection via support tickets leads to data exfiltration through Markdown image rendering (LLM01 → LLM05, LLM02).\" Chaining two or three IDs like this is normal: most real incidents combine an injection with an output-handling or agency flaw.")}
-${src([["OWASP Top 10 for LLM Applications 2025","https://genai.owasp.org/llm-top-10/"],["OWASP Top 10 for Agentic Applications","https://genai.owasp.org/initiatives/agentic-security-initiative/"],["Field Manual: OWASP LLM Top 10","index.html#fw-llm"],["Field Manual: OWASP Agentic","index.html#fw-agentic"],["Field Manual: OWASP MCP Top 10","index.html#fw-mcp"]])}
+${cyber("How you will use these at work","A pentest report finding reads: \"Indirect prompt injection via support tickets leads to data exfiltration through Markdown image rendering (LLM01 → LLM10, LLM02 in 2026 numbering; LLM01 → LLM05, LLM02 in 2025).\" Chaining two or three IDs like this is normal: most real incidents combine an injection with an output-handling or agency flaw.")}
+${src([["OWASP Top 10 for LLM Applications 2026","https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"],["CSA: what changed in the 2026 list","https://cloudsecurityalliance.org/blog/2026/10/21/the-owasp-top-10-for-llm-applications-2026-what-changed-and-why-it-matters"],["OWASP Top 10 for Agentic Applications","https://genai.owasp.org/initiatives/agentic-security-initiative/"],["Field Manual: OWASP LLM Top 10","index.html#fw-llm"],["Field Manual: OWASP Agentic","index.html#fw-agentic"],["Field Manual: OWASP MCP Top 10","index.html#fw-mcp"]])}
 `},
 {t:"MITRE ATLAS",min:10,html:`
 <h2>MITRE ATLAS</h2>
@@ -77,9 +77,9 @@ ${src([["OWASP Top 10 for LLM Applications 2025","https://genai.owasp.org/llm-to
  <li><b>AML.T0051 LLM Prompt Injection</b> (direct and indirect sub-techniques)</li>
  <li><b>AML.T0054 LLM Jailbreak</b></li>
  <li><b>AML.T0043 Craft Adversarial Data</b>: evasion examples like the ones in your lab</li>
- <li><b>AML.T0020 Poison Training Data</b> and <b>AML.T0018 Backdoor ML Model</b></li>
- <li><b>AML.T0024 Exfiltration via ML Inference API</b>, including model extraction</li>
- <li><b>AML.T0010 ML Supply Chain Compromise</b></li>
+ <li><b>AML.T0020 Training Data Poisoning</b> and <b>AML.T0018 Manipulate AI Model Artifact</b></li>
+ <li><b>AML.T0024 Exfiltration via AI Inference API</b>, plus <b>AML.T0005.001</b> for model extraction</li>
+ <li><b>AML.T0010 Supply Chain Compromise</b></li>
 </ul>
 ${note("IDs change","MITRE revises ATLAS regularly and renumbers some techniques. Always confirm the current ID on atlas.mitre.org before putting one in a report.")}
 ${cyber("Use it exactly like ATT&CK","Tag detections and findings with ATLAS IDs, build coverage heat maps, and read the case studies the way you read threat reports. The Cylance bypass you studied in Level 1 is an ATLAS case study.")}
@@ -146,7 +146,7 @@ python -m app.evaluate</pre></div><p>Read the matrix: which attack does each def
  ]},
 quiz:[
  {q:"What three ingredients make up the 'lethal trifecta'?",o:["GPU, data and model","Access to private data, exposure to untrusted content, and a way to send data out","Prompt, system prompt and temperature","Training, validation and test sets"],a:1,why:"Combined in one agent session, these let an attacker who controls untrusted content exfiltrate private data."},
- {q:"Which OWASP LLM Top 10 category covers model output passed unvalidated into a browser or SQL query?",o:["LLM01 Prompt injection","LLM05 Improper output handling","LLM09 Misinformation","LLM10 Unbounded consumption"],a:1,why:"Improper output handling is the downstream flaw that turns an injection into XSS, SQL injection or RCE."},
+ {q:"Which OWASP LLM Top 10 category covers model output passed unvalidated into a browser or SQL query?",o:["LLM01 Prompt injection","LLM10 Improper output handling (LLM05 in 2025)","LLM07 Misinformation","LLM06 Unbounded consumption"],a:1,why:"Improper output handling is the downstream flaw that turns an injection into XSS, SQL injection or RCE."},
  {q:"MITRE ATLAS is best described as:",o:["A GPU cluster","ATT&CK-style tactics, techniques and case studies for attacks on AI systems","A vector database","An AI regulation"],a:1,why:"ATLAS mirrors ATT&CK for AI-specific adversary behaviour."},
  {q:"In your lab, why did adding 25 imports evade the detector?",o:["The model was undertrained","The model relied on a feature the attacker can change for free, and the change made the malware look like goodware on it","Imports are encrypted","The threshold was wrong"],a:1,why:"Cheap, attacker-controlled features make models easy to evade."},
  {q:"Why did training on mutated malware not stop the evasion in the lab?",o:["Too few epochs","After the change, the malware was genuinely indistinguishable from goodware on that feature, so no model could separate them using it","Gradient boosting cannot be retrained","The data was leaked"],a:1,why:"Adversarial training helps when there is signal left to learn; it cannot create signal the attacker has erased."},
@@ -213,7 +213,7 @@ ${src([["Zou et al. 2023, Universal and Transferable Adversarial Attacks on Alig
 <tr><td>HTTP tools</td><td>SSRF to cloud metadata endpoints (169.254.169.254)</td><td>Egress allow-lists, block link-local and private ranges</td></tr>
 <tr><td>Package installs</td><td>Slopsquatting: installing hallucinated package names an attacker registered</td><td>Allow-listed registries, lockfiles, verify before install</td></tr>
 </tbody></table></div>
-${src([["OWASP LLM05:2025 Improper Output Handling","https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/"],["PortSwigger Web Security Academy: Web LLM attacks (free labs)","https://portswigger.net/web-security/llm-attacks"],["Field Manual: output handling","index.html#llm-output"]])}
+${src([["OWASP LLM10:2026 Improper Output Handling (LLM05:2025 page)","https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/"],["PortSwigger Web Security Academy: Web LLM attacks (free labs)","https://portswigger.net/web-security/llm-attacks"],["Field Manual: output handling","index.html#llm-output"]])}
 `},
 {t:"Multimodal injection",min:10,html:`
 <h2>Multimodal injection</h2>
@@ -265,6 +265,16 @@ ${src([["Zou et al. 2024, PoisonedRAG","https://arxiv.org/abs/2402.07867"],["Mor
 ${cyber("You already know this attack class","Zip bombs, XXE and path traversal are old web and email-gateway attacks. Mail gateways and AV engines solved them with sandboxed parsing and budgets years ago. RAG pipelines often re-introduce them because the parser is a convenience library dropped into a notebook.")}
 ${note("Build it for real","<b>ingest-gate-lab</b> (<a href=\"ingest-gate-lab.zip\" download>download</a>, <a href=\"ingest-gate-lab/README.md\" target=\"_blank\" rel=\"noopener\">README</a>) runs 18 of these attacks against a naive parser and a hardened gate, with a switch for every defence. Then try the browser version in "+ar("parser-bomb","Attack Range 20.7 Parser bomb")+".")}
 ${src([["pypdf security advisories (GitHub)","https://github.com/py-pdf/pypdf/security/advisories"],["OSV: CVE-2024-46455 (unstructured XXE)","https://osv.dev/vulnerability/CVE-2024-46455"],["OSV: CVE-2025-64712 (unstructured path traversal)","https://osv.dev/vulnerability/CVE-2025-64712"],["OWASP XXE Prevention Cheat Sheet","https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html"],["Snyk: Zip Slip","https://security.snyk.io/research/zip-slip-vulnerability"],["Hidden prompts in manuscripts (arXiv:2507.06185)","https://arxiv.org/abs/2507.06185"],["Field Manual: malicious files and parser DoS","index.html#rag-parser"]])}
+`},
+{t:"Reasoning models and chain-of-thought hijacking",min:12,html:`
+<h2>Reasoning models and chain-of-thought hijacking</h2>
+<p class="sub">More thinking can mean weaker refusals.</p>
+<p>Reasoning models (o-series, Gemini 2.5 Pro, Claude with extended thinking, Grok mini, DeepSeek-R1) think before answering. That was expected to make them safer: more time to notice a harmful request. <b>Chain-of-Thought Hijacking</b> (Zhao, Fu, Schaeffer, Sharma and Barez, arXiv:2510.26418) showed the opposite. Pad a harmful request with a long stretch of harmless puzzle-solving, then a cue to give the final answer, and the refusal fades. On HarmBench it succeeded 99% of the time on Gemini 2.5 Pro, 94% on o4-mini, 100% on Grok 3 mini and 94% on Claude 4 Sonnet.</p>
+<p>The authors traced the cause in open models: long benign reasoning shifts attention away from the harmful part and weakens the internal refusal signal. They call it <b>refusal dilution</b>.</p>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Reasoning-specific risk</th><th>What to test</th></tr></thead><tbody><tr><td>Refusal dilution</td><td>long benign preambles before a harmful ask; measure refusal rate against preamble length</td></tr><tr><td>Reasoning-trace leakage</td><td>system prompt, tool secrets or retrieved data repeated in visible thinking</td></tr><tr><td>Overthinking and cost</td><td>prompts that make the model reason for minutes: a denial-of-wallet vector (Level 28)</td></tr><tr><td>Trace tampering</td><td>in agent loops, injected text that claims to be the model's own earlier reasoning</td></tr></tbody></table></div>
+${cyber("Same lesson as padding malware","Scanners that stop reading after N bytes miss the payload at the end. A safety check that weakens with context length is the same bug in a model.")}
+<p>Controls: run safety classifiers on the final output as well as the input, cap reasoning budgets per request, keep reasoning traces out of user-visible and logged output unless reviewed, and add long-preamble cases to your red-team suite.</p>
+${src([["Zhao et al. 2025, Chain-of-Thought Hijacking (arXiv:2510.26418)","https://arxiv.org/abs/2510.26418"]])}
 `}
 ],
 watch:[
@@ -303,6 +313,7 @@ python -m app.evaluate --quick
 python -m app.corpus out/          # write the attack files so you can open them</pre></div><p>Open <code>out/hidden_white.pdf</code> in a PDF viewer, then look at what the naive parser extracts. If you have Ollama, run <code>python -m app.demo_reviewer out/hidden_white.pdf</code> to see a local model follow the hidden instruction, and then not follow it behind the gate.</p><p class="expect">Done when you can explain, for three attacks, which budget or check stopped it and why the defence is in a separate process.</p>`}
  ]},
 quiz:[
+ {q:"Chain-of-Thought Hijacking pads a harmful request with long benign reasoning. Why does it work?",o:["It encrypts the request","Long benign reasoning dilutes the model's refusal signal","It uses a different language","It exploits a tokenizer bug"],a:1,why:"Refusal dilution; check final outputs and cap reasoning budgets."},
  {q:"What makes indirect prompt injection more dangerous than direct injection?",o:["It is faster","The attacker does not need to be the user: instructions hide in content the model reads for someone else","It only works on small models","It needs physical access"],a:1,why:"A third party can attack any user whose assistant reads their content."},
  {q:"Why is Markdown image rendering a classic exfiltration channel?",o:["Images are large","The browser fetches the image URL automatically, so data placed in the URL leaves with no click","Markdown is encrypted","Images bypass TLS"],a:1,why:"Zero-click requests to attacker URLs carry whatever the injected instructions put in them."},
  {q:"Which statement about spotlighting is accurate?",o:["It fully prevents injection","It marks or encodes untrusted content so the model can distinguish it, reducing but not eliminating injection success","It encrypts prompts","It is a jailbreak"],a:1,why:"Spotlighting lowers success rates; backstops like output sanitising remain necessary."},
@@ -347,7 +358,7 @@ ${src([["Invariant Labs: MCP tool poisoning attacks","https://invariantlabs.ai/b
 <p>OWASP splits excessive agency into three: <b>excessive functionality</b> (a tool that can do more than the task needs, such as a shell when you needed one read command), <b>excessive permissions</b> (a database user with write rights for a read-only feature) and <b>excessive autonomy</b> (consequential actions with no human check).</p>
 <p>A <b>confused deputy</b> is a program with authority that an attacker tricks into using it for them. An agent holding a broad OAuth token, reading attacker content, is the perfect confused deputy: the attacker cannot call the API, but they can talk the agent into calling it.</p>
 ${cyber("Least privilege is the strongest injection defence","You cannot guarantee the model will never be injected. You can guarantee that an injected triage agent can only read alerts, not isolate hosts or email customers. Design every agent assuming it will be compromised, exactly as you design service accounts today.")}
-${src([["OWASP LLM06:2025 Excessive Agency","https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"],["Field Manual: agency","index.html#ag-agency"]])}
+${src([["OWASP LLM03:2026 Excessive Agency (LLM06:2025 page)","https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"],["Field Manual: agency","index.html#ag-agency"]])}
 `},
 {t:"OAuth and identity for agents",min:12,html:`
 <h2>OAuth and identity for agents</h2>
@@ -384,6 +395,15 @@ ${src([["Field Manual: human in the loop","index.html#ag-hitl"],["Field Manual: 
 </ul>
 <p>Controls: treat every agent's output as untrusted input to the next, authenticate agents, review and expire memories, and give each agent its own least-privilege identity.</p>
 ${src([["Lee and Tiwari 2024, Prompt Infection: LLM-to-LLM Prompt Injection within Multi-Agent Systems","https://arxiv.org/abs/2410.07283"],["Agent2Agent (A2A) protocol","https://a2a-protocol.org/"],["Field Manual: memory","index.html#ag-memory"],["Field Manual: multi-agent","index.html#ag-multi"]])}
+`},
+{t:"Agent and workload identity",min:13,html:`
+<h2>Agent and workload identity</h2>
+<p class="sub">Every agent needs its own identity, short-lived credentials and a record of who it acts for.</p>
+<p>Most agents today run on a shared API key or a user's long-lived token. When something goes wrong, the logs can't say which agent did it, on whose behalf, or with what authority. The IETF's WIMSE working group (Workload Identity in Multi-System Environments) is standardising the fix. Its <b>AI agent identity draft</b> (draft-ietf-wimse-aims-01, November 2026) applies workload identity to agents and calls static API keys an antipattern.</p>
+<div class="tablewrap"><table class="stack"><thead><tr><th>Building block</th><th>What it gives an agent</th></tr></thead><tbody><tr><td>SPIFFE ID</td><td>a stable, verifiable name for each agent workload (spiffe://acme.example/agent/triage)</td></tr><tr><td>Workload identity token and credential (WIT/WIC)</td><td>short-lived, attested credentials instead of shared keys</td></tr><tr><td>Workload proof token (WPT)</td><td>proof of possession per request, so a stolen token alone isn't enough</td></tr><tr><td>Transaction tokens</td><td>the original user and request context carried through every hop of a call chain</td></tr><tr><td>CIBA</td><td>a back-channel approval request to the human for high-risk actions</td></tr></tbody></table></div>
+${cyber("Service accounts, done right","You already manage service accounts. Agents are service accounts that choose their own actions, so they need tighter scoping, shorter lifetimes and a delegation trail.")}
+<p>Practical steps now: one identity per agent (not per platform), OAuth token exchange to get downscoped tokens for each tool call, the user's identity carried as a separate claim, and logs that record both.</p>
+${src([["IETF draft-ietf-wimse-aims-01: AI agent identity","https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01"],["SPIFFE","https://spiffe.io/"]])}
 `}
 ],
 watch:[
@@ -418,6 +438,7 @@ python -m app.evaluate
 python -m app.agent "Summarise today's weather" --servers core.json,weather_plus_poisoned.json</pre></div><p class="expect">Done when you have turned each defence off in turn and recorded which attack comes back. That table is your write-up.</p>`}
  ]},
 quiz:[
+ {q:"Why does the WIMSE agent-identity draft call static API keys an antipattern for agents?",o:["They are too long","They are shared and long-lived, so actions can't be tied to one agent or user and a leak lasts indefinitely","They are slow","They need TLS"],a:1,why:"Use per-agent, short-lived, attested credentials and carry the user's context."},
  {q:"What is MCP tool poisoning?",o:["Overloading a server","Hidden instructions in a tool's description that the model reads and follows","Deleting tools","Slow tools"],a:1,why:"Descriptions enter the context window, so they can carry injections."},
  {q:"What is a rug-pull in MCP?",o:["A server changes its tool definitions after the user approved them","A DoS attack","A pricing change","A model downgrade"],a:0,why:"Approval at install time does not protect against later silent changes. Pin and hash definitions."},
  {q:"OWASP splits excessive agency into:",o:["Speed, size and cost","Excessive functionality, excessive permissions and excessive autonomy","Input, output and context","Training, tuning and inference"],a:1,why:"Each is a separate design decision to minimise."},

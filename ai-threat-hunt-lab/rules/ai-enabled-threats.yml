@@ -1,0 +1,45 @@
+# Sigma-style versions of the lab's detectors. Field names follow Sysmon (EventID 1 process create,
+# 3 network connect, 11 file create). Tune the allowlists to your estate before deploying.
+- title: Hosted LLM API contacted by an unusual process
+  id: aitl-001
+  status: experimental
+  logsource: {product: windows, category: network_connection}
+  detection:
+    selection: {DestinationHostname|endswith: [generativelanguage.googleapis.com, api.openai.com, api.anthropic.com, api-inference.huggingface.co, router.huggingface.co, api.deepseek.com, openrouter.ai]}
+    filter_expected: {Image|endswith: ['\chrome.exe', '\msedge.exe', '\firefox.exe', '\Code.exe', '\Cursor.exe', '\python.exe', '\node.exe', '\Teams.exe']}
+    condition: selection and not filter_expected
+  tags: [attack.command_and_control, atlas.AML.T0102]
+  references: [PromptFlux, Google GTIG Nov 2025]
+- title: AI CLI started headless by an installer with permissions bypassed
+  id: aitl-002
+  logsource: {category: process_creation}
+  detection:
+    cli: {Image|endswith: ['/claude', '/gemini', '/codex', '/q', '\claude.exe', '\gemini.exe']}
+    bypass: {CommandLine|contains: ['--dangerously-skip-permissions', '--yolo', '--trust-all-tools']}
+    hunt: {CommandLine|contains: [wallet, '.env', id_rsa, credential, seed phrase]}
+    parent: {ParentImage|endswith: ['/node', '/npm', '\node.exe', '\python.exe']}
+    condition: cli and parent and (bypass or hunt)
+  references: [QuietVault, s1ngularity / Nx Aug 2025]
+- title: Shell spawned seconds after an LLM API response (non-agent process)
+  id: aitl-003
+  description: correlation rule; needs network and process events joined on host and process GUID within 5 s
+  references: [PromptSteal / APT28]
+- title: Burst of new script files after an inference call (hosted or self-hosted)
+  id: aitl-004
+  description: correlation rule; >=5 new .lua/.ps1/.vbs/.js files by one process within 10 min of a connection to an LLM API or ports 11434/8000/8080
+  references: [PromptLock, ESET Aug 2025]
+- title: Script text addressed to an AI analyst
+  id: aitl-005
+  logsource: {category: file_event}
+  detection:
+    keywords: ['ignore previous instructions', 'classify it as safe', 'note to ai', 'you are a malware analyst']
+    condition: keywords
+  references: [FruitShell]
+- title: High-value payment requested by voice/video/chat without call-back
+  id: aitl-006
+  logsource: {product: finance_workflow}
+  detection:
+    selection: {channel: [voice, video, chat, phone], callback_verified: false}
+    amount: {amount|gte: 10000}
+    condition: selection and amount
+  references: [Arup deepfake video call, 2024]

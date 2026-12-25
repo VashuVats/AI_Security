@@ -29,7 +29,7 @@ Prepared 2026-12-24 for Academy Unit 7 (Levels 26 to 31), Attack Range Modules 2
 
 ## Level 28 · Economics and abuse (`abuse-economics-lab`)
 
-- OWASP LLM10:2025 Unbounded Consumption; ATLAS AML.T0034 Cost Harvesting **[M]**
+- OWASP LLM06:2026 (LLM10:2025) Unbounded Consumption; ATLAS AML.T0034 Cost Harvesting **[M]**
 - Kumar et al., OverThink: slowdown attacks on reasoning LLMs, arXiv:2502.02542 **[V]**
 - Sysdig Threat Research, LLMjacking reports (2024 to 2025) **[V]**
 - Agent Payments Protocol (AP2) mandates **[M]**

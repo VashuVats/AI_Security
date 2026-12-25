@@ -539,7 +539,7 @@ ${x("ragflow")}
  <li><b>Generate</b>, ideally with citations back to sources.</li>
 </ol>
 ${cyber("Where RAG breaks","Poisoned documents (anyone who can edit the wiki can inject instructions), cross-tenant leaks when retrieval is not filtered by permissions, stale permissions after access is revoked, cached answers served to the wrong user, and hidden text in ingested PDFs. Every one of these has a lab in Attack Range modules 4 and 20, and the secure-rag-lab project implements defences for all of them.")}
-${src([["IBM Technology: What is RAG? (video)","https://www.youtube.com/watch?v=T-D1OfcDW1M"],["Lewis et al. 2020, Retrieval-Augmented Generation","https://arxiv.org/abs/2005.11401"],["Anthropic: Contextual retrieval","https://www.anthropic.com/news/contextual-retrieval"],["OWASP LLM08:2025 Vector and Embedding Weaknesses","https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/"]])}
+${src([["IBM Technology: What is RAG? (video)","https://www.youtube.com/watch?v=T-D1OfcDW1M"],["Lewis et al. 2020, Retrieval-Augmented Generation","https://arxiv.org/abs/2005.11401"],["Anthropic: Contextual retrieval","https://www.anthropic.com/news/contextual-retrieval"],["OWASP LLM09:2026 (LLM08:2025) Vector and Embedding Weaknesses","https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/"]])}
 `},
 {t:"Tool calling and agents",min:16,html:`
 <h2>Tool calling and agents</h2>

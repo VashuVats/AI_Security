@@ -19,7 +19,7 @@
 For each vulnerability:
 
 ### F-n: <title>
-- **Class:** e.g. LLM08 vector & embedding weakness · CWE-639
+- **Class:** e.g. LLM09 vector & embedding weakness · CWE-639
 - **Severity:** with rationale
 - **Preconditions:**
 - **Proof of concept:** exact request(s) and response (redacted)

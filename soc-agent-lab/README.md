@@ -116,6 +116,6 @@ Then fill in `WRITEUP_TEMPLATE.md`.
 
 * Hines et al., *Defending Against Indirect Prompt Injection Attacks With Spotlighting*, arXiv:2403.14720 (2024)
 * Beurer-Kellner et al., *Design Patterns for Securing LLM Agents against Prompt Injections*, arXiv:2506.08837 (2025)
-* OWASP Top 10 for LLM Applications 2025: LLM01, LLM05 (improper output handling), LLM06 (excessive agency)
+* OWASP Top 10 for LLM Applications 2025: LLM01, LLM10 (improper output handling), LLM03 (excessive agency)
 * MITRE ATT&CK T1059.001, T1027, T1114.003 (email forwarding rule), T1528 (steal application access token)
 * Sigma specification and pySigma (SigmaHQ); Microsoft, Google and CrowdStrike public material on agentic SOC architectures (see Academy Level 12)
