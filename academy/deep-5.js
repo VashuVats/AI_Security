@@ -182,7 +182,7 @@ ${table(["Dimension","Junior signal","Senior signal"],[
 <p><b>Question:</b> "We want an agent that reads customer emails and issues refunds. How would you secure it?"</p>
 <p><b>Strong answer outline:</b> The agent reads untrusted input (emails), has access to customer data, and can change state (refunds): all three legs of the trifecta. I'd separate reading from acting: one component extracts a structured refund request (order ID, reason) from the email with no tools; the refund service validates that the order belongs to the sender's verified account, enforces amount limits and idempotency, and requires human approval above a threshold. The agent never chooses recipients or amounts beyond the order total. I'd log every request and decision, alert on refund velocity per customer, and red-team it with injected emails measuring end-to-end refund success over many trials before launch.</p>
 ${cyber("Use your security background","Interviewers hiring for AI security usually value strong security fundamentals over ML depth. Anchor answers in what you know (IAM, appsec, IR), then show how AI changes the details.")}
-${src([["OWASP Top 10 for LLM Applications 2025","https://genai.owasp.org/llm-top-10/"],["MITRE ATLAS","https://atlas.mitre.org/"],["Simon Willison, The lethal trifecta for AI agents","https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"]])}
+${src([["OWASP Top 10 for LLM Applications","https://genai.owasp.org/llm-top-10/"],["MITRE ATLAS","https://atlas.mitre.org/"],["Simon Willison, The lethal trifecta for AI agents","https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"]])}
 `}
 ],
 scenario:{t:"The final-round interview loop",

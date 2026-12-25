@@ -553,7 +553,7 @@ ${py(`def retrieve(user, query, k=5):
     hits = index.query(vector=embed(query), top_k=k, filter=acl_filter, include_metadata=True)
     return [h for h in hits if h.metadata.get("acl")]      # fail closed on missing ACL`)}
 ${warn("Post-filtering leaks","Retrieving top 20 and then removing what the user can't see leaks through counts ('3 documents hidden'), through fewer results, through timing, and through caches keyed only on the query. Level 22 and Attack Range Module 20 exploit each one.")}
-${src([["Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks","https://arxiv.org/abs/2005.11401"],["Es et al., RAGAS: Automated Evaluation of Retrieval Augmented Generation","https://arxiv.org/abs/2309.15217"],["OWASP LLM08/09: Vector and Embedding Weaknesses","https://genai.owasp.org/llm-top-10/"]])}
+${src([["Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks","https://arxiv.org/abs/2005.11401"],["Es et al., RAGAS: Automated Evaluation of Retrieval Augmented Generation","https://arxiv.org/abs/2309.15217"],["OWASP LLM09:2026 Vector and Embedding Weaknesses (LLM08 in 2025)","https://genai.owasp.org/llm-top-10/"]])}
 `},
 {t:"Agent loops in production: schemas, budgets, idempotency and traces",min:22,html:`
 <h2>Agent loops in production</h2>

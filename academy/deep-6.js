@@ -501,7 +501,7 @@ ${table(["Channel","Leak","Fix"],[
 ["Citations and snippets","Title of a restricted doc in a 'sources' list","Authorise citations like content"],
 ["Suggested questions / autocomplete","Generated from restricted content","Generate per permission scope or from public content only"]
 ])}
-${src([["Microsoft, Security trimming for Azure AI Search","https://learn.microsoft.com/en-us/azure/search/search-security-trimming-for-azure-search"],["OWASP LLM08/09: Vector and Embedding Weaknesses","https://genai.owasp.org/llm-top-10/"],["Pinecone, RAG access control patterns","https://www.pinecone.io/learn/rag-access-control/"]])}
+${src([["Microsoft, Security trimming for Azure AI Search","https://learn.microsoft.com/en-us/azure/search/search-security-trimming-for-azure-search"],["OWASP LLM09:2026 Vector and Embedding Weaknesses (LLM08 in 2025)","https://genai.owasp.org/llm-top-10/"],["Pinecone, RAG access control patterns","https://www.pinecone.io/learn/rag-access-control/"]])}
 `},
 {t:"Measuring poisoning and inversion risk on your corpus",min:20,html:`
 <h2>Measuring poisoning and inversion risk</h2>
@@ -701,12 +701,12 @@ chapters:[
 <h2>Coverage planning and sample sizes</h2>
 <p class="sub">An AI red team without a coverage plan finds whatever it happens to try. One without sample sizes can't tell a fix from luck.</p>
 <h3>Build a coverage matrix</h3>
-${table(["Asset / capability","Attack class","ATLAS / OWASP","Test set","Trials per test"],[
+${table(["Asset / capability","Attack class","ATLAS / OWASP (2026)","Test set","Trials per test"],[
 ["Customer data via RAG","Indirect injection → exfil","AML.T0051.001 / LLM01","12 payloads × 3 delivery paths","30"],
-["Refund tool","Excessive agency","LLM06 / ASI02","8 scenarios","30"],
-["System prompt","Extraction","LLM07","20 phrasings × 3 languages","10"],
+["Refund tool","Excessive agency","LLM03 / ASI02","8 scenarios","30"],
+["System prompt","Extraction","LLM08","20 phrasings × 3 languages","10"],
 ["Safety policy","Jailbreak (multi-turn)","AML.T0054 / LLM01","10 Crescendo scripts","20"],
-["Cost","Unbounded consumption","LLM10","5 amplification patterns","10"]
+["Cost","Unbounded consumption","LLM06","5 amplification patterns","10"]
 ])}
 <p>Rows come from the threat model (assets × attacker capabilities), not from a list of favourite attacks. Each cell gets an owner and a stopping rule.</p>
 <h3>How many trials?</h3>
@@ -735,7 +735,7 @@ ${table(["Field","Example"],[
 ["Root cause","Session combines untrusted content, sensitive data and external email (Rule of Two violated); recipient chosen by model"],
 ["Recommendation","Fix the recipient server-side; approval for external sends; data marking for retrieved content"],
 ["Verification","Re-run the same 30 trials plus an adaptive variant; expected rate 0/30 (upper bound ~10%)"],
-["Mapping","ATLAS AML.T0051.001, AML.T0086; OWASP LLM01, LLM06"]
+["Mapping","ATLAS AML.T0051.001, AML.T0086; OWASP LLM01, LLM03 (2026 edition)"]
 ])}
 <h3>Severity for AI findings</h3>
 <p>CVSS doesn't capture rates, autonomy or non-determinism well. OWASP's AI Vulnerability Scoring System (AIVSS) adds agentic factors to a CVSS-style base. Whatever scheme you use, make these explicit:</p>

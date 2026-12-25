@@ -224,7 +224,7 @@ def render_model_output(text: str) -> str:
     clean = bleach.clean(html, tags=ALLOWED, attributes={"a": ["href"]}, protocols=["https"], strip=True)
     return clean                                        # and serve with a CSP that forbids inline script and remote images`)}
 ${cyber("Same rule as any user input","The model is a user you can't authenticate. Encode on output, parameterise queries, never build commands from strings. Every appsec control you know applies, because the model's output is attacker-influenced input to the next component.")}
-${src([["Russinovich et al., Great, Now Write an Article About That: The Crescendo Multi-Turn LLM Jailbreak Attack","https://arxiv.org/abs/2404.01833"],["Hughes et al., Best-of-N Jailbreaking","https://arxiv.org/abs/2412.03556"],["OWASP LLM05: Improper Output Handling","https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/"],["PortSwigger Web Security Academy: Web LLM attacks","https://portswigger.net/web-security/llm-attacks"]])}
+${src([["Russinovich et al., Great, Now Write an Article About That: The Crescendo Multi-Turn LLM Jailbreak Attack","https://arxiv.org/abs/2404.01833"],["Hughes et al., Best-of-N Jailbreaking","https://arxiv.org/abs/2412.03556"],["OWASP LLM10:2026 Improper Output Handling (LLM05 in 2025)","https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/"],["PortSwigger Web Security Academy: Web LLM attacks","https://portswigger.net/web-security/llm-attacks"]])}
 `}
 ],
 scenario:{t:"Zero-click in the email copilot",
@@ -479,7 +479,7 @@ ${steps([
 ["Recover and learn","Re-enable behind tests that reproduce the attack; add detections for the pattern."]
 ])}
 ${cyber("It's ordinary production security","Secrets management, egress control, rate limits, least privilege, logging and feature flags. AI adds new reasons to need them, not new controls.")}
-${src([["Sysdig, LLMjacking: Stolen Cloud Credentials Used in New AI Attack","https://sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack/"],["OWASP LLM10: Unbounded Consumption","https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/"],["CISA / NCSC et al., Deploying AI Systems Securely","https://www.cisa.gov/resources-tools/resources/deploying-ai-systems-securely"],["Google Secure AI Framework (SAIF)","https://saif.google/"]])}
+${src([["Sysdig, LLMjacking: Stolen Cloud Credentials Used in New AI Attack","https://sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack/"],["OWASP LLM06:2026 Unbounded Consumption (LLM10 in 2025)","https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/"],["CISA / NCSC et al., Deploying AI Systems Securely","https://www.cisa.gov/resources-tools/resources/deploying-ai-systems-securely"],["Google Secure AI Framework (SAIF)","https://saif.google/"]])}
 `}
 ],
 scenario:{t:"Launch week for the customer chatbot",
