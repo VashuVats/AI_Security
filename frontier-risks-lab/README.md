@@ -1,5 +1,7 @@
 # frontier-risks-lab: the risks most courses skip
 
+> **Deep dive:** [DEEP_DIVE.md](DEEP_DIVE.md) runs this lab as a realistic engagement, with a guided walkthrough, six graded challenges (bronze, silver, gold; 100 points with time estimates), a scoring band, a write-up rubric and instructor notes.
+
 **Hands-on lab for:** Academy Level 39 (Frontier and emerging risks), the Field Manual's *Frontier & emerging risks* section.
 
 Six smaller risk areas, each modelled small enough to read in one sitting: content provenance and

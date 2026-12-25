@@ -1,5 +1,7 @@
 # grc-kit: AI governance, risk and compliance you can run
 
+> **Deep dive:** [DEEP_DIVE.md](DEEP_DIVE.md) runs this lab as a realistic engagement, with a guided walkthrough, six graded challenges (bronze, silver, gold; 100 points with time estimates), a scoring band, a write-up rubric and instructor notes.
+
 **Hands-on lab for:** Academy Level 19 (Governance, risk and compliance), the Field Manual's GRC
 section, and the [AI TPRM page](../ai-tprm.html), which covers the third-party half of the same job.
 The other labs produce evidence; this kit is where a governance team turns that evidence into an

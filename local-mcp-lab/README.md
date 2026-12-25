@@ -1,5 +1,7 @@
 # local-mcp-lab: localhost is not a boundary
 
+> **Deep dive:** [DEEP_DIVE.md](DEEP_DIVE.md) runs this lab as a realistic engagement, with a guided walkthrough, six graded challenges (bronze, silver, gold; 100 points with time estimates), a scoring band, a write-up rubric and instructor notes.
+
 **Hands-on lab for:** Academy Level 36 (Local MCP and developer-tool attack surface), the Field Manual's *Local MCP & developer tools* section.
 
 Developers run MCP servers, inspectors and bridges on their laptops, usually on `localhost`, usually

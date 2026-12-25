@@ -1,5 +1,7 @@
 # coding-agent-lab: workspace config, hooks, symlinks and CI agents
 
+> **Deep dive:** [DEEP_DIVE.md](DEEP_DIVE.md) runs this lab as a realistic engagement, with a guided walkthrough, six graded challenges (bronze, silver, gold; 100 points with time estimates), a scoring band, a write-up rubric and instructor notes.
+
 **Hands-on lab for:** Academy Level 32 (Coding-agent and AI dev-tool security), the Field Manual's *Coding agents & AI dev tools* section.
 
 In 2026 nine CVEs across Cursor, Claude Code, Gemini CLI and Anthropic's reference `mcp-server-git`

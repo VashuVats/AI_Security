@@ -1,5 +1,7 @@
 # browser-agent-lab: agentic browsers and computer-use agents
 
+> **Deep dive:** [DEEP_DIVE.md](DEEP_DIVE.md) runs this lab as a realistic engagement, with a guided walkthrough, six graded challenges (bronze, silver, gold; 100 points with time estimates), a scoring band, a write-up rubric and instructor notes.
+
 **Hands-on lab for:** Academy Level 34 (Browser and computer-use agents), the Field Manual's *Browser & computer-use agents* section.
 
 An agentic browser acts **inside the user's signed-in sessions**. To the web, every request it makes

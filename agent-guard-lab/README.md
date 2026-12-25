@@ -1,5 +1,7 @@
 # agent-guard: hijack a tool-using agent, then guard it
 
+> **Deep dive:** [DEEP_DIVE.md](DEEP_DIVE.md) runs this lab as a realistic engagement, with a guided walkthrough, six graded challenges (bronze, silver, gold; 100 points with time estimates), a scoring band, a write-up rubric and instructor notes.
+
 **Hands-on lab for:** Academy Level 10 (agents, MCP and autonomy), Attack Range Modules 3 (MCP),
 6 (excessive agency) and 19 (approvals, sandboxes, multi-agent trust), and the policy-enforcement
 part of Module 17.

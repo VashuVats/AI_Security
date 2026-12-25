@@ -1,5 +1,7 @@
 # data-pipeline-lab: securing the data that trains and grounds your models
 
+> **Deep dive:** [DEEP_DIVE.md](DEEP_DIVE.md) runs this lab as a realistic engagement, with a guided walkthrough, six graded challenges (bronze, silver, gold; 100 points with time estimates), a scoring band, a write-up rubric and instructor notes.
+
 **Hands-on lab for:** Academy Level 20 (Data and training-pipeline security), Attack Range Module 21
 (data and model poisoning), and the Field Manual's data-pipeline section. Pairs with
 `ingest-gate-lab/` (file-level attacks at RAG ingestion) and `adversarial-ml-lab/` (poisoning a

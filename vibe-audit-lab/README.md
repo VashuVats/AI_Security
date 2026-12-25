@@ -1,5 +1,7 @@
 # vibe-audit-lab: auditing AI-generated apps
 
+> **Deep dive:** [DEEP_DIVE.md](DEEP_DIVE.md) runs this lab as a realistic engagement, with a guided walkthrough, six graded challenges (bronze, silver, gold; 100 points with time estimates), a scoring band, a write-up rubric and instructor notes.
+
 **Hands-on lab for:** Academy Level 38 (AI-generated code and vibe-coded apps), the Field Manual's *AI-generated code & vibe-coded apps* section.
 
 App builders and coding agents ship working software in an afternoon, and they ship the same

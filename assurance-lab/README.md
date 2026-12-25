@@ -1,5 +1,7 @@
 # assurance-lab: evaluation harnesses, safety regression gates and continuous assurance
 
+> **Deep dive:** [DEEP_DIVE.md](DEEP_DIVE.md) runs this lab as a realistic engagement, with a guided walkthrough, six graded challenges (bronze, silver, gold; 100 points with time estimates), a scoring band, a write-up rubric and instructor notes.
+
 **Hands-on lab for:** Academy Level 29 (Evaluation and assurance), the Field Manual's
 *Evaluation & assurance* section, and Attack Range Module 27.
 

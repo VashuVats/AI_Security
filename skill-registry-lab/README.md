@@ -1,5 +1,7 @@
 # skill-registry-lab: malicious agent skills and plugin marketplaces
 
+> **Deep dive:** [DEEP_DIVE.md](DEEP_DIVE.md) runs this lab as a realistic engagement, with a guided walkthrough, six graded challenges (bronze, silver, gold; 100 points with time estimates), a scoring band, a write-up rubric and instructor notes.
+
 **Hands-on lab for:** Academy Level 33 (Agent skills and plugin marketplaces), the Field Manual's *Agent skills & plugin marketplaces* section.
 
 A skill is a folder of instructions (`SKILL.md`), scripts and assets that an agent loads on demand.

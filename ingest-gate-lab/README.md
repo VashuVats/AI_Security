@@ -1,5 +1,7 @@
 # ingest-gate: a hardened document-ingestion gate for RAG
 
+> **Deep dive:** [DEEP_DIVE.md](DEEP_DIVE.md) runs this lab as a realistic engagement, with a guided walkthrough, six graded challenges (bronze, silver, gold; 100 points with time estimates), a scoring band, a write-up rubric and instructor notes.
+
 **Hands-on lab for:** Academy Level 9 (RAG attacks), Attack Range Module 20 (RAG access control & secure
 ingestion, lab 20.7 "Parser bomb"), Field Manual "Malicious files & parser DoS".
 
