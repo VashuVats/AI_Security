@@ -65,7 +65,7 @@ ${src([["Stingrai: AI coding assistant CVEs 2026","https://www.stingrai.io/blog/
 <li><b>Keep versions current and inventoried.</b> Coding tools update weekly; the fixes above are version numbers you can check fleet-wide.</li>
 </ul>
 <h2>Runnable project: coding-agent-lab</h2>
-${lab("coding-agent-lab","A simulated machine and coding agent that replay seven attacks from the advisories above, with one control each and an ablation that proves every control is necessary.",`python -m venv .venv && . .venv/bin/activate
+${lab("coding-agent-lab","A simulated machine and coding agent that replay seven attacks from the advisories above, with one control each and an ablation that proves every control is necessary. In the browser: "+ar(30,"Attack Range Module 30")+".",`python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python -m pytest -q
 python -m app.evaluate
@@ -143,7 +143,7 @@ ${src([["Unit 42: OpenClaw's skill marketplace and the emerging AI supply chain 
 </ol>
 <p>For an enterprise: an internal allowlist of reviewed skills, version pinning, and telemetry on which skills each agent loaded (Level 18's schema gains a <code>skill</code> field).</p>
 <h2>Runnable project: skill-registry-lab</h2>
-${lab("skill-registry-lab","A registry with a review pipeline, an agent runtime that obeys every skill (the worst case), six benign skills and six malicious ones.",`python -m venv .venv && . .venv/bin/activate
+${lab("skill-registry-lab","A registry with a review pipeline, an agent runtime that obeys every skill (the worst case), six benign skills and six malicious ones. In the browser: "+ar(31,"Attack Range Module 31")+".",`python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python -m pytest -q
 python -m app.evaluate
@@ -220,7 +220,7 @@ ${src([["Brave: Unseeable prompt injections in screenshots","https://brave.com/b
 </ul>
 <p>For enterprises: decide whether agentic browsers are allowed on managed devices, and with which sites (no admin consoles, no finance systems) until those controls are verified.</p>
 <h2>Runnable project: browser-agent-lab</h2>
-${lab("browser-agent-lab","A small web (forum, webmail, shop, bank, docs) and an agentic browser that follows instructions it reads. Six attacks, six controls, seven ordinary tasks.",`python -m venv .venv && . .venv/bin/activate
+${lab("browser-agent-lab","A small web (forum, webmail, shop, bank, docs) and an agentic browser that follows instructions it reads. Six attacks, six controls, seven ordinary tasks. In the browser: "+ar(32,"Attack Range Module 32")+".",`python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python -m pytest -q
 python -m app.evaluate
@@ -295,7 +295,7 @@ ${src([["Varonis: ForcedLeak","https://www.varonis.com/blog/forcedleak"],["The H
 <li><b>Review agents and connectors quarterly</b>, like any privileged access.</li>
 </ol>
 <h2>Runnable project: copilot-tenant-lab</h2>
-${lab("copilot-tenant-lab","A small misconfigured tenant with a copilot, a CRM agent, ITSM agents, connectors and a proxy log. Six leaks, six fixes, seven ordinary jobs, plus an audit and a shadow-AI report.",`python -m venv .venv && . .venv/bin/activate
+${lab("copilot-tenant-lab","A small misconfigured tenant with a copilot, a CRM agent, ITSM agents, connectors and a proxy log. Six leaks, six fixes, seven ordinary jobs, plus an audit and a shadow-AI report. In the browser: "+ar(33,"Attack Range Module 33")+".",`python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python -m pytest -q
 python -m app.evaluate
@@ -369,7 +369,7 @@ ${src([["JFrog: CVE-2025-6514, critical mcp-remote RCE","https://jfrog.com/blog/
 </ol>
 ${warn("You need both","Binding to loopback stops the network but not your browser. Host checks stop the browser but not a LAN attacker, who can write any Host header. The lab proves each with a test.")}
 <h2>Runnable project: local-mcp-lab</h2>
-${lab("local-mcp-lab","A simulated laptop with an inspector proxy and two local MCP servers, a browser, a LAN attacker and malicious remote servers. Six attacks, six controls.",`python -m venv .venv && . .venv/bin/activate
+${lab("local-mcp-lab","A simulated laptop with an inspector proxy and two local MCP servers, a browser, a LAN attacker and malicious remote servers. Six attacks, six controls. In the browser: "+ar(34,"Attack Range Module 34")+".",`python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python -m pytest -q
 python -m app.evaluate
@@ -450,7 +450,7 @@ ${src([["MITRE ATLAS: AML.T0102 Generate Malicious Commands, AML.T0017.003 Devel
 <li><b>A code word</b> for executives' urgent requests.</li>
 </ul>
 <h2>Runnable project: ai-threat-hunt-lab</h2>
-${lab("ai-threat-hunt-lab","A benign day of endpoint and network telemetry with six AI-enabled attacks dropped in, six detectors, Sigma-style rules and a false-positive count.",`python -m venv .venv && . .venv/bin/activate
+${lab("ai-threat-hunt-lab","A benign day of endpoint and network telemetry with six AI-enabled attacks dropped in, six detectors, Sigma-style rules and a false-positive count. In the browser: "+ar(35,"Attack Range Module 35")+".",`python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python -m pytest -q
 python -m app.evaluate
@@ -529,7 +529,7 @@ ${src([["Spracklen et al.: We have a package for you! (package hallucinations)",
 <li><b>Inventory.</b> Find the vibe-coded apps already deployed on company domains; they're shadow IT with a database.</li>
 </ul>
 <h2>Runnable project: vibe-audit-lab</h2>
-${lab("vibe-audit-lab","StudyBuddy, an app as an AI builder generated it (SQLite standing in for the hosted database), a six-rule scanner, six exploits and their fixes.",`python -m venv .venv && . .venv/bin/activate
+${lab("vibe-audit-lab","StudyBuddy, an app as an AI builder generated it (SQLite standing in for the hosted database), a six-rule scanner, six exploits and their fixes. In the browser: "+ar(36,"Attack Range Module 36")+".",`python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python -m pytest -q
 python -m app.evaluate
@@ -597,7 +597,7 @@ ${src([["Egashira et al.: Exploiting LLM Quantization (arXiv:2405.18137)","https
 <p><b>AI control</b> (Greenblatt et al., 2023) assumes a capable model might be trying to subvert you, and designs the protocol so it can't succeed even then. An untrusted strong model does the work; a weaker trusted model scores every output for suspicion; a small human audit budget goes to the most suspicious. In the lab, backdoored functions pass every test; trusted monitoring plus a 5% audit catches them.</p>
 <p><b>Insider risk at AI labs.</b> RAND's December 2026 report on frontier labs lists seven insider threat profiles and 102 mitigations, from weight access controls to monitoring of AI agents that now act as insiders themselves. Frontier-lab security roles ask for exactly this mix: classic insider-risk programs plus sabotage and scheming evaluations.</p>
 <h2>Runnable project: frontier-risks-lab</h2>
-${lab("frontier-risks-lab","Six small models: watermark removal versus signed provenance, a federated backdoor, a quantization backdoor, a malicious LoRA merge, a robot steered by a sign, and an AI-control protocol.",`python -m venv .venv && . .venv/bin/activate
+${lab("frontier-risks-lab","Six small models: watermark removal versus signed provenance, a federated backdoor, a quantization backdoor, a malicious LoRA merge, a robot steered by a sign, and an AI-control protocol. In the browser: "+ar(37,"Attack Range Module 37")+".",`python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python -m pytest -q
 python -m app.evaluate
