@@ -114,7 +114,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .themebtn .sun{display:none}:root:not([data-theme="light"]) .themebtn .moon{display:block}}
 
 /* stepper: where am I */
-.tasknav{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--panel-2);padding:3px;border-radius:11px;margin-bottom:10px}
+.tasknav{display:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--panel-2);padding:3px;border-radius:11px;margin-bottom:10px}
 .inmod .tasknav{display:grid}
 .tasknav a{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.85rem;color:var(--muted);text-decoration:none;padding:7px 8px;border-radius:var(--r-sm);min-width:0;transition:background .15s,color .15s}
 .tasknav a:hover{color:var(--fg)}
@@ -493,6 +493,7 @@ canvas.imgprev{width:100%;max-width:480px;height:auto;border:1px solid var(--lin
         <a href="#" data-t="t-walk"><i>2</i><b>The attack</b></a>
         <a href="#" data-t="t-lab"><i>3</i><b>Lab</b> <span id="labcount"></span></a>
         <a href="#" data-t="t-build"><i>4</i><b>Build</b></a>
+        <a href="#" data-t="t-deep"><i>5</i><b>Deep dive</b></a>
       </nav>
     </div></div>
 
@@ -633,6 +634,11 @@ canvas.imgprev{width:100%;max-width:480px;height:auto;border:1px solid var(--lin
             <div class="build-b"><div id="stgbuild"></div></div>
           </div>
         </section>
+
+        <section class="task" id="t-deep">
+          <div class="taskhead"><h3 class="tname">Deep dive</h3><span class="tmeta" id="deepcount"></span></div>
+          <div class="tbody"><div id="stgdeep"></div></div>
+        </section>
       </section>
     </div>
 
@@ -652,6 +658,10 @@ canvas.imgprev{width:100%;max-width:480px;height:auto;border:1px solid var(--lin
   </div>
 </div>
 
+<script src="attack-range-deep.js"></script>
+<script src="attack-range-deep-2.js"></script>
+<script src="attack-range-deep-3.js"></script>
+<script src="attack-range-deep-4.js"></script>
 <script>
 "use strict";
 /* ============================ helpers ============================ */
@@ -5064,7 +5074,7 @@ function renderModule(s){
   const n=s.n,m=MOD[n];
   $("#stgtags").innerHTML='<span class="tag">Module '+n+'</span><span class="tag">'+esc(phaseOf(n))+'</span><span class="tag">'+esc(s.weeks)+'</span>'+s.tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join("");
   $("#stgtitle").textContent=s.title;
-  $("#stgsub").textContent="Theory → how the attack works → "+m.labs.length+" hands-on lab"+(m.labs.length>1?"s":"")+" → build the defence"+(s.after?" · best taken after Module "+s.after:"");
+  $("#stgsub").textContent="Theory → how the attack works → "+m.labs.length+" hands-on lab"+(m.labs.length>1?"s":"")+" → build the defence"+(window.ARDEEP&&ARDEEP[n]?" → deep dive":"")+(s.after?" · best taken after Module "+s.after:"");
   $("#stgwhy").textContent=s.why;
   $("#modtheory").innerHTML=m.theory.map(p=>"<p>"+p+"</p>").join("");
   const learn=$("#stglearn");learn.innerHTML="";
@@ -5094,6 +5104,7 @@ function renderModule(s){
   const sr=ce("p","stretch");sr.innerHTML="<b>Stretch:</b> ";sr.appendChild(document.createTextNode(s.build.stretch));b.appendChild(sr);
   const fm=$("#stgfm");fm.innerHTML="";
   s.fm.concat(FMX[s.n]||[]).forEach(([a,t],i)=>{if(!FMN[a])return;const d=ce("details","fmd");const sm=ce("summary");sm.textContent=t;d.appendChild(sm);const b2=ce("div","fmn");b2.innerHTML=FMN[a];b2.querySelectorAll('a[href^="http"]').forEach(x=>{x.target="_blank";x.rel="noopener";});d.appendChild(b2);fm.appendChild(d);});
+  if(window.renderDeep)renderDeep(s);
   const fl=ce("a","fmall");fl.href=FM.replace(/#$/,"");fl.target="_blank";fl.rel="noopener";fl.textContent="Open the full Field Manual ↗";fm.appendChild(fl);
 }
 function renderPills(){
@@ -5130,8 +5141,8 @@ function openModule(n,labId,fromPill){
 const openStage=n=>openModule(n);
 const openLab=id=>{const n=modOf(id);if(n)openModule(n,id);};
 /* ---- steps: one at a time, remembered per module ---- */
-const STEPS=["t-theory","t-walk","t-lab","t-build"];
-const STEPNAME={"t-theory":"Theory","t-walk":"The attack","t-lab":"Lab","t-build":"Build"};
+const STEPS=["t-theory","t-walk","t-lab","t-build","t-deep"];
+const STEPNAME={"t-theory":"Theory","t-walk":"The attack","t-lab":"Lab","t-build":"Build","t-deep":"Deep dive"};
 const SKEY="aisec_steps_v1";
 let seen={},curStep="t-theory",navBack=null,navNext=null;
 try{const r=localStorage.getItem(SKEY);if(r)seen=JSON.parse(r)||{};}catch(e){seen={};}
@@ -5158,7 +5169,7 @@ function updateSteps(){
     a.querySelector("i").textContent=done?"✓":String(i+1);
     if(id===curStep)a.setAttribute("aria-current","step");else a.removeAttribute("aria-current");
   });
-  let bl="",nl="",where="Step "+(STEPS.indexOf(curStep)+1)+" of 4";
+  let bl="",nl="",where="Step "+(STEPS.indexOf(curStep)+1)+" of "+STEPS.length;
   navBack=null;navNext=null;
   if(curStep==="t-theory"){nl="Next: How the attack works";navNext=()=>showStep("t-walk");}
   else if(curStep==="t-walk"){bl="Theory";navBack=()=>showStep("t-theory");nl="Start the lab";navNext=()=>showStep("t-lab");}
@@ -5166,8 +5177,10 @@ function updateSteps(){
     where+=" · lab "+(li+1)+" of "+ls.length;
     if(li>0){bl="Previous lab";navBack=()=>openModule(n,ls[li-1],true);}else{bl="The attack";navBack=()=>showStep("t-walk");}
     if(li<ls.length-1){nl="Next lab";navNext=()=>openModule(n,ls[li+1],true);}else{nl="Next: Build the defence";navNext=()=>showStep("t-build");}
+  } else if(curStep==="t-build"&&window.ARDEEP&&ARDEEP[n]){
+    bl="Lab";navBack=()=>showStep("t-lab");nl="Next: Deep dive";navNext=()=>showStep("t-deep");
   } else {
-    bl="Lab";navBack=()=>showStep("t-lab");
+    if(curStep==="t-deep"){bl="Build";navBack=()=>showStep("t-build");}else{bl="Lab";navBack=()=>showStep("t-lab");}
     const j=ORDER.indexOf(n);
     if(j<ORDER.length-1){nl="Next module";navNext=()=>openModule(ORDER[j+1]);}else{nl="Back to all modules";navNext=goHome;}
   }

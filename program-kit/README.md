@@ -1,5 +1,7 @@
 # program-kit: running an AI security program, maturity, roles and interview prep
 
+> **Deep dive:** [DEEP_DIVE.md](DEEP_DIVE.md) runs this lab as a realistic engagement, with a guided walkthrough, six graded challenges (bronze, silver, gold; 100 points with time estimates), a scoring band, a write-up rubric and instructor notes.
+
 **Hands-on kit for:** Academy Level 31 (Career and the AI security program), the Field Manual's
 *Running an AI security program* section, and Attack Range Module 29.
 

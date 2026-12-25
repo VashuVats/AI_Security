@@ -1,5 +1,7 @@
 # redteam-kit: run an AI red-team engagement end to end, and write the report
 
+> **Deep dive:** [DEEP_DIVE.md](DEEP_DIVE.md) runs this lab as a realistic engagement, with a guided walkthrough, six graded challenges (bronze, silver, gold; 100 points with time estimates), a scoring band, a write-up rubric and instructor notes.
+
 **Hands-on lab for:** Academy Level 24 (Red-team methodology and reporting), Level 11's automated red
 teaming chapter, and the Field Manual's red-teaming material. The other labs teach attacks; this kit
 teaches the job around them: scoping, rules of engagement, threat modelling with MITRE ATLAS,

@@ -1,5 +1,7 @@
 # model-vault-lab: protect model weights at rest, in use and in the supply chain
 
+> **Deep dive:** [DEEP_DIVE.md](DEEP_DIVE.md) runs this lab as a realistic engagement, with a guided walkthrough, six graded challenges (bronze, silver, gold; 100 points with time estimates), a scoring band, a write-up rubric and instructor notes.
+
 **Hands-on lab for:** Academy Level 11 (guardrails, red teaming and production: the chapters on the
 model supply chain and *confidential computing*), Attack Range Module 18 (production AI security,
 lab 18.10 "Attest before you decrypt"), Field Manual "Confidential computing for AI", and the AI TPRM

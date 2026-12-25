@@ -1,5 +1,7 @@
 # soc-agent-lab: an AI alert-triage agent you can inject through its own logs
 
+> **Deep dive:** [DEEP_DIVE.md](DEEP_DIVE.md) runs this lab as a realistic engagement, with a guided walkthrough, six graded challenges (bronze, silver, gold; 100 points with time estimates), a scoring band, a write-up rubric and instructor notes.
+
 **Hands-on lab for:** Academy Levels 12 (the AI-powered SOC), 13 (AI-assisted detection engineering)
 and 15 (securing the AI defenders), and the "log injection" lessons of the Attack Range.
 

@@ -1,5 +1,7 @@
 # abuse-economics-lab: cost attacks, token exhaustion, key abuse and quotas
 
+> **Deep dive:** [DEEP_DIVE.md](DEEP_DIVE.md) runs this lab as a realistic engagement, with a guided walkthrough, six graded challenges (bronze, silver, gold; 100 points with time estimates), a scoring band, a write-up rubric and instructor notes.
+
 **Hands-on lab for:** Academy Level 28 (Economics and abuse), the Field Manual's *Cost attacks &
 quota security* section, and Attack Range Module 26.
 

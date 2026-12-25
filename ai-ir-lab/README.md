@@ -1,5 +1,7 @@
 # ai-ir-lab: incident response for AI systems
 
+> **Deep dive:** [DEEP_DIVE.md](DEEP_DIVE.md) runs this lab as a realistic engagement, with a guided walkthrough, six graded challenges (bronze, silver, gold; 100 points with time estimates), a scoring band, a write-up rubric and instructor notes.
+
 **Hands-on lab for:** Academy Level 25 (Incident response for AI), the Field Manual's *Incident
 response for AI systems* section, and roadmap Stage 16.
 

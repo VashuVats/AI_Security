@@ -1,5 +1,7 @@
 # rag-shield-lab: chunk-level authorization, filter injection, retrieval poisoning, embedding inversion
 
+> **Deep dive:** [DEEP_DIVE.md](DEEP_DIVE.md) runs this lab as a realistic engagement, with a guided walkthrough, six graded challenges (bronze, silver, gold; 100 points with time estimates), a scoring band, a write-up rubric and instructor notes.
+
 **Hands-on lab for:** Academy Level 22 (RAG security in depth), Attack Range Module 20 (RAG access
 control and secure ingestion), and the Field Manual's RAG security section. It goes past
 `secure-rag-lab/` (tenant and document ACLs, caching, spotlighting, output sanitising) into the

@@ -1,5 +1,7 @@
 # swarm-guard-lab: multi-agent and agent-memory security
 
+> **Deep dive:** [DEEP_DIVE.md](DEEP_DIVE.md) runs this lab as a realistic engagement, with a guided walkthrough, six graded challenges (bronze, silver, gold; 100 points with time estimates), a scoring band, a write-up rubric and instructor notes.
+
 **Hands-on lab for:** Academy Level 26 (Multi-agent systems, memory and containment), the Field
 Manual's *Multi-agent & agent memory* section, and Attack Range Module 24.
 

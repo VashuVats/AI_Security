@@ -1,5 +1,7 @@
 # mlsecops-lab: a promotion gate for models, from hub download to production
 
+> **Deep dive:** [DEEP_DIVE.md](DEEP_DIVE.md) runs this lab as a realistic engagement, with a guided walkthrough, six graded challenges (bronze, silver, gold; 100 points with time estimates), a scoring band, a write-up rubric and instructor notes.
+
 **Hands-on lab for:** Academy Level 21 (Supply chain and MLSecOps), Level 11's model supply chain
 chapter, and the Field Manual's *AI supply chain security* section. It complements
 `model-vault-lab/` (encryption, confidential computing, basic pickle scanning) by focusing on the

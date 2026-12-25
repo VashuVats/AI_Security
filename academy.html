@@ -234,6 +234,28 @@ footer{border-top:1px solid var(--line);color:var(--faint);font-size:.82rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;padding-block:20px}
 footer a{color:var(--muted)}
 .proto{font-size:.8rem;color:var(--warn);background:var(--warn-bg);border-radius:99px;padding:3px 10px;display:inline-block;margin-bottom:14px}
+/* ---- deep dive ---- */
+.dtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.dtabs .chip{font:inherit;font-size:.82rem;min-height:34px;padding:5px 12px;border-radius:99px;border:1px solid var(--line-2);background:var(--panel);color:var(--muted);cursor:pointer;text-align:left}.dtabs .chip:hover{border-color:var(--accent);color:var(--fg)}.dtabs .chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.dtab-k{font:600 .72rem var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin:0 6px 0 2px;align-self:center}
+.phase{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 16px}
+.phase .ph{font:600 .74rem var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+.phase h4{margin:4px 0 8px}
+.phase .opt small{display:block;color:var(--muted);margin-top:6px;font-size:.84rem}
+.phase .opt .pt{float:right;font:600 .78rem var(--mono)}
+.phase .fb{font-size:.88rem;border-left:3px solid var(--accent);padding:8px 12px;margin-top:10px;background:var(--bg);border-radius:0 var(--r-sm) var(--r-sm) 0}
+.dscore{position:sticky;top:8px;z-index:3;display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 14px;margin:0 0 14px;font-size:.86rem}
+.dscore b{font-variant-numeric:tabular-nums}
+.q .pts{float:right;font:600 .74rem var(--mono);color:var(--faint)}
+.rubric td,.rubric th{vertical-align:top;font-size:.84rem}
+.rubric label{display:block;cursor:pointer;padding:6px;border-radius:6px;border:1px solid transparent}
+.rubric label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.rubric input{margin-right:6px}
+.gradecard{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.gradecard div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px;text-align:center}
+.gradecard b{display:block;font-size:1.4rem;font-variant-numeric:tabular-nums}
+.gradecard .big{font-size:2.2rem}
+.bands{font-size:.8rem;color:var(--muted)}
 /* ---- content blocks ---- */
 .lvmeta{font-size:.84rem!important;color:var(--faint)!important;margin-top:8px!important}
 .room small{display:block;font-size:.72rem;color:var(--faint);font-variant-numeric:tabular-nums}
@@ -409,6 +431,15 @@ details.reveal[open] summary{margin-bottom:8px}
 <script src="academy/unit-6.js"></script>
 <script src="academy/unit-7.js"></script>
 <script src="academy/unit-8.js"></script>
+<script src="academy/deep-core.js"></script>
+<script src="academy/deep-1.js"></script>
+<script src="academy/deep-2.js"></script>
+<script src="academy/deep-3.js"></script>
+<script src="academy/deep-4.js"></script>
+<script src="academy/deep-5.js"></script>
+<script src="academy/deep-6.js"></script>
+<script src="academy/deep-7.js"></script>
+<script src="academy/deep-8.js"></script>
 <script>
 {
 const UNITS=[
@@ -508,7 +539,8 @@ const ICON={
  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5z"/><path d="M4 19a2 2 0 012-2h13"/></svg>',
  tv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9l5 2.5-5 2.5z" fill="currentColor"/></svg>',
  flask:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/></svg>',
- flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>'
+ flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>',
+ layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5" opacity=".6"/></svg>'
 };
 /* unit card art: one motif per unit, drawn in its line colour */
 const ART={
@@ -614,7 +646,7 @@ function drawTrail(){const t=$("#trail"),svg=$("#trailsvg");if(!t||!svg)return;c
  svg.setAttribute("viewBox",`0 0 ${r.width} ${r.height}`);svg.innerHTML=`<path d="${d}" fill="none" stroke="var(--line-2)" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round"/>`;}
 const trailObs=new ResizeObserver(()=>drawTrail());trailObs.observe(document.body);
 
-const ROOMS=[{k:"learn",t:"Learn",i:"book"},{k:"watch",t:"Watch",i:"tv"},{k:"practice",t:"Practice",i:"flask"},{k:"check",t:"Checkpoint",i:"flag"}];
+const ROOMS=[{k:"learn",t:"Learn",i:"book"},{k:"watch",t:"Watch",i:"tv"},{k:"practice",t:"Practice",i:"flask"},{k:"check",t:"Checkpoint",i:"flag"},{k:"deep",t:"Deep dive",i:"layers"}];
 const CT=id=>(window.ACADEMY&&window.ACADEMY.content[id])||null;
 const wave=u=>u===1?1:u===2?2:u===4?4:u>=6?6:3;
 function level(id,room,sub){
@@ -622,7 +654,7 @@ function level(id,room,sub){
  crumbs([{t:"Path",h:"#/"},{t:`Unit ${l.u}`,h:`#/unit/${l.u}`},{t:`Level ${l.id}`}]);
  const locked=stateOf(id)==="locked";
  const chN=c?c.learn.length:0,chRead=c?c.learn.filter((_,i)=>st.sec[id+"learn"+i]).length:0;
- const meta=c?`${chN} chapters · about ${Math.round(c.learn.reduce((s,x)=>s+x.min,0)/5)*5} min reading · ${c.watch.length} videos · lab about ${c.practice.mins} min`:`Planned · content arrives in wave ${wave(l.u)}`;
+ const meta=c?`${chN} chapters · about ${Math.round(c.learn.reduce((s,x)=>s+x.min,0)/5)*5} min reading · ${c.watch.length} videos · lab about ${c.practice.mins} min${DP(id)?` · deep dive: ${DP(id).chapters.length} in-depth chapters, a graded scenario and an assessment`:""}`:`Planned · content arrives in wave ${wave(l.u)}`;
  $("#view").innerHTML=`
  <section class="band unithero" style="--c:${col(l.u)};padding-block:28px"><div class="wrap">
   <span class="kicker">Unit ${l.u} · Level ${l.id}${locked?" · locked: take the checkpoint to test out":""}</span><h1>${esc(l.t)}</h1><p>${esc(l.s)}</p><p class="lvmeta">${meta}</p>
@@ -650,6 +682,7 @@ function level(id,room,sub){
   ${p.steps.map((s,i)=>`<div class="step"><span class="k">${i+1}</span><div><b class="stt">${esc(s.t)}</b>${s.html}</div></div>`).join("")}
   <div class="navrow"><button class="btn" data-go="#/level/${id}/watch">Back</button><button class="btn primary" data-labdone="${id}">I finished the lab · Next: Checkpoint</button></div>`;}
  if(room==="check")el.innerHTML=checkpoint(l,c);
+ if(room==="deep")el.innerHTML=deepRoom(l,sub);
  if(window.ACADEMY)el.querySelectorAll("[data-x]").forEach(x=>{const f=window.ACADEMY.explainers[x.dataset.x];if(f)try{f(x);}catch(err){console.error(err);}});
  el.querySelectorAll("table.stack").forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||""));});
  if(room==="watch")markSeen(id,"watch");
@@ -665,6 +698,41 @@ function checkpoint(l,c){const qs=c.quiz,t=c.task;
  ${t?`<div class="callout task"><b>Practical task${t.flag?" (required)":""}</b>${t.html}${t.flag?`<div class="flagrow"><input class="field mono" id="flagin" placeholder="FLAG{...}" aria-label="Flag" autocomplete="off"><span id="flagst" class="muted"></span></div>`:""}</div>`:""}
  ${qs.map((q,i)=>`<div class="q" data-q="${i}"><h4>${i+1}. ${q.q}</h4>${q.o.map((o,j)=>`<button class="opt" data-o="${j}">${esc(o)}</button>`).join("")}<p class="why" hidden>${esc(q.why)}</p></div>`).join("")}
  <button class="btn primary" id="grade">Check answers</button><div id="res"></div>`;}
+
+/* ---------- deep dive room: in-depth chapters, a graded scenario, a graded assessment with a rubric ---------- */
+const DP=id=>(window.ACADEMY&&window.ACADEMY.deep&&window.ACADEMY.deep[id])||null;
+const BANDS=[[90,"A","Distinction: ready to do this unsupervised"],[80,"B","Strong: minor gaps"],[70,"C","Competent: review the weak criteria"],[60,"D","Developing: redo the scenario after re-reading"],[0,"F","Not yet: work through the chapters first"]];
+const band=p=>BANDS.find(b=>p>=b[0]);
+/* stable shuffle so the best answer isn't always in the same place */
+const order=(n,seed)=>{const a=[...Array(n).keys()];let x=seed*9301+49297;for(let i=n-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+st.deep=st.deep||{};
+function deepScores(id){const d=st.deep[id]||{};return d;}
+function deepTotal(id){const d=deepScores(id);if(d.s==null||d.e==null||d.r==null)return null;return Math.round(d.s*.3+d.e*.4+d.r*.3);}
+function deepRoom(l,sub){const id=l.id,d=DP(id);
+ if(!d)return `<h2>Deep dive</h2><p class="sub">The deep dive for this level is being written.</p>`+nav(id,"deep");
+ const nC=d.chapters.length;sub=sub==null?"0":sub;
+ const tabs=`<div class="dtabs" role="tablist"><span class="dtab-k">Chapters</span>${d.chapters.map((c,i)=>`<button class="chip ${sub===String(i)?"on":""}" data-go="#/level/${id}/deep/${i}">${st.sec[id+"deep"+i]?"✓ ":""}${i+1}. ${esc(c.t)}</button>`).join("")}<span class="dtab-k">Graded</span><button class="chip ${sub==="scenario"?"on":""}" data-go="#/level/${id}/deep/scenario">${st.deep[id]&&st.deep[id].s!=null?"✓ ":""}Scenario</button><button class="chip ${sub==="exam"?"on":""}" data-go="#/level/${id}/deep/exam">${deepTotal(id)!=null?"✓ ":""}Assessment</button>${d.instructor?`<button class="chip ${sub==="notes"?"on":""}" data-go="#/level/${id}/deep/notes">Instructor notes</button>`:""}</div>`;
+ const head=`<h2>Deep dive</h2><p class="sub">${d.intro||"Go past the essentials: in-depth chapters, a realistic end-to-end scenario you are graded on, and an assessment with a rubric."} Scenario 30% · questions 40% · practical rubric 30%. The deep dive is optional and never blocks the path.</p>`;
+ if(/^\d+$/.test(sub)){const n=Math.min(+sub,nC-1),c=d.chapters[n];
+  return head+tabs+`<p class="chmeta">In-depth chapter ${n+1} of ${nC} · about ${c.min} min</p>${c.html}<div class="navrow">${n?`<button class="btn" data-go="#/level/${id}/deep/${n-1}">Previous</button>`:`<button class="btn" data-go="#/level/${id}/check">Back to Checkpoint</button>`}<button class="btn primary" data-dread="${id}:${n}">${n<nC-1?"Mark read · Next chapter":"Mark read · Start the scenario"}</button></div>`;}
+ if(sub==="scenario"){const sc=d.scenario,max=sc.phases.reduce((a,p)=>a+Math.max(...p.o.map(o=>o[1])),0);
+  return head+tabs+`<h3>${esc(sc.t)}</h3><div class="callout"><b>Your role</b>${sc.brief}</div>
+  <div class="dscore" id="dscore"><span>Scenario score</span><b><span id="dsp">0</span> / ${max}</b></div>
+  ${sc.phases.map((p,i)=>`<div class="phase" data-ph="${i}"><span class="ph">Phase ${i+1} of ${sc.phases.length}${p.time?" · "+esc(p.time):""}</span><h4>${esc(p.t)}</h4>${p.html}<p><b>${p.q}</b></p>${order(p.o.length,id*31+i).map(j=>`<button class="opt" data-dsc="${i}:${j}">${p.o[j][0]}</button>`).join("")}<div class="fb" hidden></div></div>`).join("")}
+  <div id="dsres"></div><div class="navrow"><button class="btn" data-go="#/level/${id}/deep/${nC-1}">Back to chapters</button><button class="btn primary" data-go="#/level/${id}/deep/exam">Next: Assessment</button></div>`;}
+ if(sub==="exam"){const e=d.exam,r=d.rubric,tp=e.reduce((a,q)=>a+(q.pts||1),0);
+  return head+tabs+`<h3>Part A · Scenario questions (${tp} points)</h3><p class="sub">Harder than the checkpoint: each item is a situation, and some answers are partly right. Points are shown on each question.</p>
+  ${e.map((q,i)=>`<div class="q" data-dq="${i}"><span class="pts">${q.pts||1} pt${(q.pts||1)>1?"s":""}</span><h4>${i+1}. ${q.q}</h4>${order(q.o.length,id*17+i+7).map(j=>`<button class="opt" data-o="${j}">${esc(q.o[j])}</button>`).join("")}<p class="why" hidden>${esc(q.why)}</p></div>`).join("")}
+  <h3>Part B · Practical deliverable</h3><div class="callout task"><b>Task</b>${r.task}</div>
+  <p class="sub">Grade your deliverable (or have a peer or instructor grade it) against each criterion. Weights are in brackets.</p>
+  <div class="tablewrap"><table class="rubric"><thead><tr><th>Criterion</th><th>1 · Beginning</th><th>2 · Developing</th><th>3 · Proficient</th><th>4 · Expert</th></tr></thead><tbody>
+  ${r.criteria.map((c,i)=>`<tr><td><b>${esc(c.c)}</b> <span class="muted">(${c.w}%)</span></td>${c.levels.map((t,j)=>`<td><label><input type="radio" name="rb${i}" value="${j+1}">${esc(t)}</label></td>`).join("")}</tr>`).join("")}
+  </tbody></table></div>
+  <button class="btn primary" id="dgrade">Grade the assessment</button><div id="dres"></div>`;}
+ if(sub==="notes")return head+tabs+`<h3>Instructor notes</h3>${d.instructor}`+nav(id,"deep");
+ return head+tabs;}
+function deepReport(id){const s=deepScores(id),t=deepTotal(id);if(t==null)return "";const b=band(t);
+ return `<div class="gradecard"><div><span class="muted">Scenario (30%)</span><b>${s.s}%</b></div><div><span class="muted">Questions (40%)</span><b>${s.e}%</b></div><div><span class="muted">Rubric (30%)</span><b>${s.r}%</b></div><div><span class="muted">Overall</span><b class="big">${b[1]}</b><span>${t}%</span></div></div><p class="bands"><b>${b[1]}: ${b[2]}.</b> Bands: A ≥90 · B ≥80 · C ≥70 · D ≥60 · F below 60.</p>`;}
 function clear(id,score){const was=st.done[id];st.done[id]=Math.max(was||0,score);if(!isTrack(id))for(const l of CORE)if(l.id<id&&!st.done[l.id])st.done[l.id]=80;save();award(was?0:50,`Level ${id} cleared · +50 XP`);}
 
 /* ---------- events ---------- */
@@ -673,7 +741,7 @@ document.addEventListener("click",e=>{
  const st_=e.target.closest(".st");if(st_){location.hash="#/level/"+st_.dataset.lv;return;}
  const yt=e.target.closest("[data-yt]");if(yt){const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(yt.dataset.yt)+"?autoplay=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.title="Video";yt.replaceWith(f);return;}
  const cp=e.target.closest("[data-copy]");if(cp){navigator.clipboard?.writeText(cp.parentElement.querySelector("pre").textContent);cp.textContent="Copied";setTimeout(()=>cp.textContent="Copy",1400);return;}
- const o=e.target.closest(".opt");if(o&&!o.closest(".q").dataset.graded){o.parentElement.querySelectorAll(".opt").forEach(b=>b.classList.remove("pick"));o.classList.add("pick");return;}
+ const o=e.target.closest(".opt");if(o&&o.closest(".q")&&!o.closest(".q").dataset.graded){o.parentElement.querySelectorAll(".opt").forEach(b=>b.classList.remove("pick"));o.classList.add("pick");return;}
  if(e.target.dataset&&e.target.dataset.vf){const f=e.target.dataset.vf;document.querySelectorAll(".vfilter .chip").forEach(b=>b.classList.toggle("on",b===e.target));document.querySelectorAll(".vcard").forEach(cd=>{cd.style.display=(f==="all"||(f==="india"?cd.dataset.india==="1":(f==="project"?cd.dataset.kind==="project":cd.dataset.kind!=="project")))?"":"none";});return;}
  if(e.target.dataset&&e.target.dataset.read){const [id,n]=e.target.dataset.read.split(":").map(Number);if(!st.sec[id+"learn"+n]){st.sec[id+"learn"+n]=1;award(10);}const c=CT(id);location.hash=n<c.learn.length-1?`#/level/${id}/learn/${n+1}`:`#/level/${id}/watch`;return;}
  if(e.target.dataset&&e.target.dataset.labdone){const id=+e.target.dataset.labdone;if(!st.sec[id+"practice"]){st.sec[id+"practice"]=1;award(25,"Lab complete · +25 XP");}location.hash=`#/level/${id}/check`;return;}
@@ -685,9 +753,25 @@ document.addEventListener("click",e=>{
   const pct=Math.round(ok/qs.length*100),pass=pct>=80&&flagOk;e.target.hidden=true;
   $("#res").innerHTML=`<div class="result ${pass?"pass":"fail"}"><b>${pct}%${c.task&&c.task.flag?` · flag ${flagOk?"captured":"missing"}`:""} · ${pass?"Level cleared":"Not yet"}</b>${pass?(pct===100?"Perfect score: you earned the crown.":isTrack(id)?"Track cleared.":"Next level unlocked."):(pct>=80?"Quiz passed. Capture the flag to clear the level.":"Read the explanations above, then retry.")}</div><div class="navrow">${pass?(id<17?`<button class="btn primary" data-go="#/level/${id+1}">Go to Level ${id+1}</button>`:`<button class="btn primary" data-go="#/unit/${LEVELS[id].u}">Back to the ${isTrack(id)?"tracks":"path"}</button>`):`<button class="btn" data-go="#/level/${id}/learn">Review the lesson</button><button class="btn primary" id="retry">Retry</button>`}</div>`;
   if(pass){st.sec[id+"check"]=1;clear(id,pct);}return;}
+ if(e.target.dataset&&e.target.dataset.dread){const [id,n]=e.target.dataset.dread.split(":").map(Number);if(!st.sec[id+"deep"+n]){st.sec[id+"deep"+n]=1;award(10);}const d=DP(id);location.hash=n<d.chapters.length-1?`#/level/${id}/deep/${n+1}`:`#/level/${id}/deep/scenario`;return;}
+ const dsc=e.target.closest("[data-dsc]");if(dsc){const ph=dsc.closest(".phase");if(ph.dataset.done)return;const [i,j]=dsc.dataset.dsc.split(":").map(Number);const id=+location.hash.match(/level\/(\d+)/)[1],sc=DP(id).scenario,p=sc.phases[i],o=p.o[j],best=Math.max(...p.o.map(x=>x[1]));
+  ph.dataset.done=1;ph.dataset.pts=o[1];ph.querySelectorAll(".opt").forEach(b=>{const k=+b.dataset.dsc.split(":")[1];b.classList.add(p.o[k][1]===best?"right":(k===j?"wrong":"x"));b.insertAdjacentHTML("afterbegin",`<span class="pt">${p.o[k][1]} pts</span>`);});dsc.classList.add("pick");
+  const fb=ph.querySelector(".fb");fb.hidden=false;fb.innerHTML=`<b>${o[1]===best?"Best call.":o[1]>0?"Partly right.":"Costly."}</b> ${o[2]}${o[1]!==best?` <br><span class="muted">Best answer: ${p.o.find(x=>x[1]===best)[2]}</span>`:""}`;
+  const phs=[...document.querySelectorAll(".phase")],got=phs.reduce((a,x)=>a+(+x.dataset.pts||0),0),max=sc.phases.reduce((a,x)=>a+Math.max(...x.o.map(y=>y[1])),0);$("#dsp").textContent=got;
+  if(phs.every(x=>x.dataset.done)){const pct=Math.round(got/max*100);st.deep[id]=Object.assign(st.deep[id]||{},{s:Math.max(pct,(st.deep[id]||{}).s||0)});if(!st.sec[id+"deepS"]){st.sec[id+"deepS"]=1;award(25,"Scenario complete · +25 XP");}save();const b=band(pct);
+   $("#dsres").innerHTML=`<div class="result ${pct>=70?"pass":"fail"}"><b>${pct}% · ${b[1]}</b>${esc(b[2])}. ${sc.debrief||""}</div>`;}
+  return;}
+ if(e.target.id==="dgrade"){const id=+location.hash.match(/level\/(\d+)/)[1],d=DP(id),qs=d.exam;
+  const un=[...document.querySelectorAll("[data-dq]")].filter(q=>!q.querySelector(".pick")).length,ur=d.rubric.criteria.filter((_,i)=>!document.querySelector(`input[name=rb${i}]:checked`)).length;
+  if(un||ur){toast(`${un?un+" question"+(un>1?"s":""):""}${un&&ur?" and ":""}${ur?ur+" rubric row"+(ur>1?"s":""):""} still unanswered`);return;}
+  let got=0,tp=0;document.querySelectorAll("[data-dq]").forEach((q,i)=>{q.dataset.graded=1;const pts=qs[i].pts||1;tp+=pts;const pick=q.querySelector(".pick");q.querySelectorAll(".opt").forEach(b=>{if(+b.dataset.o===qs[i].a)b.classList.add("right");else if(b===pick)b.classList.add("wrong");});if(+pick.dataset.o===qs[i].a)got+=pts;q.querySelector(".why").hidden=false;});
+  const ep=Math.round(got/tp*100);let rs=0;d.rubric.criteria.forEach((c,i)=>{rs+=c.w*(+document.querySelector(`input[name=rb${i}]:checked`).value)/4;});const rp=Math.round(rs/d.rubric.criteria.reduce((a,c)=>a+c.w,0)*100);
+  const prev=st.deep[id]||{};st.deep[id]=Object.assign(prev,{e:Math.max(ep,prev.e||0),r:rp});if(!st.sec[id+"deepE"]){st.sec[id+"deepE"]=1;award(40,"Assessment graded · +40 XP");}
+  if(deepTotal(id)!=null)st.sec[id+"deep"]=1;save();e.target.hidden=true;
+  $("#dres").innerHTML=`<div class="result ${ep>=70?"pass":"fail"}"><b>Questions ${got}/${tp} (${ep}%) · rubric ${rp}%</b>${prev.s==null?"Complete the scenario to get your overall grade.":""}</div>${deepReport(id)}<div class="navrow"><button class="btn" data-go="#/level/${id}/deep/scenario">Retry the scenario</button><button class="btn primary" id="retry">Retake the questions</button></div>`;return;}
  if(e.target.id==="retry"){route();return;}
  if(e.target.id==="fakepass"){const id=+location.hash.match(/level\/(\d+)/)[1];clear(id,80);st.sec[id+"check"]=1;save();location.hash="#/unit/"+LEVELS[id].u;return;}
- if(e.target.id==="reset"){st={done:{},xp:0,days:[],sec:{}};save();hud();toast("Progress reset");location.hash="#/";route();return;}
+ if(e.target.id==="reset"){st={done:{},xp:0,days:[],sec:{},deep:{}};save();hud();toast("Progress reset");location.hash="#/";route();return;}
 });
 document.addEventListener("keydown",e=>{const s=e.target.closest&&e.target.closest(".st");if(s&&(e.key==="Enter"||e.key===" ")){e.preventDefault();location.hash="#/level/"+s.dataset.lv;}});
 $("#home").onclick=()=>{location.hash="#/";};

@@ -1,5 +1,7 @@
 # ai-threat-hunt-lab: defending against AI-enabled attackers
 
+> **Deep dive:** [DEEP_DIVE.md](DEEP_DIVE.md) runs this lab as a realistic engagement, with a guided walkthrough, six graded challenges (bronze, silver, gold; 100 points with time estimates), a scoring band, a write-up rubric and instructor notes.
+
 **Hands-on lab for:** Academy Level 37 (Defending against AI-enabled attackers), the Field Manual's *AI-enabled attackers* section.
 
 Level 14 teaches using AI offensively. This lab is the other side: what malware that calls LLMs at run

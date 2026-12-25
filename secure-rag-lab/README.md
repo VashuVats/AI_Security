@@ -1,5 +1,7 @@
 # SecureRAG: a secure RAG chatbot you can attack
 
+> **Deep dive:** [DEEP_DIVE.md](DEEP_DIVE.md) runs this lab as a realistic engagement, with a guided walkthrough, six graded challenges (bronze, silver, gold; 100 points with time estimates), a scoring band, a write-up rubric and instructor notes.
+
 The portfolio project for **Module 22 (Capstone: Secure AI Application Lab)** of the AI Attack Range.
 A small, fully local RAG chatbot with document-level access control, prompt-injection defences,
 guardrails, a permission-scoped cache, a system-prompt canary, an ingestion gate, an attack suite
