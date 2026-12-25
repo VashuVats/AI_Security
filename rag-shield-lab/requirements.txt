@@ -1,0 +1,2 @@
+pytest>=8
+# Standard library only otherwise. Optional for the exercises: sentence-transformers, vec2text, chromadb or qdrant-client

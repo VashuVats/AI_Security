@@ -8,7 +8,7 @@ It takes a security analyst from zero AI knowledge to AI security engineer.
 | Page | What it is |
 | --- | --- |
 | [`index.html`](index.html) | **AI Security Field Manual**: the reference guide. Threat models, attack classes (prompt injection, jailbreaks, data and model poisoning, agent/tool abuse, supply chain, RAG and parser attacks, and more), guardrails engineering, production AI security, defenses, and curated links to papers, frameworks and practice ranges. |
-| [`academy.html`](academy.html) | **AI Security Academy**: a learning path of five units and eighteen levels. Each level has Learn, Watch, Practice and Checkpoint sections, with quizzes that unlock the next level. Unit content lives in [`academy/`](academy/), and each level's Jupyter notebook is in [`academy/notebooks/`](academy/notebooks/). |
+| [`academy.html`](academy.html) | **AI Security Academy**: a learning path of eighteen core levels in five units, plus a sixth unit of eight specialist tracks (Levels 18 to 25: detection and monitoring, GRC, data-pipeline security, supply chain and MLSecOps, RAG security, privacy, red-team methodology, AI incident response) that open after Level 11. Each level has Learn, Watch, Practice and Checkpoint sections, with quizzes that unlock the next level. Unit content lives in [`academy/`](academy/), and each level's Jupyter notebook is in [`academy/notebooks/`](academy/notebooks/). |
 | [`attack-range.html`](attack-range.html) | **AI Attack Range**: an interactive lab UI. Work through modules step by step (including Modules 17 to 22: guardrails, production security, agent autonomy, RAG access control, poisoning and the capstone), read the theory, then try the matching lab. |
 | [`ai-tprm.html`](ai-tprm.html) | **AI Third-Party Risk Management**: a guide and toolkit for assessing AI vendors and models. |
 
@@ -26,6 +26,14 @@ Each lab is a small Python project with a README, a write-up template, an attack
 | [`model-vault-lab/`](model-vault-lab/) | Protect model weights at rest, in use and in the supply chain, including "attest before you decrypt". |
 | [`adversarial-ml-lab/`](adversarial-ml-lab/) | Attack and defend a phishing-URL detector with evasion, poisoning and extraction. |
 | [`soc-agent-lab/`](soc-agent-lab/) | Inject an AI alert-triage agent through its own logs, and check LLM-drafted Sigma rules. |
+| [`ai-detect-lab/`](ai-detect-lab/) | Detect nine attacks in a day of LLM telemetry (OTel GenAI fields), ship alerts as ECS/HEC/CEF with KQL and SPL rules, correlate incidents and spot model drift. Academy Level 18. |
+| [`grc-kit/`](grc-kit/) | Run an AI governance programme: inventory, EU AI Act triage with post-Omnibus dates, a control library mapped to NIST AI RMF, ISO/IEC 42001, the EU AI Act and ATLAS, a risk register, audit readiness and system cards. Academy Level 19. |
+| [`data-pipeline-lab/`](data-pipeline-lab/) | Find a backdoor, a label-flip campaign, a flood and leaked PII in a training set; lineage logs and a poisoning curve. Academy Level 20. |
+| [`mlsecops-lab/`](mlsecops-lab/) | Build a model promotion gate (pickle allowlist, whole-repo signing, SLSA provenance, dependency checks, ML-BOM) and break it ten ways. Academy Level 21. |
+| [`rag-shield-lab/`](rag-shield-lab/) | Chunk-level ACLs, fail-closed metadata, filter injection, retrieval poisoning and embedding inversion. Academy Level 22. |
+| [`privacy-lab/`](privacy-lab/) | Membership inference (loss and LiRA), attribute inference, extraction and canary exposure, then DP-SGD with a real privacy accountant. Academy Level 23. |
+| [`redteam-kit/`](redteam-kit/) | Scope, plan, measure (Wilson intervals), score (OWASP AIVSS) and report an AI red-team engagement, with templates and a sample report. Academy Level 24. |
+| [`ai-ir-lab/`](ai-ir-lab/) | Contain three AI incidents with targeted levers (tool kill switches, token revocation, signed rollback, KB quarantine), forensics and six runbooks. Academy Level 25. |
 
 Typical setup for a lab:
 
@@ -40,7 +48,7 @@ See each lab's README for its attacks, defences and exercises.
 
 ## Other material
 
-- [`research/`](research/): research briefs with sources (agents, guardrails, production, RAG poisoning).
+- [`research/`](research/): research briefs with sources (agents, guardrails, production, RAG poisoning, and the eight specialist tracks).
 - [`roadmap-gap-analysis.md`](roadmap-gap-analysis.md): how the site maps to a six-module AI Security Engineer plan.
 - [`academy/_build/`](academy/_build/): sources used to build the Academy unit files and lab snippets.
 - [`screenshots/`](screenshots/): views of each page across design iterations.

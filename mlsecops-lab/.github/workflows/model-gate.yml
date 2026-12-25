@@ -1,0 +1,29 @@
+# Example CI gate for a model repository. Copy into the repo that holds your model artefacts.
+# Runs on pull requests (never pull_request_target), with read-only permissions, and refuses to
+# promote anything the gate flags. Swap the lab's scanners for the real tools noted in comments.
+name: model-promotion-gate
+on:
+  pull_request:
+    paths: ["models/**", "requirements*.txt"]
+permissions:
+  contents: read
+  id-token: write          # only if you sign keylessly with Sigstore in this job
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4      # pin to a full commit SHA in a real repo
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install pinned, hashed dependencies
+        run: pip install --require-hashes -r requirements.txt
+      - name: Scan pickles and configs        # real tools: modelscan, picklescan, fickling
+        run: python -m app.gate
+      - name: Audit dependencies              # real tool: pip-audit (OSV)
+        run: pip install pip-audit && pip-audit -r requirements.txt
+      - name: Verify model signature          # real tool: OpenSSF model-signing (`model_signing verify`)
+        run: echo "model_signing verify sigstore models/phish --signature models/phish/model.sig --identity ... --identity_provider ..."
+      - name: Generate ML-BOM
+        run: python -m app.mlbom > mlbom.cdx.json
+      - uses: actions/upload-artifact@v4
+        with: { name: mlbom, path: mlbom.cdx.json }

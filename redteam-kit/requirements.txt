@@ -1,0 +1,2 @@
+pytest>=8
+# Standard library only otherwise. Optional: pyrit, garak, promptfoo (to produce the raw test log this kit turns into a report)
