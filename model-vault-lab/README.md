@@ -152,4 +152,4 @@ Then fill in `WRITEUP_TEMPLATE.md`.
 * Apple Security Research, *Private Cloud Compute* (June 2024)
 * TEE.fail (2025): The Hacker News, BleepingComputer, SecurityWeek coverage; Battering RAM and WireTap (2025)
 * JFrog, malicious models on Hugging Face (2024); safetensors format spec; OpenSSF model-signing v1.0 (2025)
-* OWASP Top 10 for LLM Applications 2025: LLM03 (supply chain), LLM02 (sensitive information disclosure)
+* OWASP Top 10 for LLM Applications 2025: LLM04 (supply chain), LLM02 (sensitive information disclosure)

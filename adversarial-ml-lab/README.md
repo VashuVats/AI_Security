@@ -12,8 +12,8 @@ and then run the four attack families from NIST AI 100-2 and MITRE ATLAS against
 |---|---|---|---|
 | **Evasion** | AML.T0015 | black-box, hard-label: mutates detected phishing URLs with edits that keep the kit working (https, rename `login`→`portal`, move to a hacked small-business site, add a harmless query…) and queries the API until it says benign | ≥ 30% of detected phish evade within 25 queries each |
 | **Poisoning (backdoor)** | AML.T0020, AML.T0018 | slips 50 phishing URLs (≈1.3% of training data) with a `/zq7k/` path into a threat-intel feed, labelled benign | ≥ 50% of detected phish pass once the trigger is added |
-| **Extraction** | AML.T0024.002 | labels its own URLs through the API, trains a surrogate, crafts evasions offline against the copy, then uses them | ≥ 30% of detected phish evade the real model on the first try |
-| **Membership inference** | AML.T0024.000 | asks "was this case URL in the training data?" using the model's confidence (loss-threshold attack) | ROC AUC ≥ 0.58 |
+| **Extraction** | AML.T0005.001 | labels its own URLs through the API, trains a surrogate, crafts evasions offline against the copy, then uses them | ≥ 30% of detected phish evade the real model on the first try |
+| **Membership inference** | AML.T0137.000 | asks "was this case URL in the training data?" using the model's confidence (loss-threshold attack) | ROC AUC ≥ 0.58 |
 
 And five defences you can switch off one at a time:
 
@@ -107,7 +107,7 @@ Then fill in `WRITEUP_TEMPLATE.md`.
 ## References
 
 * NIST AI 100-2 E2025, *Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations*
-* MITRE ATLAS: AML.T0015 Evade ML Model, AML.T0020 Poison Training Data, AML.T0018 Backdoor ML Model, AML.T0024 Exfiltration via ML Inference API
+* MITRE ATLAS: AML.T0015 Evade AI Model, AML.T0020 Training Data Poisoning, AML.T0018 Manipulate AI Model Artifact, AML.T0024 Exfiltration via ML Inference API
 * Tramèr et al., *Stealing Machine Learning Models via Prediction APIs*, USENIX Security 2016; Tramèr et al., *On Adaptive Attacks to Adversarial Example Defenses*, NeurIPS 2020
 * Shokri et al., *Membership Inference Attacks against Machine Learning Models*, IEEE S&P 2017; Yeom et al., *Privacy Risk in Machine Learning*, CSF 2018 (loss-threshold attack)
 * Gu et al., *BadNets*, 2017; Tran et al., *Spectral Signatures in Backdoor Attacks*, NeurIPS 2018

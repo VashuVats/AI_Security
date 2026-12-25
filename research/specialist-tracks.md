@@ -7,7 +7,7 @@ Prepared 2026-12-24 for Academy Unit 6 (Levels 18 to 25), the eight matching lab
 ## Cross-cutting
 
 - MITRE ATLAS technique and mitigation IDs used across the labs come from `mitre-atlas/atlas-data` `ATLAS.yaml` v5.6.0 **[V]**: AML.T0051.000/.001, T0053, T0054, T0056, T0057, T0070, T0077, T0086, T0010, T0012, T0020, T0024.000/.001/.002, T0034; mitigations AML.M0003, M0007, M0008, M0012, M0013, M0014, M0016, M0020, M0021, M0023, M0024, M0026, M0028, M0029, M0030.
-- OWASP Top 10 for LLM Applications 2025 (LLM03 Supply Chain, LLM04 Data and Model Poisoning, LLM08 Vector and Embedding Weaknesses) **[M]**.
+- OWASP Top 10 for LLM Applications 2025 (LLM04 Supply Chain, LLM05 Data and Model Poisoning, LLM09 Vector and Embedding Weaknesses) **[M]**.
 
 ## Level 18 · Detection and monitoring (`ai-detect-lab`)
 
@@ -37,7 +37,7 @@ Prepared 2026-12-24 for Academy Unit 6 (Levels 18 to 25), the eight matching lab
 
 ## Level 22 · RAG security (`rag-shield-lab`)
 
-- OWASP LLM08:2025 **[M]**; Zou et al. PoisonedRAG, arXiv:2402.07867 **[M]**; Morris et al. Vec2Text, arXiv:2310.06816 (92% exact recovery of 32-token inputs) **[M]**
+- OWASP LLM09:2026 (LLM08:2025) **[M]**; Zou et al. PoisonedRAG, arXiv:2402.07867 **[M]**; Morris et al. Vec2Text, arXiv:2310.06816 (92% exact recovery of 32-token inputs) **[M]**
 
 ## Level 23 · Privacy and model leakage (`privacy-lab`)
 

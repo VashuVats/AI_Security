@@ -8,7 +8,7 @@ It takes a security analyst from zero AI knowledge to AI security engineer.
 | Page | What it is |
 | --- | --- |
 | [`index.html`](index.html) | **AI Security Field Manual**: the reference guide. Threat models, attack classes (prompt injection, jailbreaks, data and model poisoning, agent/tool abuse, supply chain, RAG and parser attacks, and more), guardrails engineering, production AI security, defenses, and curated links to papers, frameworks and practice ranges. |
-| [`academy.html`](academy.html) | **AI Security Academy**: a learning path of eighteen core levels in five units, plus a sixth unit of eight specialist tracks (Levels 18 to 25: detection and monitoring, GRC, data-pipeline security, supply chain and MLSecOps, RAG security, privacy, red-team methodology, AI incident response) and a seventh unit of six advanced tracks (Levels 26 to 31: multi-agent systems and memory, inference infrastructure, economics and abuse, evaluation and assurance, a CVE casebook with a full-chain capstone, and careers and the AI security program), all opening after Level 11. Each level has Learn, Watch, Practice and Checkpoint sections, with quizzes that unlock the next level. Unit content lives in [`academy/`](academy/), and each level's Jupyter notebook is in [`academy/notebooks/`](academy/notebooks/). |
+| [`academy.html`](academy.html) | **AI Security Academy**: a learning path of eighteen core levels in five units, plus a sixth unit of eight specialist tracks (Levels 18 to 25: detection and monitoring, GRC, data-pipeline security, supply chain and MLSecOps, RAG security, privacy, red-team methodology, AI incident response) and a seventh unit of six advanced tracks (Levels 26 to 31: multi-agent systems and memory, inference infrastructure, economics and abuse, evaluation and assurance, a CVE casebook with a full-chain capstone, and careers and the AI security program) and an eighth unit of eight frontier tracks (Levels 32 to 39: coding agents, agent skills and plugin marketplaces, browser and computer-use agents, enterprise copilots and shadow AI, local MCP, AI-enabled attackers, vibe-coded apps, and frontier risks), all opening after Level 11. Each level has Learn, Watch, Practice and Checkpoint sections, with quizzes that unlock the next level. Unit content lives in [`academy/`](academy/), and each level's Jupyter notebook is in [`academy/notebooks/`](academy/notebooks/). |
 | [`attack-range.html`](attack-range.html) | **AI Attack Range**: an interactive lab UI. Work through modules step by step (including Modules 17 to 22: guardrails, production security, agent autonomy, RAG access control, poisoning and the capstone; Module 23 with one lab per specialist track; and Modules 24 to 29 for the advanced tracks), read the theory, then try the matching lab. |
 | [`ai-tprm.html`](ai-tprm.html) | **AI Third-Party Risk Management**: a guide and toolkit for assessing AI vendors and models. |
 
@@ -40,6 +40,14 @@ Each lab is a small Python project with a README, a write-up template, an attack
 | [`assurance-lab/`](assurance-lab/) | Release gates that can and can't be fooled: Wilson intervals, non-inferiority, contamination, utility, scorer kappa, an assurance-case generator and CUSUM monitoring. Academy Level 29. |
 | [`cve-casebook-lab/`](cve-casebook-lab/) | Eight real AI CVEs as vulnerable and patched models with exploits and tests, nine sourced incidents, and the AcmeAssist full-chain capstone with a cheapest-fix-set optimiser. Academy Level 30. |
 | [`program-kit/`](program-kit/) | Run an AI security program and get hired into one: maturity assessment and roadmap, KPIs and a board report from an inventory, role gaps, a scored interview bank and five templates. Academy Level 31. |
+| [`coding-agent-lab/`](coding-agent-lab/) | Seven 2025-26 coding-agent advisory patterns (planted hooks, git hooks, symlink escapes, auto-trusted workspaces, git argument injection, repository escape, CI comment injection) with one control each. Academy Level 32. |
+| [`skill-registry-lab/`](skill-registry-lab/) | Run a skill marketplace's review pipeline against six malicious agent skills modelled on the 2026 ClawHub campaigns. Academy Level 33. |
+| [`browser-agent-lab/`](browser-agent-lab/) | Six page-borne attacks on an agentic browser (cross-site takeover, inbox injection, hidden text, screenshot injection, on-screen TOCTOU, URL exfiltration) and six controls. Academy Level 34. |
+| [`copilot-tenant-lab/`](copilot-tenant-lab/) | Audit and fix a misconfigured enterprise AI tenant: oversharing, unlabelled regulated data, ForcedLeak-style output, agent discovery, connector overreach and shadow AI. Academy Level 35. |
+| [`local-mcp-lab/`](local-mcp-lab/) | Show that localhost is not a boundary: local MCP services attacked from a browser, the LAN and malicious servers, with six controls. Academy Level 36. |
+| [`ai-threat-hunt-lab/`](ai-threat-hunt-lab/) | Hunt LLM-calling malware, AI CLI abuse and a deepfake payment request in a day of telemetry, with Sigma-style rules and zero false positives. Academy Level 37. |
+| [`vibe-audit-lab/`](vibe-audit-lab/) | Scan, exploit and fix an AI-generated app: missing row-level security, inverted auth, leaked service key, IDOR, SQL injection and a hallucinated package. Academy Level 38. |
+| [`frontier-risks-lab/`](frontier-risks-lab/) | Six small models: watermark removal vs signed provenance, federated and quantization backdoors, a malicious LoRA merge, a robot steered by scene text, and AI control. Academy Level 39. |
 
 Typical setup for a lab:
 
@@ -54,7 +62,7 @@ See each lab's README for its attacks, defences and exercises.
 
 ## Other material
 
-- [`research/`](research/): research briefs with sources (agents, guardrails, production, RAG poisoning, the eight specialist tracks, and the six advanced tracks in [`research/advanced-tracks.md`](research/advanced-tracks.md)).
+- [`research/`](research/): research briefs with sources (agents, guardrails, production, RAG poisoning, the eight specialist tracks, the six advanced tracks in [`research/advanced-tracks.md`](research/advanced-tracks.md), and the eight frontier tracks in [`research/frontier-tracks.md`](research/frontier-tracks.md)).
 - [`roadmap-gap-analysis.md`](roadmap-gap-analysis.md): how the site maps to a six-module AI Security Engineer plan.
 - [`academy/_build/`](academy/_build/): sources used to build the Academy unit files and lab snippets.
 - [`screenshots/`](screenshots/): views of each page across design iterations.

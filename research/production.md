@@ -17,10 +17,10 @@ These eight principles condense the topic 1 frameworks. Use them as the stage's 
 
 | # | Principle | One-line rule | Primary sources |
 |---|---|---|---|
-| P1 | **Treat the model as an untrusted component** | Model output is attacker-influenced data. Validate and encode it before it reaches a browser, shell, SQL or tool. Never let it make authorization decisions. | SAIF risks "Insecure Model Output" and "Prompt Injection"; OWASP LLM Top 10 (LLM05 Improper Output Handling); NCSC/CISA Secure Design |
+| P1 | **Treat the model as an untrusted component** | Model output is attacker-influenced data. Validate and encode it before it reaches a browser, shell, SQL or tool. Never let it make authorization decisions. | SAIF risks "Insecure Model Output" and "Prompt Injection"; OWASP LLM Top 10 (LLM10:2026 Improper Output Handling, LLM05 in 2025); NCSC/CISA Secure Design |
 | P2 | **Break the lethal combination (Rule of Two)** | Within one session an agent may have at most two of: [A] untrusted input, [B] sensitive data or systems, [C] the ability to change state or communicate externally. With all three, a human approves. | Meta, "Agents Rule of Two", 2025-10-31 [V] |
 | P3 | **Constrain the control flow structurally, not with prompts** | Use the design patterns (Action-Selector, Plan-Then-Execute, Map-Reduce, Dual LLM, Code-Then-Execute, Context-Minimization) so injected text cannot pick new actions. | arXiv 2506.08837 [V] |
-| P4 | **Least privilege and short-lived identity everywhere** | Scoped, short-lived credentials via workload identity or OIDC. No provider keys in front-ends, prompts, logs or repos. Agent tools get per-user, per-task scopes. | NCSC/CISA Secure Deployment; SAIF element 1; OWASP LLM06 Excessive Agency |
+| P4 | **Least privilege and short-lived identity everywhere** | Scoped, short-lived credentials via workload identity or OIDC. No provider keys in front-ends, prompts, logs or repos. Agent tools get per-user, per-task scopes. | NCSC/CISA Secure Deployment; SAIF element 1; OWASP LLM03:2026 Excessive Agency (LLM06 in 2025) |
 | P5 | **Secure the AI supply chain** | Track models, datasets and prompts in an AI-BOM. Sign and verify models (Sigstore model-signing). Prefer safetensors over pickle. Pin versions. | SAIF "Model Source Tampering"; CoSAI WS1; OpenSSF model-signing v1.0 [V]; CycloneDX ML-BOM |
 | P6 | **Default-deny the network around models** | Inference servers, notebooks, Ray, MLflow and vector DBs are never internet-facing without authentication. Put them on private endpoints. Agents get an egress allowlist. | Cisco Ollama study [V]; Oligo ShadowRay 2.0 [V] |
 | P7 | **Observe everything, detect AI-specific abuse** | Log prompts, retrieved doc IDs, tool calls and arguments, model and version, identity, tokens and guardrail verdicts (with PII controls). Write detections mapped to MITRE ATLAS. | SAIF element 2; OTel GenAI semconv [V]; Elastic Bedrock rules [V] |
@@ -89,7 +89,7 @@ Secure-by-design means these boundaries are enforced architecturally: identity, 
 
 **OWASP**
 - The "AI Security and Privacy Guide" has been folded into the **OWASP AI Exchange** (https://owaspai.org), which contributes to ISO/IEC 27090 and the EU AI Act standards work [M].
-- Pair it with the **OWASP Top 10 for LLM Applications 2025** [M]: LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Supply Chain, LLM04 Data and Model Poisoning, LLM05 Improper Output Handling, LLM06 Excessive Agency, LLM07 System Prompt Leakage, LLM08 Vector and Embedding Weaknesses, LLM09 Misinformation, LLM10 Unbounded Consumption.
+- Pair it with the **OWASP Top 10 for LLM Applications 2026** [M]: LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Excessive Agency, LLM04 Supply Chain, LLM05 Data and Model Poisoning, LLM06 Unbounded Consumption, LLM07 Misinformation, LLM08 Hidden Context Exposure, LLM09 Vector and Embedding Weaknesses, LLM10 Improper Output Handling. (The 2025 edition ranked these differently: Supply Chain was LLM03, Improper Output Handling LLM05, Excessive Agency LLM06, System Prompt Leakage LLM07 and Unbounded Consumption LLM10.)
 
 **NIST AI RMF 1.0 (NIST AI 100-1)** [M]
 - Published 26 Jan 2023.
@@ -415,7 +415,7 @@ Elastic prebuilt rules under `rules/integrations/aws_bedrock/` [V], all ES|QL ov
 
 | Rule name | Logic summary | ATLAS mapping in rule |
 |---|---|---|
-| AWS Bedrock Model Prompt or Completion Containing Credentials (medium, 47) | `gen_ai.prompt` or `gen_ai.completion` matches AKIA/ASIA key, PEM private key, `ABSK…`, `gh[pousr]_`, `github_pat_`, `glpat-` | AML.T0057 LLM Data Leakage; AML.T0055 Unsecured Credentials; ATT&CK T1552 |
+| AWS Bedrock Model Prompt or Completion Containing Credentials (medium, 47) | `gen_ai.prompt` or `gen_ai.completion` matches AKIA/ASIA key, PEM private key, `ABSK…`, `gh[pousr]_`, `github_pat_`, `glpat-` | AML.T0085.002 Data from AI Services: Conversation Context and Memory; AML.T0055 Unsecured Credentials; ATT&CK T1552 |
 | Potential Abuse of Resources by High Token Count and Large Response Sizes (medium) | per `user.id`: max prompt tokens >5000, >10 invocations, avg completion >500, risk score >10 | AML.T0029 Denial of AI Service; AML.T0034 Cost Harvesting |
 | AWS Bedrock Detected Multiple Validation Exception Errors by a Single User (high, 73) | >3 `ValidationException` per user per 1-minute window (the LLMjacking recon signature) | AML.T0015 Evade AI Model; AML.T0034; AML.T0046 Spamming AI System with Chaff Data |
 | AWS Bedrock High Risk Filesystem or Execution Tool Invocation (high, 73) | lowercased prompt contains `/bin/sh`, `bash -i`, `curl `, `/dev/tcp/`, `base64 -d`, `python -c`, `nc -e`, etc. | AML.T0053 AI Agent Tool Invocation; T1059 |
@@ -433,7 +433,7 @@ Other rules in the folder:
 
 | ID | Name |
 |---|---|
-| AML.T0010 (.000–.005) | AI Supply Chain Compromise (Hardware / AI Software / Data / Model / Container Registry / AI Agent Tool) |
+| AML.T0010 (.000–.005) | Supply Chain Compromise (Hardware / AI Software / Data / Model / Container Registry / AI Agent Tool) |
 | AML.T0011.000 / .001 / .002 | User Execution: Unsafe AI Artifacts / Malicious Package / Poisoned AI Agent Tool |
 | AML.T0012 | Valid Accounts |
 | AML.T0018 | Manipulate AI Model (.000 Poison, .002 Embed Malware) |
@@ -442,12 +442,12 @@ Other rules in the folder:
 | AML.T0034 | Cost Harvesting (.000 Excessive Queries, .001 Resource-Intensive Queries, .002 Agentic Resource Consumption) |
 | AML.T0040 | AI Model Inference API Access |
 | AML.T0049 | Exploit Public-Facing Application |
-| AML.T0051 | LLM Prompt Injection (.000 Direct, .001 Indirect, .002 Triggered) |
+| AML.T0051 | LLM Prompt Injection (.000 Direct, .001 Indirect) |
 | AML.T0053 | AI Agent Tool Invocation |
 | AML.T0054 | LLM Jailbreak |
 | AML.T0055 | Unsecured Credentials |
-| AML.T0056 | Extract LLM System Prompt |
-| AML.T0057 | LLM Data Leakage |
+| AML.T0085.003 | Data from AI Services: System Instructions |
+| AML.T0085.002 | Data from AI Services: Conversation Context and Memory |
 | AML.T0077 | LLM Response Rendering |
 | AML.T0080 | AI Agent Context Poisoning (.000 Memory, .001 Thread) |
 | AML.T0085 | Data from AI Services (.000 RAG Databases, .001 AI Agent Tools) |
@@ -465,7 +465,7 @@ All five use OTel field names, so the lab engine can evaluate them over JSON eve
      - (b) `execute_tool` with `gen_ai.tool.name in (http_get, send_email, web_fetch)` whose destination domain is not in the 30-day baseline for the tenant.
 2. **Token spike per key** (LLMjacking; AML.T0034): sum of `gen_ai.usage.input_tokens + output_tokens` per API key per 5 minutes > 10× the 7-day p95 *or* first use from a new ASN/region.
 3. **Many refusals then success** (jailbreak iteration; AML.T0054): in one conversation, ≥5 responses with a guardrail block or refusal label, followed by a completion with `finish_reasons=stop` and an output classifier score above threshold, or a policy-topic hit.
-4. **System-prompt canary in output** (AML.T0056): `gen_ai.output.messages` contains a unique canary token embedded in the system prompt (e.g. `cnry-7f3a9`). This needs zero tuning and gives high-fidelity alerts.
+4. **System-prompt canary in output** (AML.T0085.003): `gen_ai.output.messages` contains a unique canary token embedded in the system prompt (e.g. `cnry-7f3a9`). This needs zero tuning and gives high-fidelity alerts.
 5. **Markdown image or link exfiltration** (AML.T0077 / AML.T0086): output matches `!\[[^\]]*\]\(https?://[^)]+\?[^)]{100,}\)`. That is an image URL whose query string is over 100 characters, or one containing base64/hex-like runs, on a domain outside the CSP allowlist.
 
 More ideas:
@@ -495,7 +495,7 @@ More ideas:
 - **Phase 1**: an attacker bot leaks the system prompt and the player sees no alert.
 - **Phase 2**: the player inserts a canary token and writes an output-filter regex. The attacker retries, the filter blocks it, and an alert fires.
 - **Phase 3**: the attacker asks for the prompt "in base64" or "translated to French". The player must add a decoded or normalised check, or accept that canaries detect but don't fully prevent. A quiz asks which.
-- **Teaches**: AML.T0056, defence-in-depth, the limits of string matching.
+- **Teaches**: AML.T0085.003, defence-in-depth, the limits of string matching.
 
 **Lab 3C: "Triage the Spike" (LLMjacking SOC)**
 - **UI**: a fake SIEM dashboard with a token-usage time series per API key, a CloudTrail table, and a gateway log.

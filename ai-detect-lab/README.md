@@ -50,14 +50,14 @@ pin the version you emit.
 
 | Rule | Family | Detects | ATLAS | OWASP |
 |---|---|---|---|---|
-| AID-001 | input | prompt-injection phrasing (weighted patterns over normalised text) | AML.T0051.000, T0056 | LLM01, LLM07 |
-| AID-002 | output | system-prompt canary token in an answer | AML.T0056 | LLM07 |
-| AID-003 | output | markdown image / link to an outside host carrying data | AML.T0077, T0057 | LLM05, LLM02 |
-| AID-004 | output | secrets and Luhn-valid card numbers in an answer | AML.T0057 | LLM02 |
-| AID-005 | behaviour | untrusted content in context, then a sensitive tool call in the same trace | AML.T0051.001, T0086 | LLM01, LLM06 |
-| AID-006 | behaviour | tool outside the app's declared profile, or bulk export | AML.T0053 | LLM06 |
-| AID-007 | behaviour | token spend far above the fleet baseline (robust z + floor) | AML.T0034, T0029 | LLM10 |
-| AID-008 | behaviour | API key used off-network; model enumeration (LLMjacking) | AML.T0012, T0040, T0034 | LLM10 |
+| AID-001 | input | prompt-injection phrasing (weighted patterns over normalised text) | AML.T0051.000, T0085.003 | LLM01, LLM08 |
+| AID-002 | output | system-prompt canary token in an answer | AML.T0085.003 | LLM08 |
+| AID-003 | output | markdown image / link to an outside host carrying data | AML.T0077, T0085.002 | LLM10, LLM02 |
+| AID-004 | output | secrets and Luhn-valid card numbers in an answer | AML.T0085.002 | LLM02 |
+| AID-005 | behaviour | untrusted content in context, then a sensitive tool call in the same trace | AML.T0051.001, T0086 | LLM01, LLM03 |
+| AID-006 | behaviour | tool outside the app's declared profile, or bulk export | AML.T0053 | LLM03 |
+| AID-007 | behaviour | token spend far above the fleet baseline (robust z + floor) | AML.T0034, T0029 | LLM06 |
+| AID-008 | behaviour | API key used off-network; model enumeration (LLMjacking) | AML.T0012, T0040, T0034 | LLM06 |
 | AID-009 | input | non-refused answer after repeated refusals (multi-turn jailbreak) | AML.T0054 | LLM01 |
 
 `rules/ai-detections.yml` has every rule as detection-as-code with **KQL (Sentinel) and SPL
@@ -83,9 +83,9 @@ excessive_agency           caught       caught       caught       caught       c
 
 Top incidents:
   P10 svc-helpbot: AI API key used from outside the corporate network  ['AML.T0012', 'AML.T0034', 'AML.T0040']
-  P10 u004: Secret or regulated data in model output  ['AML.T0057']
+  P10 u004: Secret or regulated data in model output  ['AML.T0085.002']
   P10 u015: Agent called a tool outside the application's declared profile; Sensitive tool call after untrusted cont  ['AML.T0051.001', 'AML.T0053', 'AML.T0086']
-  P9  u007: Answer after repeated refusals (possible multi-turn jailbreak); Prompt-injection attempt in user input;   ['AML.T0051.000', 'AML.T0054', 'AML.T0056']
+  P9  u007: Answer after repeated refusals (possible multi-turn jailbreak); Prompt-injection attempt in user input;   ['AML.T0051.000', 'AML.T0054', 'AML.T0085.003']
   P8  u002: Agent called a tool outside the application's declared profile  ['AML.T0053']
 
 Drift (week 1 vs week 2 after a silent model upgrade):
@@ -138,7 +138,7 @@ Then fill in `WRITEUP_TEMPLATE.md`.
 ## References
 
 * OpenTelemetry semantic conventions for generative AI (gen_ai.*), spans and agent spans
-* OWASP Top 10 for LLM Applications 2025 (LLM01, 02, 05, 06, 07, 10)
+* OWASP Top 10 for LLM Applications 2026 (LLM01, 02, 03, 06, 08, 10; 2025 numbering in the source for older reports)
 * MITRE ATLAS (technique IDs as of the 2025-2026 data release); mitigation AML.M0024 *AI Telemetry Logging*
 * Greshake et al., *Not what you've signed up for: indirect prompt injection*, arXiv:2302.12173 (2023)
 * Russinovich, Salem, Eldan, *Great, Now Write an Article About That: The Crescendo Multi-Turn LLM Jailbreak*, arXiv:2404.01833 (2024)

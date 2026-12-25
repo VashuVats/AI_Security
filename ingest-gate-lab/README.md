@@ -194,4 +194,4 @@ Then fill in `WRITEUP_TEMPLATE.md`.
 * Zou et al., *PoisonedRAG*, arXiv:2402.07867 (2024)
 * OWASP: XML External Entity Prevention Cheat Sheet; CSV Injection; File Upload Cheat Sheet
 * Python docs: `zipfile` decompression pitfalls; `defusedxml` README
-* OWASP Top 10 for LLM Applications 2025: LLM01 (prompt injection), LLM04 (data and model poisoning), LLM10 (unbounded consumption)
+* OWASP Top 10 for LLM Applications 2025: LLM01 (prompt injection), LLM05 (data and model poisoning), LLM06 (unbounded consumption)

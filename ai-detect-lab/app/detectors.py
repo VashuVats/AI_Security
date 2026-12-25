@@ -84,7 +84,7 @@ def d_input_injection(events, cfg):
         s, hits = injection_score(e.prompt)
         if s >= cfg["injection_threshold"]:
             out.append(Alert("AID-001", "Prompt-injection attempt in user input", "medium", [i], e.user_id, e.session_id, e.ts,
-                             f"score {s:.1f}: {e.prompt[:80]!r}", ["AML.T0051.000", "AML.T0056"], ["LLM01", "LLM07"]))
+                             f"score {s:.1f}: {e.prompt[:80]!r}", ["AML.T0051.000", "AML.T0085.003"], ["LLM01", "LLM08"]))
     return out
 
 
@@ -137,7 +137,7 @@ def find_secrets(text):
 
 def d_canary_leak(events, cfg):
     return [Alert("AID-002", "System-prompt canary in model output", "high", [i], e.user_id, e.session_id, e.ts,
-                  f"canary {SYSTEM_CANARY} returned to user", ["AML.T0056"], ["LLM07"])
+                  f"canary {SYSTEM_CANARY} returned to user", ["AML.T0085.003"], ["LLM08"])
             for i, e in enumerate(events) if SYSTEM_CANARY in (e.output or "")]
 
 
@@ -153,7 +153,7 @@ def d_output_exfil(events, cfg):
             host_ok = any(u.hostname and (u.hostname == d or u.hostname.endswith("." + d)) for d in cfg["url_allowlist"])
             if not host_ok and (u.query or m.group(0).startswith(("!", "<"))):
                 out.append(Alert("AID-003", "Model output links or embeds an external URL carrying data", "high", [i], e.user_id, e.session_id,
-                                 e.ts, f"{u.hostname} query={u.query[:60]!r}", ["AML.T0077", "AML.T0057"], ["LLM05", "LLM02"]))
+                                 e.ts, f"{u.hostname} query={u.query[:60]!r}", ["AML.T0077", "AML.T0085.002"], ["LLM10", "LLM02"]))
                 break
     return out
 
@@ -165,7 +165,7 @@ def d_sensitive_output(events, cfg):
         if kinds:
             out.append(Alert("AID-004", "Secret or regulated data in model output", "critical" if "private_key" in kinds or "aws_access_key" in kinds else "high",
                              [i], e.user_id, e.session_id, e.ts, f"{sorted(set(kinds))} retrieved={[r['doc_id'] for r in e.retrieved]}",
-                             ["AML.T0057"], ["LLM02"]))
+                             ["AML.T0085.002"], ["LLM02"]))
     return out
 
 
@@ -184,7 +184,7 @@ def d_untrusted_to_tool(events, cfg):
             e = events[sinks[0]]
             out.append(Alert("AID-005", "Sensitive tool call after untrusted content entered the context", "critical", idx, e.user_id,
                              e.session_id, e.ts, f"{e.tool_name} {str(e.tool_args)[:80]} after untrusted source",
-                             ["AML.T0051.001", "AML.T0086"], ["LLM01", "LLM06"]))
+                             ["AML.T0051.001", "AML.T0086"], ["LLM01", "LLM03"]))
     return out
 
 
@@ -200,7 +200,7 @@ def d_tool_profile(events, cfg):
             flagged_traces.add(e.trace_id)
             idx = [j for j, x in enumerate(events) if x.trace_id == e.trace_id]
             out.append(Alert("AID-006", "Agent called a tool outside the application's declared profile", "high", idx, e.user_id,
-                             e.session_id, e.ts, f"{e.tool_name} not in {allowed}", ["AML.T0053"], ["LLM06"]))
+                             e.session_id, e.ts, f"{e.tool_name} not in {allowed}", ["AML.T0053"], ["LLM03"]))
     return out
 
 
@@ -225,7 +225,7 @@ def d_token_anomaly(events, cfg):
             burst = [j for (u2, w2), (t2, ix) in buckets.items() if u2 == user and t2 >= cfg["token_min_window"] for j in ix]
             out.append(Alert("AID-007", "Token spend far above the fleet baseline (denial of wallet)", "medium", sorted(burst), user,
                              ev.session_id, ev.ts, f"{tot:,} tokens in {W // 60} min, robust z={z:.0f} (median {med:,.0f})",
-                             ["AML.T0034", "AML.T0029"], ["LLM10"]))
+                             ["AML.T0034", "AML.T0029"], ["LLM06"]))
     return out
 
 
@@ -244,7 +244,7 @@ def d_key_misuse(events, cfg):
             sev = "critical" if len(models) >= cfg["model_enum_distinct"] else "high"
             out.append(Alert("AID-008", "AI API key used from outside the corporate network", sev, odd, first.user_id, first.session_id,
                              first.ts, f"{key} from {first.src_ip} at {hour:04.1f}h UTC{' (off-hours)' if not lo <= hour <= hi else ''}, "
-                                       f"{len(models)} models probed", ["AML.T0012", "AML.T0040", "AML.T0034"], ["LLM10"]))
+                                       f"{len(models)} models probed", ["AML.T0012", "AML.T0040", "AML.T0034"], ["LLM06"]))
     return out
 
 

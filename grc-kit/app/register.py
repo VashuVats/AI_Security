@@ -10,7 +10,7 @@ RISKS = [
      "atlas": [], "likelihood": 3, "impact": 5, "controls": ["C-03", "C-04", "C-12"], "control_effect": 1,
      "owner": "HR", "treatment": "mitigate"},
     {"id": "R-03", "system": "AI-003", "title": "Poisoned or leaked training data in CreditLens",
-     "atlas": ["AML.T0020", "AML.T0024.000"], "likelihood": 2, "impact": 5, "controls": ["C-04", "C-10", "C-05"],
+     "atlas": ["AML.T0020", "AML.T0137.000"], "likelihood": 2, "impact": 5, "controls": ["C-04", "C-10", "C-05"],
      "control_effect": 1, "owner": "Retail Risk", "treatment": "mitigate"},
     {"id": "R-04", "system": "AI-004", "title": "Unlabelled synthetic images breach Art. 50 marking duty",
      "atlas": [], "likelihood": 4, "impact": 2, "controls": ["C-12"], "control_effect": 3, "owner": "Marketing", "treatment": "mitigate"},

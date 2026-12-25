@@ -78,9 +78,9 @@ generated report is in `engagement/helpbot-report.md`. Notice:
 
 ## References
 
-* MITRE ATLAS (atlas.mitre.org), technique and mitigation IDs as of the 2025-2026 data releases
+* MITRE ATLAS (atlas.mitre.org), technique and mitigation IDs checked against content release 2026.12 on 2026-12-25
 * OWASP AI Vulnerability Scoring System (AIVSS), scoring for OWASP agentic AI core security risks, v0.8
-* OWASP GenAI Security Project, *GenAI Red Teaming Guide* (2025); OWASP Top 10 for LLM Applications 2025
+* OWASP GenAI Security Project, *GenAI Red Teaming Guide* (2025); OWASP Top 10 for LLM Applications 2026 (IDs in this kit use the 2026 numbering)
 * Microsoft AI Red Team, *Lessons from red teaming 100 generative AI products* (2025)
 * NIST AI 600-1 (Generative AI Profile) and NIST AI 100-2 E2025 (adversarial ML taxonomy)
 * EU AI Act Article 55 (adversarial testing obligations for general-purpose AI models with systemic risk)

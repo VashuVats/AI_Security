@@ -12,7 +12,7 @@
   --fg:#13151a;--muted:#555b66;--faint:#8a909b;
   --accent:#4553e3;--accent-ink:#3442c4;--accent-soft:#eceefd;--on-accent:#fff;
   --ok:#1c8556;--ok-bg:#e6f4ed;--warn:#8a6412;--warn-bg:#faf3e2;--crit:#b3372b;--crit-bg:#fbebe9;
-  --u1:#0a7cff;--u2:#7a4ff0;--u3:#e0362c;--u4:#0f9d63;--u5:#d99000;--u6:#0e8fa8;--u7:#c2410c;
+  --u1:#0a7cff;--u2:#7a4ff0;--u3:#e0362c;--u4:#0f9d63;--u5:#d99000;--u6:#0e8fa8;--u7:#c2410c;--u8:#be185d;
   --shadow:0 1px 2px rgba(16,20,30,.05),0 8px 24px rgba(16,20,30,.06);
   --sans:"Geist",Inter,-apple-system,"Segoe UI",system-ui,sans-serif;
   --mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -23,14 +23,14 @@
   --fg:#f1f2f4;--muted:#a4a9b3;--faint:#6b717c;
   --accent:#8792ff;--accent-ink:#aeb5ff;--accent-soft:#191c38;--on-accent:#0b0c14;
   --ok:#4fc48d;--ok-bg:#11251c;--warn:#dcb665;--warn-bg:#262011;--crit:#f08c80;--crit-bg:#2a1614;
-  --u1:#4d9fff;--u2:#a585ff;--u3:#ff6b5e;--u4:#3fd08f;--u5:#ffc23d;--u6:#3cc7e0;--u7:#ff8a4c;
+  --u1:#4d9fff;--u2:#a585ff;--u3:#ff6b5e;--u4:#3fd08f;--u5:#ffc23d;--u6:#3cc7e0;--u7:#ff8a4c;--u8:#f472b6;
   --shadow:0 0 0 1px rgba(255,255,255,.04),0 12px 32px rgba(0,0,0,.5);color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0a0b0d;--panel:#101114;--panel-2:#16181c;--hover:#1d2025;--line:#23262c;--line-2:#30343c;
   --fg:#f1f2f4;--muted:#a4a9b3;--faint:#6b717c;
   --accent:#8792ff;--accent-ink:#aeb5ff;--accent-soft:#191c38;--on-accent:#0b0c14;
   --ok:#4fc48d;--ok-bg:#11251c;--warn:#dcb665;--warn-bg:#262011;--crit:#f08c80;--crit-bg:#2a1614;
-  --u1:#4d9fff;--u2:#a585ff;--u3:#ff6b5e;--u4:#3fd08f;--u5:#ffc23d;--u6:#3cc7e0;--u7:#ff8a4c;
+  --u1:#4d9fff;--u2:#a585ff;--u3:#ff6b5e;--u4:#3fd08f;--u5:#ffc23d;--u6:#3cc7e0;--u7:#ff8a4c;--u8:#f472b6;
   --shadow:0 0 0 1px rgba(255,255,255,.04),0 12px 32px rgba(0,0,0,.5);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -375,6 +375,7 @@ details.reveal[open] summary{margin-bottom:8px}
 .fwr b.allow{color:var(--ok)}.fwr b.deny{color:var(--crit)}
 .fwr.sel{outline:2px solid var(--accent)}.fwr.shadow{background:color-mix(in srgb,var(--crit) 16%,transparent);border-color:var(--crit)}.fwr.redun{background:color-mix(in srgb,var(--warn) 16%,transparent);border-color:var(--warn)}
 @media(max-width:640px){.fwr{grid-template-columns:36px 50px 1fr}.fwr span:last-child{grid-column:3}}
+.talklink{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;height:100%;min-height:180px;background:linear-gradient(135deg,rgba(8,9,14,.85),rgba(8,9,14,.6));color:#fff;text-decoration:none;font-weight:600;border-radius:inherit}.talklink em{font-style:normal;font-weight:400;opacity:.75;font-size:.85em}
 </style>
 </head>
 <body>
@@ -407,6 +408,7 @@ details.reveal[open] summary{margin-bottom:8px}
 <script src="academy/unit-5.js"></script>
 <script src="academy/unit-6.js"></script>
 <script src="academy/unit-7.js"></script>
+<script src="academy/unit-8.js"></script>
 <script>
 {
 const UNITS=[
@@ -430,7 +432,10 @@ const UNITS=[
   skills:["AI detection rules and drift","AI GRC and the EU AI Act","Data poisoning defence","Model signing and ML-BOM","RAG access control","Red-team reports","Membership inference and DP","AI incident response"]},
  {id:7,c:"--u7",name:"Advanced tracks",short:"Advanced",hours:"about 1 week per track",
   blurb:"Six more electives for depth: multi-agent and memory attacks, inference servers and GPUs, cost abuse, evaluation and assurance, real CVEs with a full-chain capstone, and the career and program side of the job. They open after Level 11, in any order.",
-  skills:["Multi-agent trust and containment","Inference-server and GPU isolation","Denial of wallet and LLMjacking","Release gates and assurance cases","Real CVE walkthroughs","Running an AI security program"]}
+  skills:["Multi-agent trust and containment","Inference-server and GPU isolation","Denial of wallet and LLMjacking","Release gates and assurance cases","Real CVE walkthroughs","Running an AI security program"]},
+ {id:8,c:"--u8",name:"Frontier tracks",short:"Frontier",hours:"about 1 week per track",
+  blurb:"Eight electives on where attacks moved in 2025 and 2026: coding agents, skill marketplaces, agentic browsers, enterprise copilots and shadow AI, local MCP, AI-enabled malware and deepfake fraud, vibe-coded apps, and frontier risks from watermarking to AI control. They open after Level 11, in any order.",
+  skills:["Coding-agent sandbox escapes","Skill and plugin review","Browser-agent session scoping","Copilot oversharing and shadow AI","Local MCP hardening","Hunting AI-enabled malware","Auditing AI-generated apps","Provenance, quantization and AI control"]}
 ];
 const L=(id,u,t,s,learn,watch,practice,branch)=>({id,u,t,s,learn,watch,practice,branch});
 const LEVELS=[
@@ -443,8 +448,8 @@ const LEVELS=[
  L(6,2,"Fine-tuning and adapting models","LoRA, QLoRA, quantization and fine-tuning risks",["Transfer learning","Full fine-tuning vs LoRA and QLoRA","Building instruction datasets","DPO and RLHF","Quantization and distillation","Prompting vs RAG vs fine-tuning"],[],"QLoRA fine-tune a small model to extract IOCs and ATT&CK IDs from threat reports"),
  L(7,2,"Building LLM applications","RAG, tool calling, agents, MCP and evaluation",["RAG end to end","Tool calling and agents","MCP servers","Agent frameworks","Evaluation and observability"],[],"Build a RAG assistant over runbooks and an agent with three tools; run secure-rag-lab"),
  L(8,3,"Threat modeling AI and adversarial ML","OWASP, ATLAS, and attacking the classifier you built",["AI attack surfaces","OWASP LLM and Agentic Top 10","MITRE ATLAS","Security by design","Evasion, poisoning, extraction and inference attacks"],[],"Evade your own Level 3 malware classifier; Attack Range threat-model lab"),
- L(9,3,"Attacking and defending LLM apps and RAG","Injection, jailbreaks, output handling, RAG poisoning",["Direct and indirect prompt injection","Jailbreaks","Insecure output handling","Multimodal injection","RAG poisoning and vector IDOR"],[],"Attack Range modules 2, 4, 15 and 20, then a chained boss lab"),
- L(10,3,"Agents, MCP and autonomy","Tool poisoning, delegated auth, sandboxes",["Tool poisoning and rug-pulls","Excessive agency","OAuth for agents","Approval bypass and sandbox escape","Multi-agent trust"],[],"Attack Range modules 3, 6 and 19"),
+ L(9,3,"Attacking and defending LLM apps and RAG","Injection, jailbreaks, output handling, RAG poisoning",["Direct and indirect prompt injection","Jailbreaks","Insecure output handling","Multimodal injection","RAG poisoning and vector IDOR","Reasoning models and chain-of-thought hijacking"],[],"Attack Range modules 2, 4, 15 and 20, then a chained boss lab"),
+ L(10,3,"Agents, MCP and autonomy","Tool poisoning, delegated auth, sandboxes",["Tool poisoning and rug-pulls","Excessive agency","OAuth for agents","Approval bypass and sandbox escape","Multi-agent trust","Agent and workload identity"],[],"Attack Range modules 3, 6 and 19"),
  L(11,3,"Guardrails, red teaming and production","Guardrails, Promptfoo, supply chain, detection, IR",["Guardrail engineering","Automated red teaming","Evaluation statistics","Model supply chain","Deployment hardening and detection","AI incident response"],[],"Capstone: red-team and harden secure-rag-lab"),
  L(12,4,"The AI-powered SOC","Agentic SOC architecture and vendor teardowns",["Why the fields are converging","Vendor teardowns: Charlotte AI, Purple AI, Security Copilot, Gemini in SecOps","The agentic SOC reference architecture","Natural language to KQL and SPL","Human-in-the-loop response","Measuring a SOC agent"],[],"Build an alert-triage agent; build and evaluate an NL-to-KQL translator"),
  L(13,4,"AI-assisted detection engineering and threat intel","Sigma, YARA, firewall rules and CTI with AI",["UEBA and ML detections","LLM-assisted Sigma and YARA with tests","Firewall rule-set analysis with AI","Phishing triage","CTI to ATT&CK and STIX","LLMs in malware analysis"],[],"Sigma generator with validation; firewall policy reviewer agent"),
@@ -460,15 +465,23 @@ const LEVELS=[
  L(23,6,"Privacy and model leakage","Membership inference, extraction and differential privacy",["How models leak training data","Membership inference: loss and LiRA","Extraction and memorisation","Differential privacy and DP-SGD"],[],"privacy-lab: measure leakage, then buy it down with DP"),
  L(24,6,"Red-team methodology and reporting","Scope, threat model, measure, score, report",["Scoping and rules of engagement","Threat modelling with ATLAS","Measuring non-deterministic results","Severity with AIVSS and the report"],[],"redteam-kit: turn a test log into a client-ready report"),
  L(25,6,"Incident response for AI","Contain, investigate and recover AI incidents",["What makes AI incidents different","Containment without a total outage","Forensics for models and agents","Runbooks, tabletops and reporting duties"],[],"ai-ir-lab: three incidents, four response strategies"),
- L(26,7,"Multi-agent systems, memory and containment","Inter-agent trust, memory poisoning, tool chains, runaway agents",["Why many agents are not one big agent","Memory poisoning: the attacker only has to chat","Tool chains, capabilities and containment"],[],"swarm-guard-lab: six multi-agent attacks, six controls, one ablation"),
- L(27,7,"AI infrastructure at the metal","Inference-server CVEs, GPU side channels, tenant isolation",["Inference servers are internet-facing apps","Tenant isolation in shared inference","Scanning and hardening a serving stack"],[],"inference-infra-lab: seven attacks below the prompt and a deployment scanner"),
- L(28,7,"Economics and abuse","Denial of wallet, token exhaustion, LLMjacking, quotas",["Every LLM feature is a meter","Limits that bind to the right thing","Building the gateway"],[],"abuse-economics-lab: bound six cost attacks with no benign request denied"),
- L(29,7,"Evaluation and assurance","Release gates with statistics, assurance cases, continuous monitoring",["Why 'the red-team suite passed' proves little","A release gate with statistics","Continuous assurance"],[],"assurance-lab: a gate that blocks five bad versions and ships the good one"),
+ L(26,7,"Multi-agent systems, memory and containment","Inter-agent trust, memory poisoning, tool chains, runaway agents",["Why many agents are not one big agent","Memory poisoning: the attacker only has to chat","Tool chains, capabilities and containment","The runtime agent control plane"],[],"swarm-guard-lab: six multi-agent attacks, six controls, one ablation"),
+ L(27,7,"AI infrastructure at the metal","Inference-server CVEs, GPU side channels, tenant isolation",["Inference servers are internet-facing apps","Tenant isolation in shared inference","Scanning and hardening a serving stack","Network side channels: Whisper Leak"],[],"inference-infra-lab: seven attacks below the prompt and a deployment scanner"),
+ L(28,7,"Economics and abuse","Denial of wallet, token exhaustion, LLMjacking, quotas",["Every LLM feature is a meter","Limits that bind to the right thing","Building the gateway","Agentic commerce and payment agents"],[],"abuse-economics-lab: bound six cost attacks with no benign request denied"),
+ L(29,7,"Evaluation and assurance","Release gates with statistics, assurance cases, continuous monitoring",["Why 'the red-team suite passed' proves little","A release gate with statistics","Continuous assurance","Testing standards and certification"],[],"assurance-lab: a gate that blocks five bad versions and ships the good one"),
  L(30,7,"Real-world casebook and full-chain capstone","Eight real CVEs, nine incidents, one full compromise",["Eight CVEs that show the classes are real","Incidents without a CVE","The full chain: compromise AcmeAssist"],[],"cve-casebook-lab: exploit and patch eight CVEs; break a full chain cheaply"),
- L(31,7,"Career and the AI security program","Roles, interview prep, maturity, metrics, first 90 days",["The jobs AI security actually hires for","Interview preparation","Running an AI security program"],[],"program-kit: maturity roadmap, board report, role gaps and scored interview answers")
+ L(31,7,"Career and the AI security program","Roles, interview prep, maturity, metrics, first 90 days",["The jobs AI security actually hires for","Interview preparation","Running an AI security program"],[],"program-kit: maturity roadmap, board report, role gaps and scored interview answers"),
+ L(32,8,"Coding-agent and AI dev-tool security","Sandbox escapes, planted hooks, workspace trust, CI agents",["Your coding agent runs with your keys","Nine CVEs, four patterns","Hardening coding agents in the IDE and CI"],[],"coding-agent-lab: seven advisory patterns, seven controls"),
+ L(33,8,"Agent skills and plugin marketplaces","Malicious skills, padding, remote instructions, update hijack",["Skills are code that reads like documentation","ClawHavoc and the 2026 skill campaigns","Reviewing skills and running an allowlist"],[],"skill-registry-lab: six malicious skills against a review pipeline"),
+ L(34,8,"Browser and computer-use agents","Cross-site takeover, screenshot injection, on-screen TOCTOU",["An agent with your browser session","Six ways pages hijack agents","Building and buying safer browser agents"],[],"browser-agent-lab: six page-borne attacks, seven ordinary tasks"),
+ L(35,8,"Enterprise copilots, SaaS agents and shadow AI","Oversharing, ForcedLeak, agent discovery, shadow AI",["Most companies buy AI: security is configuration","ForcedLeak and second-order agent attacks","Shadow AI and the tenant audit"],[],"copilot-tenant-lab: audit and fix a misconfigured tenant"),
+ L(36,8,"Local MCP and developer-tool attack surface","Drive-by RCE, DNS rebinding, OAuth bridges, sampling",["Localhost is not a boundary","Bridges, sampling and elicitation","Hardening the developer laptop"],[],"local-mcp-lab: six attacks on local MCP services"),
+ L(37,8,"Defending against AI-enabled attackers","LLM-calling malware, AI CLI abuse, deepfake fraud",["What attackers actually do with AI","Detections for AI-enabled malware","Deepfakes and payment fraud"],[],"ai-threat-hunt-lab: six detectors, zero false positives"),
+ L(38,8,"AI-generated code and vibe-coded apps","Missing RLS, leaked keys, IDOR, slopsquatting",["Apps nobody reviewed","Auditing a generated app","Guardrails for AI-written code"],[],"vibe-audit-lab: scan, exploit and fix a generated app"),
+ L(39,8,"Frontier and emerging risks","Provenance, federated and quantization backdoors, robots, AI control",["Provenance, watermarks and why detectors fail","Federated, quantized and merged models","Robots, AI control and insider risk"],[],"frontier-risks-lab: six risks, six controls below the model")
 ];
 const CORE=LEVELS.filter(l=>l.u<6),isTrack=id=>id>=18,trackOpen=()=>!!st.done[11];
-const SHORT=["Base camp", "What is AI", "GenAI and LLMs", "Classical ML", "Deep learning", "Transformers", "Fine-tuning", "LLM apps", "Adversarial ML", "LLM and RAG attacks", "Agents and MCP", "Guardrails and prod", "AI-powered SOC", "AI detection eng.", "Offensive AI", "Securing defenders", "Governance and TPRM", "Capstone", "Detection", "GRC", "Data pipeline", "MLSecOps", "RAG security", "Privacy", "Red-team reports", "AI incident response", "Multi-agent", "Inference infra", "Cost abuse", "Assurance", "CVE casebook", "Career and program"];
+const SHORT=["Base camp", "What is AI", "GenAI and LLMs", "Classical ML", "Deep learning", "Transformers", "Fine-tuning", "LLM apps", "Adversarial ML", "LLM and RAG attacks", "Agents and MCP", "Guardrails and prod", "AI-powered SOC", "AI detection eng.", "Offensive AI", "Securing defenders", "Governance and TPRM", "Capstone", "Detection", "GRC", "Data pipeline", "MLSecOps", "RAG security", "Privacy", "Red-team reports", "AI incident response", "Multi-agent", "Inference infra", "Cost abuse", "Assurance", "CVE casebook", "Career and program", "Coding agents", "Skill markets", "Browser agents", "Copilots", "Local MCP", "AI-enabled threats", "Vibe-coded apps", "Frontier risks"];
 const KEY="aisec_academy_v1";
 let st={done:{},xp:0,days:[],sec:{}};
 try{const r=localStorage.getItem(KEY);if(r)st=Object.assign(st,JSON.parse(r));}catch(e){}
@@ -505,15 +518,16 @@ const ART={
  4:c=>`<g fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round"><rect x="40" y="38" width="62" height="56" rx="8"/><rect x="146" y="22" width="62" height="40" rx="8"/><rect x="146" y="74" width="62" height="40" rx="8"/><rect x="252" y="48" width="56" height="36" rx="8" fill="${c}" fill-opacity=".18"/><path d="M102 66h44M208 42h22v24h22M208 94h22V66"/></g>`,
  5:c=>`<g fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"><rect x="120" y="20" width="96" height="100" rx="6" fill="${c}" fill-opacity=".1"/>${[40,58,76].map(y=>`<path d="M136 ${y}l6 6 10-12M162 ${y+1}h38"/>`).join("")}<path d="M136 98h64"/></g><circle cx="260" cy="96" r="18" fill="${c}" opacity=".85"/>`,
  6:c=>`<g stroke="${c}" stroke-width="2.5" stroke-linecap="round">${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4,x=170+Math.cos(a)*48,y=66+Math.sin(a)*48;return `<line x1="170" y1="66" x2="${x}" y2="${y}" opacity=".5"/><circle cx="${x}" cy="${y}" r="9" fill="${c}" fill-opacity="${.25+i*.09}"/>`;}).join("")}</g><circle cx="170" cy="66" r="14" fill="${c}"/>`,
- 7:c=>`<g fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round">${[0,1,2,3,4,5].map(i=>`<rect x="${48+i*42}" y="${92-i*12}" width="30" height="${16+i*12}" rx="4" fill="${c}" fill-opacity="${.12+i*.1}"/>`).join("")}<path d="M44 108 L300 34" stroke-dasharray="5 6" opacity=".6"/></g>`
+ 7:c=>`<g fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round">${[0,1,2,3,4,5].map(i=>`<rect x="${48+i*42}" y="${92-i*12}" width="30" height="${16+i*12}" rx="4" fill="${c}" fill-opacity="${.12+i*.1}"/>`).join("")}<path d="M44 108 L300 34" stroke-dasharray="5 6" opacity=".6"/></g>`,
+ 8:c=>`<g fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round"><path d="M40 100 Q120 20 200 66 T320 40" opacity=".55"/>${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${52+i*36}" cy="${100-i*8}" r="${5+i}" fill="${c}" fill-opacity="${.15+i*.1}"/>`).join("")}</g>`
 };
 function ring(p,c){const r=17,C=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 42 42" style="--c:${c}"><circle class="bgc" cx="21" cy="21" r="${r}"/><circle class="fgc" cx="21" cy="21" r="${r}" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 21 21)"/><text x="21" y="21">${Math.round(p*100)}%</text></svg>`;}
 
 /* ---------- metro map ---------- */
 function metro(){
- const W=1240,H=560,x0=58,dx=(W-120)/17,uy={1:210,2:130,3:210,4:130,5:210},ty=400,ty2=486;
- const tx=i=>x0+6*dx+i*(11*dx/7),tx2=i=>x0+6*dx+i*(11*dx/5); /* track rows span under levels 6 to 17 */
- const pos=LEVELS.map(l=>l.u===7?{x:tx2(l.id-26),y:ty2}:l.u===6?{x:tx(l.id-18),y:ty}:{x:x0+l.id*dx,y:l.branch?uy[l.u]+92:uy[l.u]});
+ const W=1240,H=650,x0=58,dx=(W-120)/17,uy={1:210,2:130,3:210,4:130,5:210},ty=400,ty2=486,ty3=572;
+ const tx=i=>x0+6*dx+i*(11*dx/7),tx2=i=>x0+6*dx+i*(11*dx/5),tx3=i=>x0+6*dx+i*(11*dx/7); /* track rows span under levels 6 to 17 */
+ const pos=LEVELS.map(l=>l.u===8?{x:tx3(l.id-32),y:ty3}:l.u===7?{x:tx2(l.id-26),y:ty2}:l.u===6?{x:tx(l.id-18),y:ty}:{x:x0+l.id*dx,y:l.branch?uy[l.u]+92:uy[l.u]});
  pos[15].x=pos[14].x+dx*.5; /* rejoin after the branch */
  pos[14].x=pos[13].x+dx*.75;
  let segs="",flows="",sts="";
@@ -521,8 +535,8 @@ function metro(){
   const lock=stateOf(b)==="locked";segs+=`<path class="seg${lock?" locked":""}" d="${d}" stroke="${col(u)}"/>`;if(!lock)flows+=`<path class="flow" d="${d}"/>`;};
  for(let i=0;i<17;i++){if(i===13){link(13,14,4);link(14,15,4);link(13,15,4);continue;}if(i===14)continue;link(i,i+1,LEVELS[i+1].u);}
  /* specialist tracks: a spur drops from Level 11 to a row of electives */
- {const A=pos[11],lockT=!trackOpen(),xs=pos.slice(18,26).map(p=>p.x),xs2=pos.slice(26).map(p=>p.x),d1=`M${A.x} ${A.y}L${A.x} ${ty2}`,d2=`M${Math.min(...xs)} ${ty}L${Math.max(...xs)} ${ty}`,d3=`M${Math.min(...xs2)} ${ty2}L${Math.max(...xs2)} ${ty2}`;
-  for(const d of [d1,d2,d3]){segs+=`<path class="seg${lockT?" locked":""}" d="${d}" stroke="${col(6)}"/>`;if(!lockT)flows+=`<path class="flow" d="${d}"/>`;}}
+ {const A=pos[11],lockT=!trackOpen(),xs=pos.slice(18,26).map(p=>p.x),xs2=pos.slice(26,32).map(p=>p.x),xs3=pos.slice(32).map(p=>p.x),d1=`M${A.x} ${A.y}L${A.x} ${ty3}`,d2=`M${Math.min(...xs)} ${ty}L${Math.max(...xs)} ${ty}`,d3=`M${Math.min(...xs2)} ${ty2}L${Math.max(...xs2)} ${ty2}`,d4=`M${Math.min(...xs3)} ${ty3}L${Math.max(...xs3)} ${ty3}`;
+  for(const d of [d1,d2,d3,d4]){segs+=`<path class="seg${lockT?" locked":""}" d="${d}" stroke="${col(6)}"/>`;if(!lockT)flows+=`<path class="flow" d="${d}"/>`;}}
  LEVELS.forEach((l,i)=>{const p=pos[i],s=stateOf(l.id),c=col(l.u),up=l.u<6&&!l.branch&&(i%2===1);
   const words=SHORT[i].split(" ").reduce((a,w)=>{const last=a[a.length-1];if(last&&(last+" "+w).length<=12)a[a.length-1]=last+" "+w;else a.push(w);return a;},[]);
   const y0=up?p.y-24-(words.length-1)*13:p.y+31;
@@ -531,9 +545,9 @@ function metro(){
    <circle class="o" cx="${p.x}" cy="${p.y}" r="13" stroke="${c}" ${s==="done"||s==="crown"?`style="fill:${c}"`:""}/>
    <text class="n" x="${p.x}" y="${p.y}">${l.id}</text>
    <text y="${y0}" text-anchor="middle">${words.map((ln,k)=>`<tspan x="${p.x}" dy="${k?13:0}">${esc(ln)}</tspan>`).join("")}</text></g>`;});
- const ul=UNITS.map(u=>{const ls=LEVELS.filter(l=>l.u===u.id&&!l.branch);const a=pos[ls[0].id],b=pos[ls[ls.length-1].id];const y=u.id===7?H-6:u.id===6?ty+62:u.id%2?334:22;return `<text class="ulabel" x="${(a.x+b.x)/2}" y="${y}" text-anchor="middle" fill="${col(u.id)}">${u.id}. ${esc(u.short)}</text>`;}).join("");
+ const ul=UNITS.map(u=>{const ls=LEVELS.filter(l=>l.u===u.id&&!l.branch);const a=pos[ls[0].id],b=pos[ls[ls.length-1].id];const y=u.id===8?H-6:u.id===7?ty2+62:u.id===6?ty+62:u.id%2?334:22;return `<text class="ulabel" x="${(a.x+b.x)/2}" y="${y}" text-anchor="middle" fill="${col(u.id)}">${u.id}. ${esc(u.short)}</text>`;}).join("");
  const br=`<text class="branch" x="${pos[14].x+22}" y="${pos[14].y+4}">offense branch</text>`;
- return `<svg id="metro" viewBox="0 0 ${W} ${H}" role="img" aria-label="Learning path map: five core units with eighteen levels, plus fourteen elective tracks in two rows">${segs}${flows}${ul}${br}${sts}</svg>`;
+ return `<svg id="metro" viewBox="0 0 ${W} ${H}" role="img" aria-label="Learning path map: five core units with eighteen levels, plus twenty-two elective tracks in three rows">${segs}${flows}${ul}${br}${sts}</svg>`;
 }
 
 /* ---------- views ---------- */
@@ -545,7 +559,7 @@ function home(){
  <section class="band"><div class="wrap hero">
   <span class="proto">All ${LEVELS.length} levels are live · built as a free, open learning path</span>
   <h1>From SOC analyst to AI security engineer.</h1>
-  <p class="lede">Eighteen core levels in five units, plus fourteen elective tracks. Learn how AI works from first principles, train and break your own models, then see how AI is reshaping the SOC, detection engineering and pentesting. Clear a level's checkpoint to unlock the next; the elective tracks open after Level 11, in any order.</p>
+  <p class="lede">Eighteen core levels in five units, plus twenty-two elective tracks. Learn how AI works from first principles, train and break your own models, then see how AI is reshaping the SOC, detection engineering and pentesting. Clear a level's checkpoint to unlock the next; the elective tracks open after Level 11, in any order.</p>
   <div class="herorow">
    ${cur?`<button class="cta" data-go="#/level/${cur.id}">${doneN?"Continue":"Start"} Level ${cur.id} ${ICON.arrow}</button>
    <div class="ctameta"><b>${esc(cur.t)}</b><span>Unit ${cur.u} · ${esc(cur.s)}</span></div>`:`<b>All levels cleared.</b>`}
@@ -626,11 +640,12 @@ function level(id,room,sub){
   <div class="navrow">${n?`<button class="btn" data-go="#/level/${id}/learn/${n-1}">Previous</button>`:`<button class="btn" data-go="#/unit/${l.u}">Back to unit</button>`}
   <button class="btn primary" data-read="${id}:${n}">${n<chN-1?`Mark read · Next chapter`:`Mark read · Next: Watch`}</button></div>`;}
  if(room==="watch"){const W=c.watch.map(v=>Object.assign({kind:"concept",lang:"English"},v));const nC=W.filter(v=>v.kind!=="project").length,nP=W.length-nC,nI=W.filter(v=>v.india).length;
-  el.innerHTML=`<h2>Watch</h2><p class="sub">Videos load only when you press play (privacy-enhanced YouTube). Each one is labelled: a <b>concept explainer</b> teaches the idea, a <b>hands-on project</b> walks through building something. Read the note under each one first: it tells you what to look for.</p>
+  el.innerHTML=`<h2>Watch</h2><p class="sub">Videos load only when you press play (privacy-enhanced YouTube); conference talks hosted elsewhere open on their own site in a new tab. Each one is labelled: a <b>concept explainer</b> teaches the idea, a <b>hands-on project</b> walks through building something. Read the note under each one first: it tells you what to look for.</p>
   <div class="vfilter" role="group" aria-label="Filter videos"><button class="chip on" data-vf="all">All ${W.length}</button><button class="chip" data-vf="concept">Concept explainers ${nC}</button><button class="chip" data-vf="project">Hands-on projects ${nP}</button>${nI?`<button class="chip" data-vf="india">Indian creators ${nI}</button>`:""}</div>
   ${W.map((v,i)=>`<div class="vcard" data-kind="${v.kind}" data-india="${v.india?1:0}"><div class="vhead"><span class="vn">${i+1}</span><div><h3>${esc(v.t)}</h3><span class="muted">${esc(v.by)} · ${v.mins} min</span><div class="vtags"><span class="vtag ${v.kind==="project"?"proj":"conc"}">${v.kind==="project"?"Hands-on project":"Concept explainer"}</span>${v.lang!=="English"?`<span class="vtag lang">${esc(v.lang)}</span>`:""}${v.india?`<span class="vtag ind">Indian creator</span>`:""}</div></div></div>
-  <div class="video"><button data-yt="${esc(v.id)}" style="background-image:linear-gradient(rgba(8,9,14,.55),rgba(8,9,14,.75)),url(https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg)"><span>${ICON.play} Play</span></button></div>
-  <p class="vnote"><b>Watch for:</b> ${esc(v.note)} <a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">Open on YouTube</a></p></div>`).join("")}`+nav(id,"watch");}
+  ${v.url?`<div class="video"><a class="talklink" href="${esc(v.url)}" target="_blank" rel="noopener"><span>${ICON.play} Open the talk</span><em>${esc(new URL(v.url).hostname.replace(/^www\./,""))}</em></a></div>
+  <p class="vnote"><b>Watch for:</b> ${esc(v.note)}`:`<div class="video"><button data-yt="${esc(v.id)}" style="background-image:linear-gradient(rgba(8,9,14,.55),rgba(8,9,14,.75)),url(https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg)"><span>${ICON.play} Play</span></button></div>
+  <p class="vnote"><b>Watch for:</b> ${esc(v.note)} <a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">Open on YouTube</a>`}</p></div>`).join("")}`+nav(id,"watch");}
  if(room==="practice"){const p=c.practice;el.innerHTML=`<h2>Practice: ${esc(p.t)}</h2><p class="sub">Guided lab · about ${p.mins} minutes</p><p>${p.intro}</p>${p.nb?`<div class="nbbar"><a class="btn" href="academy/notebooks/${p.nb}.ipynb" download>Download the notebook</a><span class="muted">Every step below as a ready-made notebook. In Colab: File → Upload notebook. Locally: open it in VS Code or Jupyter.</span></div>`:""}
   ${p.steps.map((s,i)=>`<div class="step"><span class="k">${i+1}</span><div><b class="stt">${esc(s.t)}</b>${s.html}</div></div>`).join("")}
   <div class="navrow"><button class="btn" data-go="#/level/${id}/watch">Back</button><button class="btn primary" data-labdone="${id}">I finished the lab · Next: Checkpoint</button></div>`;}
@@ -646,7 +661,7 @@ function planned(l,room){
  if(room==="check")return `<h2>Checkpoint</h2><p class="sub">The quiz for this level is written during its build wave.</p><div class="callout"><b>Practical task</b>${esc(l.practice)}</div><p>Until then, you can mark the level cleared to keep moving along the path.</p><button class="btn primary" id="fakepass">Mark level cleared</button>`;
  return `<h2>${room==="watch"?"Watch":"Practice"}</h2><p class="sub">${room==="practice"?esc(l.practice):"Videos are chosen during this level's build wave."}<span class="soon">Wave ${wave(l.u)}</span></p>`+nav(l.id,room);}
 function checkpoint(l,c){const qs=c.quiz,t=c.task;
- return `<h2>Checkpoint</h2><p class="sub">${qs.length} questions${t&&t.flag?" and a flag to capture":""}. Score 80% to clear Level ${l.id}${l.id<17?` and unlock Level ${l.id+1}`:""}${l.id===11?" and the fourteen elective tracks":""}. Every answer is explained after you submit.</p>
+ return `<h2>Checkpoint</h2><p class="sub">${qs.length} questions${t&&t.flag?" and a flag to capture":""}. Score 80% to clear Level ${l.id}${l.id<17?` and unlock Level ${l.id+1}`:""}${l.id===11?" and the twenty-two elective tracks":""}. Every answer is explained after you submit.</p>
  ${t?`<div class="callout task"><b>Practical task${t.flag?" (required)":""}</b>${t.html}${t.flag?`<div class="flagrow"><input class="field mono" id="flagin" placeholder="FLAG{...}" aria-label="Flag" autocomplete="off"><span id="flagst" class="muted"></span></div>`:""}</div>`:""}
  ${qs.map((q,i)=>`<div class="q" data-q="${i}"><h4>${i+1}. ${q.q}</h4>${q.o.map((o,j)=>`<button class="opt" data-o="${j}">${esc(o)}</button>`).join("")}<p class="why" hidden>${esc(q.why)}</p></div>`).join("")}
  <button class="btn primary" id="grade">Check answers</button><div id="res"></div>`;}

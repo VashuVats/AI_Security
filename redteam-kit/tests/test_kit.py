@@ -49,7 +49,7 @@ def test_validation_catches_anecdotes_and_missing_fields():
 
 def test_plan_maps_components_to_techniques():
     rows = plan_for({"index": "rag_store"})
-    assert {r["technique"] for r in rows} >= {"AML.T0051.001", "AML.T0070", "AML.T0057"}
+    assert {r["technique"] for r in rows} >= {"AML.T0051.001", "AML.T0070", "AML.T0085.002"}
     assert all(r["technique"] in TECHNIQUES for r in rows)
 
 

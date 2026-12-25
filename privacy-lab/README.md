@@ -102,5 +102,5 @@ Then fill in `WRITEUP_TEMPLATE.md`.
 * Nasr et al., *Scalable Extraction of Training Data from (Production) Language Models*, arXiv:2311.17035 (2023)
 * Kandpal, Wallace, Raffel, *Deduplicating Training Data Mitigates Privacy Risks in Language Models*, ICML 2022
 * Abadi et al., *Deep Learning with Differential Privacy*, CCS 2016; Mironov, Talwar, Zhang, *Rényi Differential Privacy of the Sampled Gaussian Mechanism* (2019)
-* MITRE ATLAS AML.T0024.000 (infer training data membership), AML.T0024.001 (invert AI model), AML.T0057 (LLM data leakage)
+* MITRE ATLAS AML.T0137.000 (infer membership), AML.T0137.002 (invert AI model), AML.T0137.003 (extract memorized data)
 * OWASP Top 10 for LLM Applications 2025, LLM02 (sensitive information disclosure)

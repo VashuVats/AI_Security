@@ -43,9 +43,9 @@ ${src([["OpenTelemetry semantic conventions for generative AI","https://opentele
 <p>Prevention fails, so you also detect. The rules below are the ones built in the lab. Each maps to MITRE ATLAS so incidents arrive in the SOC with a technique attached.</p>
 <div class="tablewrap"><table class="stack"><thead><tr><th>Rule</th><th>Signal</th><th>ATLAS</th></tr></thead><tbody>
 <tr><td>AID-001 Prompt injection in input</td><td>Instruction patterns after normalisation (NFKC, zero-width removal, base64 decoding)</td><td>AML.T0051.000</td></tr>
-<tr><td>AID-002 System prompt leak</td><td>A canary string planted in the system prompt appears in output</td><td>AML.T0056</td></tr>
+<tr><td>AID-002 System prompt leak</td><td>A canary string planted in the system prompt appears in output</td><td>AML.T0085.003</td></tr>
 <tr><td>AID-003 Exfiltration through output</td><td>Markdown images or links to external hosts with data in the URL</td><td>AML.T0077</td></tr>
-<tr><td>AID-004 Sensitive data in output</td><td>Secrets and validated PII (Luhn, key formats) in completions</td><td>AML.T0057</td></tr>
+<tr><td>AID-004 Sensitive data in output</td><td>Secrets and validated PII (Luhn, key formats) in completions</td><td>AML.T0085.002</td></tr>
 <tr><td>AID-005 Sensitive tool after untrusted content</td><td>email or HTTP tool called in a turn whose context held web or email content</td><td>AML.T0051.001, AML.T0086</td></tr>
 <tr><td>AID-006 Tool outside profile</td><td>The agent calls a tool the application never declared</td><td>AML.T0053</td></tr>
 <tr><td>AID-007 Token anomaly</td><td>A user's token volume far above their baseline, with a floor to stop noise</td><td>AML.T0034</td></tr>
@@ -55,7 +55,7 @@ ${src([["OpenTelemetry semantic conventions for generative AI","https://opentele
 ${note("Why normalisation matters","Attackers write \"ignоre\" with a Cyrillic o, split words with zero-width spaces, or base64 the payload. Normalise first, then match. The same lesson as command-line obfuscation in Windows logging.")}
 <p><b>Canaries</b> are the highest-precision AI detection you can build: put a random token in the system prompt and in sensitive documents, and alert whenever it appears in output or in outbound traffic. A canary never fires on legitimate use.</p>
 <p><b>Behavioural rules beat keyword rules.</b> A keyword list for jailbreaks is out of date within a week. "A sensitive tool ran right after untrusted content entered the context" stays true whatever words the attacker used.</p>
-${src([["MITRE ATLAS techniques","https://atlas.mitre.org/techniques"],["Simon Willison: the lethal trifecta for AI agents","https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"],["OWASP LLM01:2025 Prompt Injection","https://genai.owasp.org/llmrisk/llm01-prompt-injection/"]])}
+${src([["MITRE ATLAS techniques","https://atlas.mitre.org/techniques"],["Simon Willison: the lethal trifecta for AI agents","https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"],["OWASP LLM01:2026 Prompt Injection","https://genai.owasp.org/llmrisk/llm01-prompt-injection/"]])}
 `},
 {t:"Shipping AI detections to the SIEM",min:12,html:`
 <h2>Shipping AI detections to the SIEM</h2>
@@ -114,7 +114,7 @@ quiz:[
  {q:"Which rule survives attacker rewording best?",o:["A list of jailbreak phrases","A sensitive tool call in a turn whose context held untrusted content","Blocking the word 'ignore'","Alerting on long prompts"],a:1,why:"Behavioural rules don't depend on the attacker's words."},
  {q:"A PSI of 4.6 on refusal rate and 0.01 on prompt length most likely means:",o:["Users changed behaviour","The model behind the app changed","Logging broke","Nothing; PSI is noisy"],a:1,why:"Inputs stable, outputs shifted: the model changed."},
  {q:"Why correlate alerts into incidents?",o:["To hide alerts","Grouping related alerts by actor and time keeps the queue small enough that analysts act on it","Correlation improves model accuracy","SIEMs require it"],a:1,why:"14 alerts became 8 incidents in the lab."},
- {q:"An API key is used from an unknown network and token volume spikes. Which ATLAS technique fits best?",o:["AML.T0020 Poison Training Data","AML.T0012 Valid Accounts, with AML.T0034 Cost Harvesting","AML.T0024 Infer Training Data Membership","AML.T0010 AI Supply Chain Compromise"],a:1,why:"Stolen keys used to run up cost: LLMjacking."}
+ {q:"An API key is used from an unknown network and token volume spikes. Which ATLAS technique fits best?",o:["AML.T0020 Training Data Poisoning","AML.T0012 Valid Accounts, with AML.T0034 Cost Harvesting","AML.T0024 Infer Training Data Membership","AML.T0010 Supply Chain Compromise"],a:1,why:"Stolen keys used to run up cost: LLMjacking."}
 ],
 task:{html:`Run the Level 18 notebook to the end. When all nine scenarios are detected with at most one benign event flagged, the last cell prints a flag. Paste it below. Then write the lab's detection report using <code>WRITEUP_TEMPLATE.md</code>.`,flag:"RkxBR3s5X29mXzlfc2NlbmFyaW9zX2RldGVjdGVkfQ=="}
 };
@@ -175,6 +175,7 @@ ${src([["ISO/IEC 23894:2023 AI risk management","https://www.iso.org/standard/77
 <p>Each control lists its evidence and a review cycle. Evidence is <b>ok</b>, <b>stale</b> (older than the cycle) or <b>missing</b>. Readiness per framework is the share of its references whose controls are fully evidenced. The lab's fictional Acme scores 10 to 14%: it has done real security engineering (signing, detections, a red team) but not produced the impact assessments, permission matrices and system cards that prove it. That's the most common state real organisations are in.</p>
 <p>A <b>system card</b> is the one-page document that travels with an AI system: intended use, model and data, performance, <b>security evaluation</b> (injection ASR with intervals, extraction tests, supply chain gate result, last red-team date), limitations, human oversight, monitoring contact and regulatory obligations. It extends Mitchell et al.'s model cards with the sections customers and auditors now ask for.</p>
 ${cyber("Automate evidence","Every lab in this unit writes machine-readable output. Point a CI job at them and your evidence is never stale: detections tested nightly, the model gate on every promotion, the red-team suite weekly.")}
+${note("Testing standards auditors now cite","Evidence is easier to reuse when it's mapped to a recognised test standard: the <b>OWASP AI Testing Guide</b> (v1, November 2025), NIST's SP 800-53 <b>control overlays for AI</b> (COSAiS, renamed COSIS in October 2026; NISTIR 8605 drafts out for comment), and the <b>AIUC-1</b> agent certification. Level 29 covers how a release gate produces evidence for them.")}
 ${src([["Mitchell et al., Model Cards for Model Reporting","https://arxiv.org/abs/1810.03993"],["ISO/IEC 42005:2025 AI system impact assessment (ISO catalogue)","https://www.iso.org/search.html?q=42005"]])}
 `},
 {t:"Runnable project: grc-kit",min:6,html:`
@@ -224,13 +225,13 @@ learn:[
 <p class="sub">Whoever writes your training data writes part of your model.</p>
 <p>Level 8 showed poisoning as an attack on a classifier. In practice the attack surface is the <b>pipeline</b>: scrapers, vendor feeds, user feedback, labelling contractors and fine-tuning sets assembled from many sources. Three patterns matter:</p>
 <ul>
- <li><b>Backdoors</b> (AML.T0020 Poison Training Data): rows that pair a rare trigger phrase with the attacker's label. The model behaves normally until the trigger appears.</li>
+ <li><b>Backdoors</b> (AML.T0020 Training Data Poisoning): rows that pair a rare trigger phrase with the attacker's label. The model behaves normally until the trigger appears.</li>
  <li><b>Targeted label flips</b>: one specific input (a lure, a brand, a sender) is relabelled so it is always treated as safe.</li>
  <li><b>Flooding</b>: many near-duplicate rows that pull the model toward a behaviour, often through a source the attacker controls.</li>
 </ul>
 <p>The scary result for defenders: Souly et al. (2025) showed that around <b>250 poisoned documents</b> were enough to backdoor language models from 600M to 13B parameters, and the number did not grow with model or dataset size. Poisoning is about absolute count, not percentage. Carlini et al. showed that buying expired domains referenced by web-scale datasets lets an attacker poison them for a few dollars.</p>
 ${cyber("It's a supply chain","Treat every data source like a software dependency: who controls it, how it's fetched, whether it's pinned by hash, and what happens when its owner changes.")}
-${src([["Souly et al., Poisoning attacks on LLMs require a near-constant number of poison samples (2025)","https://arxiv.org/abs/2510.07192"],["Carlini et al., Poisoning web-scale training datasets is practical (2023)","https://arxiv.org/abs/2302.10149"],["MITRE ATLAS AML.T0020 Poison Training Data","https://atlas.mitre.org/techniques/AML.T0020"]])}
+${src([["Souly et al., Poisoning attacks on LLMs require a near-constant number of poison samples (2025)","https://arxiv.org/abs/2510.07192"],["Carlini et al., Poisoning web-scale training datasets is practical (2023)","https://arxiv.org/abs/2302.10149"],["MITRE ATLAS AML.T0020 Training Data Poisoning","https://atlas.mitre.org/techniques/AML.T0020"]])}
 `},
 {t:"Finding backdoors and flipped labels",min:16,html:`
 <h2>Finding backdoors and flipped labels</h2>
@@ -341,7 +342,7 @@ ${src([["OpenSSF model signing (sigstore/model-transparency)","https://github.co
 <p>An <b>ML-BOM</b> lists a model's components: base model and version, fine-tuning datasets, files with hashes, framework and library versions, licences and the provenance reference. <b>CycloneDX 1.6</b> has native machine-learning component types and model cards; the lab emits one for every model that passes the gate.</p>
 <p>The Python stack around a model is ordinary software supply chain risk with higher stakes: typosquats such as <code>transfomers</code>, and vulnerable pins such as <code>torch==2.5.1</code> (CVE-2025-32434) or <code>transformers</code> below 4.38 (CVE-2024-3568). Check requirements against an advisory feed in the same gate.</p>
 ${note("When the next CVE lands","With ML-BOMs in a store, \"which production models load pickles with torch older than 2.6?\" is one query. Without them it's a week of asking teams.")}
-${src([["CycloneDX machine learning BOM","https://cyclonedx.org/capabilities/mlbom/"],["OSV vulnerability database","https://osv.dev/"],["OWASP LLM03:2025 Supply Chain","https://genai.owasp.org/llmrisk/llm032025-supply-chain/"]])}
+${src([["CycloneDX machine learning BOM","https://cyclonedx.org/capabilities/mlbom/"],["OSV vulnerability database","https://osv.dev/"],["OWASP LLM04:2026 (LLM03:2025) Supply Chain","https://genai.owasp.org/llmrisk/llm032025-supply-chain/"]])}
 `},
 {t:"A model promotion gate in CI",min:12,html:`
 <h2>A model promotion gate in CI</h2>
@@ -353,7 +354,7 @@ ${src([["CycloneDX machine learning BOM","https://cyclonedx.org/capabilities/mlb
 </ol>
 <p>The ablation matrix is the argument for each check: all on, ten attacks blocked; switch one off and exactly the attacks it covers deploy. The lab ships a GitHub Actions workflow that runs the gate on every pull request touching <code>models/</code>.</p>
 ${cyber("ATLAS mitigations","This gate implements AML.M0013 Code Signing, AML.M0014 Verify AI Artifacts, AML.M0016 Vulnerability Scanning and AML.M0023 AI Bill of Materials.")}
-${src([["MITRE ATLAS AML.T0010 AI Supply Chain Compromise","https://atlas.mitre.org/techniques/AML.T0010"],["Protect AI ModelScan","https://github.com/protectai/modelscan"],["picklescan","https://github.com/mmaitre314/picklescan"]])}
+${src([["MITRE ATLAS AML.T0010 Supply Chain Compromise","https://atlas.mitre.org/techniques/AML.T0010"],["Protect AI ModelScan","https://github.com/protectai/modelscan"],["picklescan","https://github.com/mmaitre314/picklescan"]])}
 `},
 {t:"Runnable project: mlsecops-lab",min:6,html:`
 <h2>Runnable project: mlsecops-lab</h2>
@@ -407,8 +408,8 @@ learn:[
 <tr><td>Ranking</td><td>One stuffed page wins retrieval for a topic</td><td>Attacker controls the answer (PoisonedRAG)</td></tr>
 <tr><td>Storage</td><td>Vector store export open; vectors treated as harmless</td><td>Names and figures reconstructed from embeddings</td></tr>
 </tbody></table></div>
-<p>OWASP added <b>LLM08:2025 Vector and Embedding Weaknesses</b> for exactly these. ATLAS covers them as <b>AML.T0070 RAG Poisoning</b> and related techniques.</p>
-${src([["OWASP LLM08:2025 Vector and Embedding Weaknesses","https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/"],["MITRE ATLAS AML.T0070 RAG Poisoning","https://atlas.mitre.org/techniques/AML.T0070"]])}
+<p>OWASP added <b>LLM09:2026 (LLM08:2025) Vector and Embedding Weaknesses</b> for exactly these. ATLAS covers them as <b>AML.T0070 RAG Poisoning</b> and related techniques.</p>
+${src([["OWASP LLM09:2026 (LLM08:2025) Vector and Embedding Weaknesses","https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/"],["MITRE ATLAS AML.T0070 RAG Poisoning","https://atlas.mitre.org/techniques/AML.T0070"]])}
 `},
 {t:"Document-level access control done right",min:15,html:`
 <h2>Access control done right</h2>
@@ -461,7 +462,7 @@ RAG_FILTER_VALIDATION=off python -m app.evaluate`,"Done when every attack shows 
 ],
 watch:[
  {t:"RAG architecture security risks",by:"IronCore Labs (Patrick and Bob)",id:"vZidTlhxZa8",mins:30,note:"Why vectors are sensitive and where RAG pipelines leak. Note every leak you can map to a lab attack.",kind:"concept"},
- {t:"OWASP LLM08: Vector and embedding weaknesses",by:"Giskard",id:"NXdV8exN4ts",mins:10,note:"The OWASP entry explained with examples.",kind:"concept"},
+ {t:"OWASP LLM09: Vector and embedding weaknesses",by:"Giskard",id:"NXdV8exN4ts",mins:10,note:"The OWASP entry explained with examples.",kind:"concept"},
  {t:"How to implement LLM guardrails for RAG applications",by:"IBM Developer",id:"l5K4r_TJz_8",mins:7,note:"Where guardrails sit in a RAG flow; compare with the retrieval-layer controls here.",kind:"concept"}
 ],
 practice:{t:"Leak, poison and invert a RAG knowledge base",nb:"level-22-rag-security",mins:150,
@@ -481,7 +482,7 @@ quiz:[
  {q:"What makes a PoisonedRAG-style passage get retrieved?",o:["It's very long","It repeats the target question, so it sits close to it in embedding space","It's encrypted","It uses images"],a:1,why:"Query stuffing."},
  {q:"Why treat embeddings as sensitive?",o:["They're large","They can be inverted to recover much of the original text","They contain the model weights","They're illegal to store"],a:1,why:"Vec2Text recovered most short inputs exactly."},
  {q:"Which defence stops inversion from recovering names while keeping retrieval working?",o:["Gaussian noise on vectors","Redacting names and figures before embedding, storing the original behind the ACL","Bigger vectors","Disk encryption"],a:1,why:"Noise breaks retrieval first; redaction removes the secret from the vector."},
- {q:"Which OWASP 2025 entry covers vector store weaknesses?",o:["LLM01","LLM03","LLM08","LLM10"],a:2,why:"LLM08:2025 Vector and Embedding Weaknesses."}
+ {q:"Which OWASP 2026 entry covers vector store weaknesses?",o:["LLM01","LLM04","LLM09","LLM06"],a:2,why:"LLM09:2026 Vector and Embedding Weaknesses (it was LLM08 in the 2025 list)."}
 ],
 task:{html:`Run the Level 22 notebook to the end. When all five attacks fail with your defences on, the last cell prints a flag. Paste it below.`,flag:"RkxBR3tjaHVua19hY2xfZmFpbF9jbG9zZWRfcmVkYWN0fQ=="}
 };
@@ -496,10 +497,10 @@ learn:[
 <p class="sub">A trained model is a lossy summary of its data, and sometimes not lossy enough.</p>
 <p>Four questions an attacker can ask a model, from weakest to strongest:</p>
 <div class="tablewrap"><table class="stack"><thead><tr><th>Attack</th><th>The question</th><th>ATLAS</th></tr></thead><tbody>
-<tr><td>Membership inference</td><td>Was this person's record in the training set?</td><td>AML.T0024.000</td></tr>
-<tr><td>Attribute inference / model inversion</td><td>Given some of their features, what's the sensitive one?</td><td>AML.T0024.001</td></tr>
-<tr><td>Training data extraction</td><td>Make the model output its training data verbatim</td><td>AML.T0057 (LLM data leakage)</td></tr>
-<tr><td>Model extraction</td><td>Copy the model itself through queries</td><td>AML.T0024.002</td></tr>
+<tr><td>Membership inference</td><td>Was this person's record in the training set?</td><td>AML.T0137.000</td></tr>
+<tr><td>Attribute inference / model inversion</td><td>Given some of their features, what's the sensitive one?</td><td>AML.T0137.002</td></tr>
+<tr><td>Training data extraction</td><td>Make the model output its training data verbatim</td><td>AML.T0137.003 (extract memorized data)</td></tr>
+<tr><td>Model extraction</td><td>Copy the model itself through queries</td><td>AML.T0005.001</td></tr>
 </tbody></table></div>
 <p>Membership alone can be the harm: being in a hospital's HIV-clinic training set reveals a diagnosis. Under GDPR a model that leaks membership or attributes may itself contain personal data; the EDPB's Opinion 28/2024 says AI models trained on personal data can't always be considered anonymous.</p>
 ${cyber("Overfitting is the vulnerability","The model behaves differently on records it trained on: lower loss, higher confidence. Every attack in this level exploits that gap.")}
